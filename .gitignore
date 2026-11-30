@@ -1,0 +1,45 @@
+node_modules
+dist
+.DS_Store
+*.local
+*.tsbuildinfo
+
+# Previous True Agency workspace (local only)
+/api/
+/index.html
+/package.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/tsconfig.json
+/tsconfig.app.json
+/tsconfig.node.json
+/vite.config.ts
+
+# Local dependencies, caches, and build output
+.pnpm-store/
+node_modules_stale_*/
+.runtime/
+apps/web/.next*/
+apps/web/artifacts/
+apps/web/e2e_demo/
+
+# Local settings, credentials, and runtime data
+.env
+.env.*
+!.env.example
+/apps/web/data/consultations.json
+/apps/web/public/prucorporate.jpg
+/apps/web/public/pruworks-custom.jpg
+backups/
+netlify-demo/
+*.zip
+
+# Private workspace notes and tooling state
+/.operator/
+.agent/
+.superpowers/
+/MULAI_ANTIGRAVITY.md
+/OPENCODE_HANDOFF.md
+/apps/web/OPENCODE_HANDOFF.md
+/apps/web/AGENTS.md
+/apps/web/docs/superpowers/

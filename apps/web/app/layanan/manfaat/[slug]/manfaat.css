@@ -1,0 +1,35 @@
+.benefit-detail { color: #1f1f1f; }
+.benefit-detail-back { display: inline-flex; align-items: center; gap: 10px; color: #52525b; font-size: 14px; text-decoration: none; }
+.benefit-detail-back:hover { color: #09090b; }
+.benefit-detail-back:focus-visible, .benefit-detail-button:focus-visible, .benefit-detail-more a:focus-visible { outline: 2px solid #1f1f1f; outline-offset: 4px; }
+.benefit-detail-label { margin: 0; color: #71717a; font-size: 12px; font-weight: 600; letter-spacing: .05em; line-height: 1.5; }
+.benefit-detail-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; padding: 68px 0 72px; }
+.benefit-detail-heading h1 { margin: 18px 0 0; font-size: clamp(42px, 5vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+.benefit-detail-heading > p { max-width: 520px; margin: 0; color: #4c4c4c; font-size: 16px; line-height: 1.7; }
+.benefit-detail-questions { display: grid; grid-template-columns: .8fr 1fr; gap: 70px; padding: 48px 0 80px; border-top: 1px solid #e4e4e7; }
+.benefit-detail-questions h2, .benefit-detail-preparation h2, .benefit-detail-more h2 { margin: 16px 0 0; font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+.benefit-detail-questions ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e4e4e7; }
+.benefit-detail-questions li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid #e4e4e7; }
+.benefit-detail-questions li span { color: #71717a; font-size: 12px; }
+.benefit-detail-questions li p { margin: 0; font-size: 15px; line-height: 1.6; }
+.benefit-detail-preparation { padding: 48px 0; border-top: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; }
+.benefit-detail-preparation > p:not(.benefit-detail-label) { max-width: 700px; margin: 18px 0 0; color: #4c4c4c; font-size: 15px; line-height: 1.65; }
+.benefit-detail-button { display: inline-flex; align-items: center; gap: 18px; margin-top: 26px; padding: 14px 20px; border-radius: 999px; background: #1f1f1f; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.benefit-detail-button:hover { background: #414141; }
+.benefit-detail-more { padding-top: 56px; }
+.benefit-detail-more h2 { margin-top: 0; font-size: 26px; }
+.benefit-detail-more > div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.benefit-detail-more a { display: inline-flex; align-items: center; gap: 12px; padding: 11px 15px; border: 1px solid #d4d4d8; border-radius: 999px; font-size: 14px; text-decoration: none; }
+.benefit-detail-more a:hover { background: #f4f4f5; }
+@media (max-width: 700px) {
+  .benefit-detail-heading, .benefit-detail-questions { grid-template-columns: 1fr; gap: 24px; }
+  .benefit-detail-heading { padding: 48px 0; }
+  .benefit-detail-questions { padding: 36px 0 56px; }
+  .benefit-detail-preparation { padding: 36px 0; }
+}
+.benefit-detail-visual { margin: 0 0 72px; }
+.benefit-detail-visual img { display: block; width: 100%; max-height: 510px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; }
+@media (max-width: 700px) {
+  .benefit-detail-visual { margin-bottom: 48px; }
+  .benefit-detail-visual img { aspect-ratio: 4 / 3; border-radius: 20px; }
+}

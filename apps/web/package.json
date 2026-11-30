@@ -1,0 +1,25 @@
+{
+  "name": "neo-agency-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "^0.468.0",
+    "@fontsource-variable/inter": "^5.2.7",
+    "@fontsource/cormorant-garamond": "^5.2.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.1"
+  }
+}

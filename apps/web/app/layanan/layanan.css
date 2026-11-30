@@ -1,0 +1,1005 @@
+/* ==========================================================================
+   Layanan Konsultasi Asuransi Kesehatan Korporat | Neo Agency
+   Layout: True Agency Architecture (Category Tabs + Hero Banner + Product Grid)
+   Theme: Neo Agency Minimalist Editorial (Off-Black, White, Neutral Greys)
+   ========================================================================== */
+
+/* Shell Canvas & Header Navigation */
+.neo-service-shell { --neo-bg: #fff; background: #fff; }
+.neo-service-shell .site-header { background: rgba(255, 255, 255, 0.96); border-bottom: 0; }
+.neo-service-shell .site-nav-shell { background: transparent; color: #09090b; }
+.neo-service-shell .nav-cta { border-color: #09090b; color: #09090b; }
+.neo-service-shell .nav-cta:hover { background: #09090b; color: #fff; }
+.neo-service-shell .site-nav-left a.active { text-decoration: underline; text-underline-offset: 5px; }
+
+.neo-service-shell .neo-public-main {
+  width: min(100% - 64px, 1200px);
+  padding-top: 136px;
+  padding-bottom: 112px;
+}
+
+@media (max-width: 900px) {
+  .neo-service-shell .neo-public-main { padding-top: 118px; }
+}
+@media (max-width: 620px) {
+  .neo-service-shell .neo-public-main { width: min(100% - 32px, 1200px); padding: 112px 0 72px; }
+}
+
+.service-page {
+  color: #1f1f1f;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.service-page h1, .service-page h2, .service-page h3, .service-page h4 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+}
+
+/* Eyebrows / Section Labels */
+.service-page-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #717173;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & Links (Neo Agency Standard)
+   -------------------------------------------------------------------------- */
+.service-page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.service-page-button:hover {
+  transform: translateY(-2px);
+}
+.service-page-button-light { background: #fff; color: #1f1f1f; }
+.service-page-button-light:hover { background: #e8e8e8; }
+.service-page-button-ghost { border-color: rgba(255, 255, 255, 0.8); background: rgba(0, 0, 0, 0.24); color: #fff; }
+.service-page-button-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.service-page-button-dark { background: #1f1f1f; color: #fff; }
+.service-page-button-dark:hover { background: #383838; }
+
+.service-page-button:focus-visible,
+.service-page-text-link:focus-visible {
+  outline: 3px solid #717173;
+  outline-offset: 4px;
+}
+
+.service-page-text-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: max-content;
+  gap: 8px;
+  margin-top: 20px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.service-page-text-link:hover {
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.service-page-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #34312d;
+  color: #fff;
+}
+.service-page-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0.58) 50%, rgba(15, 15, 15, 0.15) 100%);
+}
+.service-page-hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.service-page-hero-content {
+  width: min(720px, 100%);
+  padding: 64px;
+}
+.service-page-hero h1 {
+  max-width: 660px;
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.service-page-hero-content > p:not(.service-page-label) {
+  max-width: 540px;
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+.service-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   Intro Section
+   -------------------------------------------------------------------------- */
+.service-page-intro {
+  display: grid;
+  grid-template-columns: 1fr 0.76fr;
+  gap: 64px;
+  padding: 96px 0 80px;
+}
+.service-page-intro h2,
+.service-page-section-heading h2,
+.service-page-conversation h2,
+.service-page-prepare h2,
+.service-page-cta h2 {
+  margin-top: 14px;
+  margin-bottom: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.14;
+}
+.service-page-intro-copy {
+  padding-top: 24px;
+}
+.service-page-intro-copy p,
+.service-page-section-heading > p,
+.service-page-conversation-lead,
+.service-page-prepare > div > p:not(.service-page-label) {
+  color: #4c4c4c;
+  font-size: 15px;
+  line-height: 1.62;
+  margin: 0;
+}
+.service-page-intro-copy p + p {
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   INTERACTIVE SERVICE CATALOG (True Agency Layout + Neo Agency Style)
+   ========================================================================== */
+.service-scroll-anchor {
+  scroll-margin-top: 110px;
+}
+.service-catalog-wrapper {
+  padding: 0 0 96px;
+}
+
+.service-catalog-header {
+  display: grid;
+  grid-template-columns: 1fr 0.76fr;
+  gap: 60px;
+  align-items: end;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  border-top: 1px solid #d9d9dc;
+}
+.service-catalog-header-left h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #1f1f1f;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+.service-catalog-header-right p {
+  color: #4c4c4c;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* 2-Column Catalog Architecture (Matching True Agency layout) */
+.service-catalog-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 36px;
+  align-items: start;
+}
+
+/* Sidebar Navigation */
+.service-catalog-sidebar {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+}
+.service-catalog-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d9d9dc;
+}
+.service-catalog-sidebar-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #717173;
+  text-transform: uppercase;
+}
+.service-catalog-sidebar-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.service-catalog-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.service-catalog-tab-btn {
+  display: grid;
+  grid-template-columns: 28px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #4c4c4c;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+.service-catalog-tab-btn:hover {
+  background: #f5f5f7;
+  color: #1f1f1f;
+}
+.service-catalog-tab-btn:focus-visible {
+  outline: 2px solid #1f1f1f;
+  outline-offset: 2px;
+}
+
+/* Active Tab: Neo Agency Black Solid Block */
+.service-catalog-tab-btn.is-active {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.catalog-tab-number {
+  font-size: 12px;
+  font-weight: 600;
+  color: #717173;
+}
+.service-catalog-tab-btn.is-active .catalog-tab-number {
+  color: rgba(255, 255, 255, 0.7);
+}
+.catalog-tab-title {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.catalog-tab-arrow {
+  font-size: 16px;
+  color: #a1a1aa;
+  text-align: right;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.service-catalog-tab-btn:hover .catalog-tab-arrow {
+  color: #1f1f1f;
+  transform: translateX(3px);
+}
+.service-catalog-tab-btn.is-active .catalog-tab-arrow {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.service-catalog-sidebar-footer {
+  margin-top: 32px;
+  padding-top: 20px;
+}
+.sidebar-divider {
+  width: 32px;
+  height: 1.5px;
+  background: #1f1f1f;
+  margin-bottom: 12px;
+}
+.service-catalog-sidebar-footer p {
+  color: #717173;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Right Content Panel */
+.service-catalog-content-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Category Hero Card (Shallow, Horizontal, Uncropped Media)
+   -------------------------------------------------------------------------- */
+.service-category-hero-card {
+  min-height: 310px;
+  display: grid;
+  grid-template-columns: minmax(290px, 1fr) minmax(320px, 1fr);
+  overflow: hidden;
+  border: 1px solid #d9d9dc;
+  border-radius: 16px;
+  background: #fafafa;
+}
+
+.service-category-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(26px, 3.5vw, 38px);
+}
+.hero-copy-title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #1f1f1f;
+  margin: 8px 0 4px;
+}
+.hero-copy-tagline {
+  font-size: 13px;
+  font-weight: 600;
+  color: #717173;
+  margin: 0 0 14px;
+}
+.hero-copy-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4c4c4c;
+  margin: 0 0 22px;
+}
+
+.hero-copy-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+}
+.hero-consult-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+}
+.hero-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1f1f1f;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+.hero-detail-link:hover {
+  opacity: 0.75;
+}
+
+/* Media Figure - Perfectly uncropped with aspect ratio */
+.service-category-hero-media {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  margin: 0;
+  background: #f0f0f2;
+}
+.hero-media-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%; /* Preserves heads and faces without clipping! */
+}
+.hero-media-badge {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: grid;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  text-align: right;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+.hero-media-badge strong {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+.hero-media-badge span {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Product Showcase Section (Integrated inside Right Column)
+   -------------------------------------------------------------------------- */
+.catalog-products-heading {
+  margin: 44px 0 24px;
+}
+.catalog-products-heading h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1f1f1f;
+  margin: 8px 0 6px;
+}
+.catalog-products-heading p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4c4c4c;
+  max-width: 720px;
+  margin: 0;
+}
+
+/* Product Cards Grid */
+.catalog-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.catalog-product-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d9d9dc;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.catalog-product-card:hover {
+  transform: translateY(-2px);
+  border-color: #1f1f1f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Horizontal Uncropped Thumbnail (Matching True Agency Card Figure) */
+.catalog-product-media {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  overflow: hidden;
+  margin: 0;
+  background: #f5f5f7;
+  border-bottom: 1px solid #ebebee;
+}
+.catalog-product-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.catalog-product-card:hover .catalog-product-thumb {
+  transform: scale(1.02);
+}
+.catalog-product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #1f1f1f;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Body */
+.catalog-product-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 22px 22px 20px;
+}
+.catalog-product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.catalog-product-meta-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #717173;
+  text-transform: uppercase;
+}
+.catalog-product-meta-number {
+  font-size: 12px;
+  font-weight: 600;
+  color: #717173;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-product-title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1f1f1f;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.catalog-product-summary {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4c4c4c;
+  margin: 0 0 18px;
+  min-height: 64px;
+}
+
+/* Specs Table Box */
+.product-specs-box {
+  background: #f9f9fb;
+  border: 1px solid #ebebee;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eeeff2;
+}
+.spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.spec-label {
+  color: #717173;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.spec-val {
+  color: #1f1f1f;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Actions Section */
+.product-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.product-action-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: 13.5px;
+}
+.product-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #717173;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.product-secondary-link:hover {
+  color: #1f1f1f;
+  background-color: #f5f5f7;
+}
+
+/* Legal Partnership Banner Box */
+.service-legal-partnership-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 36px;
+  padding: 20px 24px;
+  background: #f9f9fb;
+  border: 1px solid #d9d9dc;
+  border-radius: 14px;
+}
+.legal-partnership-icon {
+  flex-shrink: 0;
+  color: #1f1f1f;
+  margin-top: 2px;
+}
+.legal-partnership-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f1f1f;
+  margin-bottom: 4px;
+}
+.legal-partnership-copy p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #4c4c4c;
+  margin: 0;
+}
+
+/* ==========================================================================
+   OPERATIONAL FEATURES, RUANG KONSULTASI, PERSIAPAN, & CLOSING CTA
+   ========================================================================== */
+.service-page-features {
+  padding: 96px 0;
+}
+#kemudahan-operasional {
+  scroll-margin-top: 110px;
+}
+.service-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 36px;
+}
+.service-feature-card {
+  padding: 24px 0 0;
+  border-top: 1px solid #d9d9dc;
+}
+.service-feature-number {
+  display: block;
+  color: #717173;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.service-feature-card h3 {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  color: #1f1f1f;
+}
+.service-feature-card p {
+  color: #4c4c4c;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.service-page-section-heading {
+  align-items: end;
+  gap: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #d9d9dc;
+}
+.service-page-section-heading h2 {
+  margin-top: 14px;
+  font-size: clamp(28px, 3vw, 39px);
+}
+
+.service-page-conversation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 0 0 112px;
+}
+.service-page-conversation-image {
+  height: 100%;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.service-page-conversation-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  object-fit: cover;
+}
+.service-page-conversation-lead {
+  margin-top: 20px !important;
+}
+.service-page-conversation ol {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+}
+.service-page-conversation li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 15px;
+  padding: 20px 0;
+  border-top: 1px solid #d9d9dc;
+}
+.service-page-conversation li > span {
+  padding-top: 3px;
+  color: #717173;
+  font-size: 12px;
+  font-weight: 600;
+}
+.service-page-conversation li h3 {
+  font-size: 19px;
+  line-height: 1.25;
+}
+.service-page-conversation li p {
+  margin-top: 8px;
+  color: #4c4c4c;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.service-page-prepare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 54px 0 0;
+  border-top: 1px solid #ececee;
+  background: #fff;
+}
+.service-page-prepare > div > p:not(.service-page-label) {
+  max-width: 450px;
+  margin-top: 20px;
+}
+.service-page-prepare ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.service-page-prepare li {
+  display: flex;
+  align-items: start;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #d9d9dc;
+  color: #353535;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.service-page-prepare li:first-child {
+  padding-top: 0;
+}
+.service-page-prepare li > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #1f1f1f;
+}
+
+.service-page-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 490px;
+  margin: 112px 0 0;
+  padding: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #d8c9b6;
+  text-align: left;
+}
+.service-page-cta > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.service-page-cta-content {
+  width: min(480px, 100%);
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 20px;
+  background: #fff;
+}
+.service-page-cta h2 {
+  margin-top: 18px;
+}
+.service-page-cta-content > p:not(.service-page-label) {
+  margin-top: 20px;
+  color: #4c4c4c;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.service-page-cta .service-page-button {
+  margin-top: 28px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .service-catalog-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .service-catalog-sidebar {
+    position: static;
+  }
+  .service-catalog-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px;
+  }
+  .service-catalog-tab-btn {
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .service-catalog-tab-btn.is-active {
+    border-color: #1f1f1f;
+  }
+  .service-catalog-sidebar-footer {
+    display: none;
+  }
+  .service-category-hero-card {
+    grid-template-columns: 1fr;
+  }
+  .service-category-hero-media {
+    order: -1;
+    min-height: 240px;
+  }
+  .catalog-products-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .catalog-product-summary {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .service-page-intro,
+  .service-page-section-heading,
+  .service-page-conversation,
+  .service-page-prepare,
+  .service-catalog-header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .service-features-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .service-page-intro-copy {
+    padding-top: 0;
+  }
+  .service-page-conversation-image,
+  .service-page-conversation-image img {
+    min-height: 340px;
+    max-height: 440px;
+  }
+  .service-page-hero-content {
+    padding: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .neo-service-shell .neo-public-main {
+    width: min(100% - 32px, 1200px);
+    padding-top: 112px;
+    padding-bottom: 72px;
+  }
+  .service-page-intro {
+    padding: 60px 0 40px;
+  }
+  .service-catalog-wrapper {
+    padding-bottom: 60px;
+  }
+  .service-catalog-nav {
+    grid-template-columns: 1fr;
+  }
+  .service-category-hero-copy {
+    padding: 24px 20px;
+  }
+  .hero-copy-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-consult-btn {
+    width: 100%;
+  }
+  .hero-detail-link {
+    align-self: center;
+  }
+  .catalog-product-body {
+    padding: 20px 18px;
+  }
+  .service-legal-partnership-box {
+    flex-direction: column;
+    padding: 18px;
+  }
+  .service-page-hero {
+    min-height: 520px;
+    border-radius: 20px;
+  }
+  .service-page-hero::after {
+    background: linear-gradient(0deg, rgba(15, 15, 15, 0.92), rgba(15, 15, 15, 0.35) 78%);
+  }
+  .service-page-hero-content {
+    padding: 24px;
+  }
+  .service-page-hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+  .service-page-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .service-page-cta {
+    min-height: 500px;
+    align-items: end;
+    margin-top: 70px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .service-page-cta-content {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-page-button,
+  .service-catalog-tab-btn,
+  .catalog-tab-arrow,
+  .catalog-product-card,
+  .catalog-product-thumb {
+    transition: none;
+    transform: none;
+  }
+}
