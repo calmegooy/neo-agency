@@ -55,9 +55,6 @@ npm run dev
 
 Buka [http://127.0.0.1:3000](http://127.0.0.1:3000). Aplikasi tidak memerlukan database eksternal atau layanan email untuk demo lokal. Jalankan perintah aplikasi dari `apps/web`.
 
-> [!IMPORTANT]
-> Gunakan data fiktif dan jalankan aplikasi secara lokal. Login masih berupa simulasi di browser, dan API belum memeriksa hak akses di server. Jangan masukkan data pribadi atau medis nyata.
-
 ## Coba alur demo
 
 ### Pengajuan dan pelacakan
