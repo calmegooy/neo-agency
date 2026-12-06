@@ -7,22 +7,7 @@ import {
   writeConsultations,
 } from "@/lib/server/consultation-store";
 import { generateUniqueReference } from "@/lib/server/reference";
-
-function validateIndonesianPhone(phone: string): boolean {
-  if (!phone.trim()) return true;
-  const clean = phone.trim();
-  const digits = clean.replace(/\D/g, "");
-  if (clean.startsWith("+62")) {
-    return digits.startsWith("628") && digits.length >= 11 && digits.length <= 15;
-  }
-  if (digits.startsWith("628")) {
-    return digits.length >= 11 && digits.length <= 15;
-  }
-  if (digits.startsWith("08")) {
-    return digits.length >= 10 && digits.length <= 14;
-  }
-  return false;
-}
+import { normalizeEmail, validateConsultationInput } from "@/lib/validation";
 
 function sanitizePublicConsultation(item: DemoConsultation) {
   return {
@@ -46,7 +31,7 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const ref = searchParams.get("ref")?.trim() ?? "";
-    const email = searchParams.get("email")?.trim().toLowerCase() ?? "";
+    const email = normalizeEmail(searchParams.get("email"));
 
     if (!ref || !email) {
       return NextResponse.json(
@@ -76,6 +61,17 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    const { fileName, fileSize } = body;
+    const validation = validateConsultationInput(body, {
+      fallbackServiceId: "SRV-CUSTOM-20",
+    });
+    if (!validation.valid) {
+      return NextResponse.json(
+        { error: validation.error, fields: validation.fieldErrors },
+        { status: 400 }
+      );
+    }
+
     const {
       serviceId,
       serviceName,
@@ -85,29 +81,7 @@ export async function POST(request: NextRequest) {
       companyName,
       subject,
       message,
-      fileName,
-      fileSize,
-    } = body;
-
-    // Backend validations
-    if (!requesterName || requesterName.trim().length < 2) {
-      return NextResponse.json({ error: "Nama pemohon minimal 2 karakter" }, { status: 400 });
-    }
-    if (!requesterEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requesterEmail)) {
-      return NextResponse.json({ error: "Format email tidak valid" }, { status: 400 });
-    }
-    if (requesterPhone && !validateIndonesianPhone(requesterPhone)) {
-      return NextResponse.json(
-        { error: "Format nomor WhatsApp tidak valid. Gunakan format Indonesia diawali 08 atau +628." },
-        { status: 400 }
-      );
-    }
-    if (!subject || subject.trim().length < 5) {
-      return NextResponse.json({ error: "Subjek pengajuan minimal 5 karakter" }, { status: 400 });
-    }
-    if (!message || message.trim().length < 20) {
-      return NextResponse.json({ error: "Uraian kebutuhan minimal 20 karakter" }, { status: 400 });
-    }
+    } = validation.data;
 
     const currentList = readConsultations();
     const idempotencyKey = request.headers.get("idempotency-key")?.trim() ?? "";
@@ -134,8 +108,8 @@ export async function POST(request: NextRequest) {
     // Check duplicate within 24 hours
     const duplicateWindowMs = 24 * 60 * 60 * 1000;
     const existing = currentList.find((c) => {
-      const isSameEmail = c.requesterEmail.toLowerCase() === requesterEmail.trim().toLowerCase();
-      const isSameSubject = c.subject.toLowerCase() === subject.trim().toLowerCase();
+      const isSameEmail = normalizeEmail(c.requesterEmail) === requesterEmail;
+      const isSameSubject = c.subject.trim().toLowerCase() === subject.toLowerCase();
       const timeDiff = now.getTime() - new Date(c.createdAt).getTime();
       return isSameEmail && isSameSubject && timeDiff < duplicateWindowMs;
     });
@@ -147,14 +121,14 @@ export async function POST(request: NextRequest) {
     const newConsultation: DemoConsultation = {
       id: newId,
       organizationId: null,
-      serviceId: serviceId || "SRV-CUSTOM-20",
-      serviceName: serviceName || "Konsultasi Asuransi Kumpulan",
-      requesterName: requesterName.trim(),
-      requesterEmail: requesterEmail.trim(),
-      requesterPhone: requesterPhone?.trim() || null,
-      companyName: companyName?.trim() || null,
-      subject: subject.trim(),
-      message: message.trim(),
+      serviceId,
+      serviceName,
+      requesterName,
+      requesterEmail,
+      requesterPhone,
+      companyName: companyName ?? "",
+      subject,
+      message,
       sourceChannel: "PUBLIC_FORM",
       status: "NEW",
       reviewFlag: existing ? "POSSIBLE_DUPLICATE" : "NONE",

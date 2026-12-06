@@ -6,6 +6,7 @@ import { ArrowRight, ShieldCheck, Paperclip, FileText, X, AlertCircle } from "lu
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { demoServices, type DemoService } from "@/lib/neo-prototype";
 import { getAdminServices, submitPublicRequest } from "@/lib/public-prototype";
+import { validateConsultationInput, validateIndonesianPhone } from "@/lib/validation";
 import "./kontak.css";
 
 const defaultPublicServices = demoServices.filter(
@@ -48,22 +49,6 @@ export default function ContactPage() {
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
 
-  function validateIndonesianPhone(val: string): boolean {
-    if (!val.trim()) return true;
-    const clean = val.trim();
-    const digits = clean.replace(/\D/g, "");
-    if (clean.startsWith("+62")) {
-      return digits.startsWith("628") && digits.length >= 11 && digits.length <= 15;
-    }
-    if (digits.startsWith("628")) {
-      return digits.length >= 11 && digits.length <= 15;
-    }
-    if (digits.startsWith("08")) {
-      return digits.length >= 10 && digits.length <= 14;
-    }
-    return false;
-  }
-
   function handleFileSelect(event: React.ChangeEvent<HTMLInputElement>) {
     setFileError("");
     const file = event.target.files?.[0];
@@ -93,37 +78,42 @@ export default function ContactPage() {
     event.preventDefault();
     if (isSubmitting) return;
     setError("");
-
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanPhone = phone.trim();
-    const cleanCompany = company.trim();
-    const cleanSubject = subject.trim();
-    const cleanMessage = message.trim();
-
     setPhoneError("");
-    if (cleanPhone && !validateIndonesianPhone(cleanPhone)) {
-      setPhoneError("Format nomor WhatsApp tidak valid. Gunakan format Indonesia diawali 08 atau +628 (10-14 digit).");
-      setError("Harap periksa kembali format nomor WhatsApp Anda.");
+
+    const selectedServiceName = publicServices.find((s) => s.id === serviceId)?.name;
+    const validation = validateConsultationInput(
+      {
+        serviceId,
+        serviceName: selectedServiceName,
+        requesterName: name,
+        requesterEmail: email,
+        requesterPhone: phone,
+        companyName: company,
+        subject,
+        message,
+        consent,
+      },
+      { requireConsent: true }
+    );
+
+    if (!validation.valid) {
+      if (validation.fieldErrors.requesterPhone) {
+        setPhoneError(validation.fieldErrors.requesterPhone);
+        setError("Harap periksa kembali format nomor WhatsApp Anda.");
+      } else {
+        setError("Periksa kembali isian formulir dan persetujuan privasi sebelum mengirim.");
+      }
       return;
     }
 
-    if (
-      !serviceId ||
-      cleanName.length < 2 ||
-      cleanName.length > 100 ||
-      cleanSubject.length < 5 ||
-      cleanSubject.length > 150 ||
-      cleanMessage.length < 20 ||
-      cleanMessage.length > 2000 ||
-      cleanEmail.length > 150 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) ||
-      cleanCompany.length > 150 ||
-      !consent
-    ) {
-      setError("Periksa kembali isian formulir dan persetujuan privasi sebelum mengirim.");
-      return;
-    }
+    const {
+      requesterName: cleanName,
+      requesterEmail: cleanEmail,
+      requesterPhone: cleanPhone,
+      companyName: cleanCompany,
+      subject: cleanSubject,
+      message: cleanMessage,
+    } = validation.data;
 
     setIsSubmitting(true);
     const activeKey = idempotencyKey || generateIdempotencyKey();
@@ -133,8 +123,8 @@ export default function ContactPage() {
       serviceId,
       requesterName: cleanName,
       requesterEmail: cleanEmail,
-      requesterPhone: cleanPhone || null,
-      companyName: cleanCompany || null,
+      requesterPhone: cleanPhone,
+      companyName: cleanCompany,
       subject: cleanSubject,
       message: cleanMessage,
     });
@@ -149,11 +139,11 @@ export default function ContactPage() {
         },
         body: JSON.stringify({
           serviceId,
-          serviceName: publicServices.find((s) => s.id === serviceId)?.name,
+          serviceName: selectedServiceName,
           requesterName: cleanName,
           requesterEmail: cleanEmail,
-          requesterPhone: cleanPhone || null,
-          companyName: cleanCompany || null,
+          requesterPhone: cleanPhone,
+          companyName: cleanCompany,
           subject: cleanSubject,
           message: cleanMessage,
           fileName: attachedFile ? attachedFile.name : null,
