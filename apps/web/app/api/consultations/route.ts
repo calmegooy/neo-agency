@@ -1,42 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { demoConsultations, type DemoConsultation, type ConsultationStatus, type ReviewFlag } from "@/lib/neo-prototype";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "consultations.json");
-
-function readConsultations(): DemoConsultation[] {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(DATA_FILE)) {
-      fs.writeFileSync(DATA_FILE, JSON.stringify(demoConsultations, null, 2), "utf-8");
-      return demoConsultations;
-    }
-    const raw = fs.readFileSync(DATA_FILE, "utf-8");
-    const data = JSON.parse(raw);
-    if (Array.isArray(data) && data.length > 0) {
-      return data;
-    }
-    return demoConsultations;
-  } catch (err) {
-    console.error("Error reading consultations file, falling back to demo data:", err);
-    return demoConsultations;
-  }
-}
-
-function writeConsultations(data: DemoConsultation[]) {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error writing consultations file:", err);
-  }
-}
+import { type DemoConsultation, type ConsultationStatus } from "@/lib/neo-prototype";
+import { readConsultations, writeConsultations } from "@/lib/server/consultation-store";
 
 function validateIndonesianPhone(phone: string): boolean {
   if (!phone.trim()) return true;
@@ -55,26 +19,31 @@ function validateIndonesianPhone(phone: string): boolean {
 }
 
 export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const ref = searchParams.get("ref");
-  const email = searchParams.get("email");
+  try {
+    const { searchParams } = new URL(request.url);
+    const ref = searchParams.get("ref");
+    const email = searchParams.get("email");
 
-  const list = readConsultations();
+    const list = readConsultations();
 
-  // If tracking query
-  if (ref && email) {
-    const match = list.find(
-      (c) =>
-        c.id.toUpperCase() === ref.trim().toUpperCase() &&
-        c.requesterEmail.toLowerCase() === email.trim().toLowerCase()
-    );
-    if (!match) {
-      return NextResponse.json({ error: "Permintaan tidak ditemukan" }, { status: 404 });
+    // If tracking query
+    if (ref && email) {
+      const match = list.find(
+        (c) =>
+          c.id.toUpperCase() === ref.trim().toUpperCase() &&
+          c.requesterEmail.toLowerCase() === email.trim().toLowerCase()
+      );
+      if (!match) {
+        return NextResponse.json({ error: "Permintaan tidak ditemukan" }, { status: 404 });
+      }
+      return NextResponse.json({ consultation: match });
     }
-    return NextResponse.json({ consultation: match });
-  }
 
-  return NextResponse.json({ consultations: list });
+    return NextResponse.json({ consultations: list });
+  } catch (err) {
+    console.error("GET /api/consultations storage error:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.json({ error: "Gagal membaca data konsultasi." }, { status: 500 });
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -170,18 +139,18 @@ export async function POST(request: NextRequest) {
       internalNote: fileName ? `Lampiran terlampir: ${fileName} (${(fileSize / 1024 / 1024).toFixed(2)} MB)` : "-",
     };
 
-    // Prepend to list and persist
+    // Prepend to list and persist atomically before acknowledging success
     const updated = [newConsultation, ...currentList];
-    writeConsultations(updated);
+    writeConsultations(updated, "create");
 
     return NextResponse.json({
       success: true,
       kind: existing ? "duplicate" : "accepted",
       consultation: newConsultation,
     });
-  } catch (err: any) {
-    console.error("POST /api/consultations error:", err);
-    return NextResponse.json({ error: "Gagal memproses permohonan konsultasi" }, { status: 500 });
+  } catch (err: unknown) {
+    console.error("POST /api/consultations error:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.json({ error: "Gagal menyimpan data konsultasi. Silakan coba lagi." }, { status: 500 });
   }
 }
 
@@ -226,11 +195,11 @@ export async function PATCH(request: NextRequest) {
     };
 
     currentList[targetIdx] = updatedItem;
-    writeConsultations(currentList);
+    writeConsultations(currentList, "patch");
 
     return NextResponse.json({ success: true, consultation: updatedItem });
-  } catch (err: any) {
-    console.error("PATCH /api/consultations error:", err);
+  } catch (err: unknown) {
+    console.error("PATCH /api/consultations error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Gagal memperbarui status konsultasi" }, { status: 500 });
   }
 }

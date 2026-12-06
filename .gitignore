@@ -27,7 +27,7 @@ apps/web/e2e_demo/
 .env
 .env.*
 !.env.example
-/apps/web/data/consultations.json
+/apps/web/data/
 /apps/web/public/prucorporate.jpg
 /apps/web/public/pruworks-custom.jpg
 backups/
