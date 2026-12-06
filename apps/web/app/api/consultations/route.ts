@@ -6,6 +6,7 @@ import {
   saveIdempotencyRecord,
   writeConsultations,
 } from "@/lib/server/consultation-store";
+import { generateUniqueReference } from "@/lib/server/reference";
 
 function validateIndonesianPhone(phone: string): boolean {
   if (!phone.trim()) return true;
@@ -139,10 +140,9 @@ export async function POST(request: NextRequest) {
       return isSameEmail && isSameSubject && timeDiff < duplicateWindowMs;
     });
 
-    // Generate unique Reference ID: NA-YYYYMMDD-XXXX
-    const dateStr = nowIso.slice(0, 10).replace(/-/g, "");
-    const randomHex = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const newId = `NA-${dateStr}-${randomHex}`;
+    // Generate unique cryptographic Reference ID: NA-YYYYMMDD-XXXXXX
+    const existingIds = new Set(currentList.map((c) => c.id.toUpperCase()));
+    const newId = generateUniqueReference(now, existingIds);
 
     const newConsultation: DemoConsultation = {
       id: newId,
