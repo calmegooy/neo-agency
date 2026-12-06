@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, ShieldCheck, Paperclip, FileText, X, AlertCircle } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { demoServices, type DemoService } from "@/lib/neo-prototype";
 import { getAdminServices } from "@/lib/public-prototype";
@@ -46,33 +46,6 @@ export default function ContactPage() {
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
   const [phoneError, setPhoneError] = useState("");
-  const [attachedFile, setAttachedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState("");
-
-  function handleFileSelect(event: React.ChangeEvent<HTMLInputElement>) {
-    setFileError("");
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    const allowedExtensions = [".pdf", ".xlsx", ".xls", ".docx", ".doc", ".zip"];
-    const ext = "." + file.name.split(".").pop()?.toLowerCase();
-    if (!allowedExtensions.includes(ext)) {
-      setFileError("Format file tidak didukung. Harap unggah dokumen berekstensi .pdf, .xlsx, .docx, atau .zip.");
-      event.target.value = "";
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setFileError("Ukuran file melebihi batas maksimal 5 MB.");
-      event.target.value = "";
-      return;
-    }
-    setAttachedFile(file);
-  }
-
-  function removeAttachedFile() {
-    setAttachedFile(null);
-    setFileError("");
-  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -135,8 +108,6 @@ export default function ContactPage() {
           companyName: cleanCompany,
           subject: cleanSubject,
           message: cleanMessage,
-          fileName: attachedFile ? attachedFile.name : null,
-          fileSize: attachedFile ? attachedFile.size : null,
         }),
       });
 
@@ -368,59 +339,6 @@ export default function ContactPage() {
                       placeholder="Jelaskan gambaran umum organisasi, estimasi jumlah karyawan dan tanggungan yang diikutsertakan, serta modul perlindungan yang menjadi prioritas (tanpa mencantumkan data medis pribadi individu)."
                     />
                     <small>{message.length}/2000 karakter</small>
-                  </div>
-
-                  <div className="contact-form-field full">
-                    <label htmlFor="attachment">
-                      Lampiran Dokumen Pendukung <span className="contact-optional">opsional (Maks. 5 MB)</span>
-                    </label>
-                    <p className="contact-field-hint">
-                      Unggah profil perusahaan, rincian susunan peserta, atau draf kebutuhan (PDF, Excel, Word, atau ZIP).
-                    </p>
-
-                    {!attachedFile ? (
-                      <div className="contact-file-upload-box">
-                        <input
-                          id="attachment"
-                          type="file"
-                          accept=".pdf,.xlsx,.xls,.docx,.doc,.zip"
-                          onChange={handleFileSelect}
-                          className="contact-file-input"
-                        />
-                        <label htmlFor="attachment" className="contact-file-dropzone">
-                          <Paperclip size={20} className="contact-upload-icon" aria-hidden="true" />
-                          <div className="contact-upload-text">
-                            <strong>Pilih atau seret dokumen ke sini</strong>
-                            <small>Maksimal 5 MB (.pdf, .xlsx, .docx, .zip)</small>
-                          </div>
-                        </label>
-                      </div>
-                    ) : (
-                      <div className="contact-file-selected-card">
-                        <div className="contact-file-info">
-                          <FileText size={24} className="contact-file-icon" aria-hidden="true" />
-                          <div>
-                            <strong>{attachedFile.name}</strong>
-                            <small>{(attachedFile.size / 1024 / 1024).toFixed(2)} MB • Dokumen siap ditinjau</small>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={removeAttachedFile}
-                          className="contact-file-remove-btn"
-                          aria-label="Hapus file lampiran"
-                        >
-                          <X size={16} aria-hidden="true" /> Hapus
-                        </button>
-                      </div>
-                    )}
-
-                    {fileError && (
-                      <div className="contact-field-error-box">
-                        <AlertCircle size={15} aria-hidden="true" />
-                        <span>{fileError}</span>
-                      </div>
-                    )}
                   </div>
                 </div>
 

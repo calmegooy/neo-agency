@@ -61,7 +61,6 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { fileName, fileSize } = body;
     const validation = validateConsultationInput(body, {
       fallbackServiceId: "SRV-CUSTOM-20",
     });
@@ -154,7 +153,7 @@ export async function POST(request: NextRequest) {
 
       orgAccess: null,
       sharedSummary: null,
-      internalNote: fileName ? `Lampiran terlampir: ${fileName} (${(fileSize / 1024 / 1024).toFixed(2)} MB)` : "-",
+      internalNote: "-",
     };
 
     // Prepend to list and persist atomically before acknowledging success
