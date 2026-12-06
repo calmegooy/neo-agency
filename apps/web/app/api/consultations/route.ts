@@ -18,28 +18,49 @@ function validateIndonesianPhone(phone: string): boolean {
   return false;
 }
 
+function sanitizePublicConsultation(item: DemoConsultation) {
+  return {
+    id: item.id,
+    status: item.status,
+    serviceName: item.serviceName,
+    subject: item.subject,
+    companyName: item.companyName,
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt,
+    statusHistory: item.statusHistory.map(({ oldStatus, newStatus, changedAt, reason }) => ({
+      oldStatus,
+      newStatus,
+      changedAt,
+      reason,
+    })),
+  };
+}
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const ref = searchParams.get("ref");
-    const email = searchParams.get("email");
+    const ref = searchParams.get("ref")?.trim() ?? "";
+    const email = searchParams.get("email")?.trim().toLowerCase() ?? "";
 
-    const list = readConsultations();
-
-    // If tracking query
-    if (ref && email) {
-      const match = list.find(
-        (c) =>
-          c.id.toUpperCase() === ref.trim().toUpperCase() &&
-          c.requesterEmail.toLowerCase() === email.trim().toLowerCase()
+    if (!ref || !email) {
+      return NextResponse.json(
+        { error: "Parameter ref dan email wajib disertakan." },
+        { status: 400 }
       );
-      if (!match) {
-        return NextResponse.json({ error: "Permintaan tidak ditemukan" }, { status: 404 });
-      }
-      return NextResponse.json({ consultation: match });
     }
 
-    return NextResponse.json({ consultations: list });
+    const list = readConsultations();
+    const match = list.find(
+      (c) =>
+        c.id.toUpperCase() === ref.toUpperCase() &&
+        c.requesterEmail.toLowerCase() === email
+    );
+
+    if (!match) {
+      return NextResponse.json({ error: "Permintaan tidak ditemukan" }, { status: 404 });
+    }
+
+    return NextResponse.json({ consultation: sanitizePublicConsultation(match) });
   } catch (err) {
     console.error("GET /api/consultations storage error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Gagal membaca data konsultasi." }, { status: 500 });
