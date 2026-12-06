@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, ShieldCheck, Paperclip, FileText, X, AlertCircle } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { demoServices, type DemoService } from "@/lib/neo-prototype";
-import { getAdminServices, submitPublicRequest } from "@/lib/public-prototype";
+import { getAdminServices } from "@/lib/public-prototype";
 import { validateConsultationInput, validateIndonesianPhone } from "@/lib/validation";
 import "./kontak.css";
 
@@ -74,7 +74,7 @@ export default function ContactPage() {
     setFileError("");
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSubmitting) return;
     setError("");
@@ -119,19 +119,8 @@ export default function ContactPage() {
     const activeKey = idempotencyKey || generateIdempotencyKey();
     if (!idempotencyKey) setIdempotencyKey(activeKey);
 
-    const result = submitPublicRequest({
-      serviceId,
-      requesterName: cleanName,
-      requesterEmail: cleanEmail,
-      requesterPhone: cleanPhone,
-      companyName: cleanCompany,
-      subject: cleanSubject,
-      message: cleanMessage,
-    });
-
-    // Backend API persistence sync
     try {
-      fetch("/api/consultations", {
+      const response = await fetch("/api/consultations", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -149,24 +138,38 @@ export default function ContactPage() {
           fileName: attachedFile ? attachedFile.name : null,
           fileSize: attachedFile ? attachedFile.size : null,
         }),
-      })
-        .catch((err) => console.warn("Backend sync notice:", err))
-        .finally(() => setIsSubmitting(false));
+      });
+
+      const payload: {
+        success?: boolean;
+        error?: string;
+        consultation?: { id?: string; serviceName?: string };
+      } | null = await response.json().catch(() => null);
+
+      const persistedRef = payload?.consultation?.id;
+      if (!response.ok || !payload?.success || !persistedRef) {
+        setIsSubmitting(false);
+        setError(
+          payload?.error ||
+            "Pengajuan belum tersimpan di server. Periksa koneksi Anda lalu coba lagi."
+        );
+        return;
+      }
+
+      const params = new URLSearchParams({
+        ref: persistedRef,
+        service: payload.consultation?.serviceName || selectedServiceName || "Konsultasi",
+        subject: cleanSubject,
+      });
+      if (cleanCompany) {
+        params.set("company", cleanCompany);
+      }
+
+      router.push(`/konfirmasi?${params.toString()}`);
     } catch {
       setIsSubmitting(false);
+      setError("Koneksi ke server terputus. Isian Anda tetap tersimpan di layar, silakan coba lagi.");
     }
-
-    if (result.kind === "accepted") {
-      router.push("/konfirmasi");
-      return;
-    }
-
-    setIsSubmitting(false);
-    setError(
-      result.kind === "duplicate"
-        ? "Permintaan serupa baru saja dikirimkan. Silakan periksa kotak masuk email atau pantau status di halaman Lacak Permintaan."
-        : "Sistem tidak dapat memproses penyimpanan permintaan saat ini. Silakan coba beberapa saat lagi."
-    );
   }
 
   return (
