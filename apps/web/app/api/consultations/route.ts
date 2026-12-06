@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { type DemoConsultation, type ConsultationStatus } from "@/lib/neo-prototype";
-import { readConsultations, writeConsultations } from "@/lib/server/consultation-store";
+import {
+  findIdempotentConsultationId,
+  readConsultations,
+  saveIdempotencyRecord,
+  writeConsultations,
+} from "@/lib/server/consultation-store";
 
 function validateIndonesianPhone(phone: string): boolean {
   if (!phone.trim()) return true;
@@ -104,6 +109,24 @@ export async function POST(request: NextRequest) {
     }
 
     const currentList = readConsultations();
+    const idempotencyKey = request.headers.get("idempotency-key")?.trim() ?? "";
+    if (idempotencyKey) {
+      const existingId = findIdempotentConsultationId(idempotencyKey);
+      if (existingId) {
+        const replayed = currentList.find((c) => c.id === existingId);
+        if (replayed) {
+          return NextResponse.json(
+            {
+              success: true,
+              kind: "idempotent_replay",
+              consultation: replayed,
+            },
+            { status: 200 }
+          );
+        }
+      }
+    }
+
     const now = new Date();
     const nowIso = now.toISOString();
 
@@ -163,6 +186,9 @@ export async function POST(request: NextRequest) {
     // Prepend to list and persist atomically before acknowledging success
     const updated = [newConsultation, ...currentList];
     writeConsultations(updated, "create");
+    if (idempotencyKey) {
+      saveIdempotencyRecord(idempotencyKey, newId);
+    }
 
     return NextResponse.json({
       success: true,

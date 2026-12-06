@@ -12,12 +12,22 @@ const defaultPublicServices = demoServices.filter(
   (service) => service.isActive && service.publicationStatus === "PUBLISHED"
 );
 
+function generateIdempotencyKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export default function ContactPage() {
   const router = useRouter();
   const [publicServices, setPublicServices] = useState<DemoService[]>(defaultPublicServices);
   const [serviceId, setServiceId] = useState(defaultPublicServices[0]?.id ?? "SRV-CUSTOM-20");
+  const [idempotencyKey, setIdempotencyKey] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    setIdempotencyKey(generateIdempotencyKey());
     const loaded = getAdminServices().filter(
       (service) => service.isActive && service.publicationStatus === "PUBLISHED"
     );
@@ -81,6 +91,7 @@ export default function ContactPage() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
     setError("");
 
     const cleanName = name.trim();
@@ -114,6 +125,10 @@ export default function ContactPage() {
       return;
     }
 
+    setIsSubmitting(true);
+    const activeKey = idempotencyKey || generateIdempotencyKey();
+    if (!idempotencyKey) setIdempotencyKey(activeKey);
+
     const result = submitPublicRequest({
       serviceId,
       requesterName: cleanName,
@@ -128,7 +143,10 @@ export default function ContactPage() {
     try {
       fetch("/api/consultations", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": activeKey,
+        },
         body: JSON.stringify({
           serviceId,
           serviceName: publicServices.find((s) => s.id === serviceId)?.name,
@@ -141,9 +159,11 @@ export default function ContactPage() {
           fileName: attachedFile ? attachedFile.name : null,
           fileSize: attachedFile ? attachedFile.size : null,
         }),
-      }).catch((err) => console.warn("Backend sync notice:", err));
+      })
+        .catch((err) => console.warn("Backend sync notice:", err))
+        .finally(() => setIsSubmitting(false));
     } catch {
-      // client-side continues smoothly
+      setIsSubmitting(false);
     }
 
     if (result.kind === "accepted") {
@@ -151,6 +171,7 @@ export default function ContactPage() {
       return;
     }
 
+    setIsSubmitting(false);
     setError(
       result.kind === "duplicate"
         ? "Permintaan serupa baru saja dikirimkan. Silakan periksa kotak masuk email atau pantau status di halaman Lacak Permintaan."
@@ -447,8 +468,10 @@ export default function ContactPage() {
                 <button
                   className="contact-page-button contact-page-button-dark"
                   type="submit"
+                  disabled={isSubmitting}
                 >
-                  Kirim Permintaan Konsultasi <ArrowRight size={18} aria-hidden="true" />
+                  {isSubmitting ? "Mengirim..." : "Kirim Permintaan Konsultasi"}{" "}
+                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
               </form>
             </section>

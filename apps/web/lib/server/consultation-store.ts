@@ -2,6 +2,14 @@ import fs from "fs";
 import path from "path";
 import { demoConsultations, type DemoConsultation } from "@/lib/neo-prototype";
 
+const IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+export type IdempotencyRecord = {
+  key: string;
+  consultationId: string;
+  createdAt: string;
+};
+
 export function getDataDir(): string {
   const configured = process.env.NEO_DATA_DIR?.trim();
   return configured ? path.resolve(configured) : path.join(process.cwd(), "data");
@@ -9,6 +17,10 @@ export function getDataDir(): string {
 
 export function getConsultationsFilePath(): string {
   return path.join(getDataDir(), "consultations.json");
+}
+
+export function getIdempotencyFilePath(): string {
+  return path.join(getDataDir(), "idempotency-keys.json");
 }
 
 export function ensureDataDir(): string {
@@ -61,4 +73,44 @@ export function readConsultations(): DemoConsultation[] {
     throw new Error("Invalid consultations store format");
   }
   return parsed as DemoConsultation[];
+}
+
+export function readIdempotencyRecords(now = Date.now()): IdempotencyRecord[] {
+  ensureDataDir();
+  const filePath = getIdempotencyFilePath();
+  if (!fs.existsSync(filePath)) {
+    return [];
+  }
+  const raw = fs.readFileSync(filePath, "utf-8");
+  const parsed: unknown = JSON.parse(raw);
+  if (!Array.isArray(parsed)) {
+    throw new Error("Invalid idempotency store format");
+  }
+  return (parsed as IdempotencyRecord[]).filter((record) => {
+    if (!record || typeof record.key !== "string" || typeof record.consultationId !== "string") {
+      return false;
+    }
+    const timestamp = Date.parse(record.createdAt);
+    return Number.isFinite(timestamp) && now - timestamp <= IDEMPOTENCY_WINDOW_MS;
+  });
+}
+
+export function findIdempotentConsultationId(key: string): string | null {
+  const cleanKey = key.trim();
+  if (!cleanKey) return null;
+  const records = readIdempotencyRecords();
+  return records.find((record) => record.key === cleanKey)?.consultationId ?? null;
+}
+
+export function saveIdempotencyRecord(key: string, consultationId: string): void {
+  const cleanKey = key.trim();
+  if (!cleanKey) return;
+  const now = Date.now();
+  const records = readIdempotencyRecords(now).filter((record) => record.key !== cleanKey);
+  records.unshift({
+    key: cleanKey,
+    consultationId,
+    createdAt: new Date(now).toISOString(),
+  });
+  writeJsonAtomic(getIdempotencyFilePath(), records);
 }
