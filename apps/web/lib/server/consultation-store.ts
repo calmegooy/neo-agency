@@ -31,6 +31,18 @@ export function ensureDataDir(): string {
   return dir;
 }
 
+export function verifyDataDirWritable(): boolean {
+  try {
+    const dir = ensureDataDir();
+    const probePath = path.join(dir, `.health-probe-${process.pid}-${Date.now()}`);
+    fs.writeFileSync(probePath, "ok", "utf-8");
+    fs.unlinkSync(probePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function writeJsonAtomic(filePath: string, data: unknown): void {
   const dir = path.dirname(filePath);
   if (!fs.existsSync(dir)) {
