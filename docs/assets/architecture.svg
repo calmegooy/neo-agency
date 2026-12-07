@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 218" width="880" height="218" role="img" aria-label="Arsitektur hybrid Next.js dan Rust Neo Agency">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.2; rx: 10; }
+      .card-target { fill: #161b22; stroke: #6e7681; stroke-width: 1.2; stroke-dasharray: 5 4; rx: 10; }
+      .card-accent { fill: #f0f6fc; stroke: #f0f6fc; stroke-width: 1.2; rx: 10; }
+      .tag { font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; letter-spacing: 0.4px; }
+      .tag-dark { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #57606a; letter-spacing: 0.4px; }
+      .title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .title-dark { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0d1117; }
+      .desc { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .desc-dark { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #424a53; }
+      .arrow { stroke: #6e7681; stroke-width: 1.5; fill: none; }
+      .arrow-dash { stroke: #6e7681; stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+      .arrow-head { fill: #6e7681; }
+    </style>
+    <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-head"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="218" rx="12" class="bg"/>
+
+  <rect x="22" y="64" width="150" height="90" class="card"/>
+  <text x="36" y="84" class="tag">CLIENT</text>
+  <text x="36" y="103" class="title">Browser</text>
+  <text x="36" y="121" class="desc">Desktop &amp; mobile</text>
+  <text x="36" y="135" class="desc">Publik, HR, Admin,</text>
+  <text x="36" y="149" class="desc">dan Peserta</text>
+
+  <line x1="172" y1="109" x2="210" y2="109" class="arrow" marker-end="url(#ah2)"/>
+
+  <rect x="214" y="48" width="206" height="122" class="card"/>
+  <text x="228" y="68" class="tag">ACTIVE · apps/web</text>
+  <text x="228" y="87" class="title">Next.js 16.5 App Router</text>
+  <text x="228" y="105" class="desc">React 19 · TypeScript 5 · CSS</text>
+  <text x="228" y="123" class="desc">Shared validation (lib/validation.ts)</text>
+  <text x="228" y="137" class="desc">API interim: /api/consultations</text>
+  <text x="228" y="151" class="desc">&amp; /api/health</text>
+
+  <path d="M 420 82 L 478 82 L 478 58 L 516 58" class="arrow" marker-end="url(#ah2)"/>
+  <rect x="520" y="20" width="336" height="76" class="card"/>
+  <text x="534" y="40" class="tag">INTERIM STORE · AKTIF</text>
+  <text x="534" y="59" class="title">Atomic JSON Store + Backup Scripts</text>
+  <text x="534" y="77" class="desc">consultations.json (.tmp -&gt; rename) · idempotency-keys.json (24h)</text>
+
+  <path d="M 420 136 L 478 136 L 478 158 L 516 158" class="arrow-dash" marker-end="url(#ah2)"/>
+  <rect x="520" y="116" width="166" height="82" class="card-target"/>
+  <text x="534" y="136" class="tag">TARGET · apps/api</text>
+  <text x="534" y="155" class="title">Rust API Service</text>
+  <text x="534" y="173" class="desc">Axum · SQLx · Tokio</text>
+  <text x="534" y="187" class="desc">Argon2id · RBAC · Audit</text>
+
+  <line x1="686" y1="158" x2="714" y2="158" class="arrow-dash" marker-end="url(#ah2)"/>
+
+  <rect x="718" y="116" width="138" height="82" class="card-accent"/>
+  <text x="732" y="136" class="tag-dark">DATABASE</text>
+  <text x="732" y="155" class="title-dark">PostgreSQL 16</text>
+  <text x="732" y="173" class="desc-dark">Multi-tenant tables</text>
+  <text x="732" y="187" class="desc-dark">&amp; pg_dump restore</text>
+</svg>

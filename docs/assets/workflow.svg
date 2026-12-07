@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" aria-label="Alur konsultasi B2B2E Neo Agency">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.2; rx: 10; }
+      .card-group { fill: none; stroke: #30363d; stroke-width: 1.2; stroke-dasharray: 4 4; rx: 12; }
+      .card-final { fill: #f0f6fc; stroke: #f0f6fc; stroke-width: 1.2; rx: 10; }
+      .pill { fill: #21262d; stroke: #30363d; stroke-width: 1; rx: 5; }
+      .step-num { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
+      .step-num-dark { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; letter-spacing: 0.6px; }
+      .title { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .title-dark { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0d1117; }
+      .desc { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .desc-dark { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #424a53; }
+      .pill-text { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c9d1d9; }
+      .arrow { stroke: #6e7681; stroke-width: 1.5; fill: none; }
+      .arrow-head { fill: #6e7681; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-head"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="176" rx="12" class="bg"/>
+
+  <rect x="192" y="22" width="474" height="132" class="card-group"/>
+  <rect x="206" y="11" width="144" height="20" class="pill"/>
+  <text x="278" y="24.5" text-anchor="middle" class="pill-text">neo-agency workflow</text>
+
+  <rect x="20" y="42" width="148" height="94" class="card"/>
+  <text x="34" y="62" class="step-num">01 · HR / PIC</text>
+  <text x="34" y="81" class="title">Brief kebutuhan</text>
+  <text x="34" y="99" class="desc">Isi profil organisasi,</text>
+  <text x="34" y="113" class="desc">rentang tim &amp; prioritas</text>
+  <text x="34" y="127" class="desc">tanpa akun awal.</text>
+
+  <line x1="168" y1="89" x2="202" y2="89" class="arrow" marker-end="url(#ah)"/>
+
+  <rect x="206" y="42" width="140" height="94" class="card"/>
+  <text x="220" y="62" class="step-num">02 · SERVER</text>
+  <text x="220" y="81" class="title">Simpan &amp; ref</text>
+  <text x="220" y="99" class="desc">Validasi bersama,</text>
+  <text x="220" y="113" class="desc">idempotency 24 jam,</text>
+  <text x="220" y="127" class="desc">terbit NA-YYYYMMDD.</text>
+
+  <line x1="346" y1="89" x2="366" y2="89" class="arrow" marker-end="url(#ah)"/>
+
+  <rect x="370" y="42" width="132" height="94" class="card"/>
+  <text x="384" y="62" class="step-num">03 · ADMIN</text>
+  <text x="384" y="81" class="title">Penugasan</text>
+  <text x="384" y="99" class="desc">Tinjau antrean,</text>
+  <text x="384" y="113" class="desc">tetapkan konsultan</text>
+  <text x="384" y="127" class="desc">&amp; tenggat kerja.</text>
+
+  <line x1="502" y1="89" x2="522" y2="89" class="arrow" marker-end="url(#ah)"/>
+
+  <rect x="526" y="42" width="126" height="94" class="card"/>
+  <text x="540" y="62" class="step-num">04 · KONSULTAN</text>
+  <text x="540" y="81" class="title">Tindak lanjut</text>
+  <text x="540" y="99" class="desc">Pisahkan catatan</text>
+  <text x="540" y="113" class="desc">INTERNAL vs</text>
+  <text x="540" y="127" class="desc">SHARED ke HR.</text>
+
+  <line x1="652" y1="89" x2="688" y2="89" class="arrow" marker-end="url(#ah)"/>
+
+  <rect x="692" y="42" width="168" height="94" class="card-final"/>
+  <text x="706" y="62" class="step-num-dark">05 · OUTPUT HR</text>
+  <text x="706" y="81" class="title-dark">Ringkasan rapat</text>
+  <text x="706" y="99" class="desc-dark">Keputusan berversi,</text>
+  <text x="706" y="113" class="desc-dark">langkah berikutnya,</text>
+  <text x="706" y="127" class="desc-dark">&amp; info program peserta.</text>
+</svg>

@@ -2,22 +2,33 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, ShieldCheck, Paperclip, FileText, X, AlertCircle } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { demoServices, type DemoService } from "@/lib/neo-prototype";
-import { getAdminServices, submitPublicRequest } from "@/lib/public-prototype";
+import { getAdminServices } from "@/lib/public-prototype";
+import { validateConsultationInput, validateIndonesianPhone } from "@/lib/validation";
 import "./kontak.css";
 
 const defaultPublicServices = demoServices.filter(
   (service) => service.isActive && service.publicationStatus === "PUBLISHED"
 );
 
+function generateIdempotencyKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export default function ContactPage() {
   const router = useRouter();
   const [publicServices, setPublicServices] = useState<DemoService[]>(defaultPublicServices);
   const [serviceId, setServiceId] = useState(defaultPublicServices[0]?.id ?? "SRV-CUSTOM-20");
+  const [idempotencyKey, setIdempotencyKey] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    setIdempotencyKey(generateIdempotencyKey());
     const loaded = getAdminServices().filter(
       (service) => service.isActive && service.publicationStatus === "PUBLISHED"
     );
@@ -35,127 +46,101 @@ export default function ContactPage() {
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
   const [phoneError, setPhoneError] = useState("");
-  const [attachedFile, setAttachedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState("");
 
-  function validateIndonesianPhone(val: string): boolean {
-    if (!val.trim()) return true;
-    const clean = val.trim();
-    const digits = clean.replace(/\D/g, "");
-    if (clean.startsWith("+62")) {
-      return digits.startsWith("628") && digits.length >= 11 && digits.length <= 15;
-    }
-    if (digits.startsWith("628")) {
-      return digits.length >= 11 && digits.length <= 15;
-    }
-    if (digits.startsWith("08")) {
-      return digits.length >= 10 && digits.length <= 14;
-    }
-    return false;
-  }
-
-  function handleFileSelect(event: React.ChangeEvent<HTMLInputElement>) {
-    setFileError("");
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    const allowedExtensions = [".pdf", ".xlsx", ".xls", ".docx", ".doc", ".zip"];
-    const ext = "." + file.name.split(".").pop()?.toLowerCase();
-    if (!allowedExtensions.includes(ext)) {
-      setFileError("Format file tidak didukung. Harap unggah dokumen berekstensi .pdf, .xlsx, .docx, atau .zip.");
-      event.target.value = "";
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setFileError("Ukuran file melebihi batas maksimal 5 MB.");
-      event.target.value = "";
-      return;
-    }
-    setAttachedFile(file);
-  }
-
-  function removeAttachedFile() {
-    setAttachedFile(null);
-    setFileError("");
-  }
-
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
     setError("");
-
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanPhone = phone.trim();
-    const cleanCompany = company.trim();
-    const cleanSubject = subject.trim();
-    const cleanMessage = message.trim();
-
     setPhoneError("");
-    if (cleanPhone && !validateIndonesianPhone(cleanPhone)) {
-      setPhoneError("Format nomor WhatsApp tidak valid. Gunakan format Indonesia diawali 08 atau +628 (10-14 digit).");
-      setError("Harap periksa kembali format nomor WhatsApp Anda.");
+
+    const selectedServiceName = publicServices.find((s) => s.id === serviceId)?.name;
+    const validation = validateConsultationInput(
+      {
+        serviceId,
+        serviceName: selectedServiceName,
+        requesterName: name,
+        requesterEmail: email,
+        requesterPhone: phone,
+        companyName: company,
+        subject,
+        message,
+        consent,
+      },
+      { requireConsent: true }
+    );
+
+    if (!validation.valid) {
+      if (validation.fieldErrors.requesterPhone) {
+        setPhoneError(validation.fieldErrors.requesterPhone);
+        setError("Harap periksa kembali format nomor WhatsApp Anda.");
+      } else {
+        setError("Periksa kembali isian formulir dan persetujuan privasi sebelum mengirim.");
+      }
       return;
     }
 
-    if (
-      !serviceId ||
-      cleanName.length < 2 ||
-      cleanName.length > 100 ||
-      cleanSubject.length < 5 ||
-      cleanSubject.length > 150 ||
-      cleanMessage.length < 20 ||
-      cleanMessage.length > 2000 ||
-      cleanEmail.length > 150 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) ||
-      cleanCompany.length > 150 ||
-      !consent
-    ) {
-      setError("Periksa kembali isian formulir dan persetujuan privasi sebelum mengirim.");
-      return;
-    }
-
-    const result = submitPublicRequest({
-      serviceId,
+    const {
       requesterName: cleanName,
       requesterEmail: cleanEmail,
-      requesterPhone: cleanPhone || null,
-      companyName: cleanCompany || null,
+      requesterPhone: cleanPhone,
+      companyName: cleanCompany,
       subject: cleanSubject,
       message: cleanMessage,
-    });
+    } = validation.data;
 
-    // Backend API persistence sync
+    setIsSubmitting(true);
+    const activeKey = idempotencyKey || generateIdempotencyKey();
+    if (!idempotencyKey) setIdempotencyKey(activeKey);
+
     try {
-      fetch("/api/consultations", {
+      const response = await fetch("/api/consultations", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": activeKey,
+        },
         body: JSON.stringify({
           serviceId,
-          serviceName: publicServices.find((s) => s.id === serviceId)?.name,
+          serviceName: selectedServiceName,
           requesterName: cleanName,
           requesterEmail: cleanEmail,
-          requesterPhone: cleanPhone || null,
-          companyName: cleanCompany || null,
+          requesterPhone: cleanPhone,
+          companyName: cleanCompany,
           subject: cleanSubject,
           message: cleanMessage,
-          fileName: attachedFile ? attachedFile.name : null,
-          fileSize: attachedFile ? attachedFile.size : null,
         }),
-      }).catch((err) => console.warn("Backend sync notice:", err));
+      });
+
+      const payload: {
+        success?: boolean;
+        error?: string;
+        consultation?: { id?: string; serviceName?: string };
+      } | null = await response.json().catch(() => null);
+
+      const persistedRef = payload?.consultation?.id;
+      if (!response.ok || !payload?.success || !persistedRef) {
+        setIsSubmitting(false);
+        setError(
+          payload?.error ||
+            "Pengajuan belum tersimpan di server. Periksa koneksi Anda lalu coba lagi."
+        );
+        return;
+      }
+
+      const params = new URLSearchParams({
+        ref: persistedRef,
+        service: payload.consultation?.serviceName || selectedServiceName || "Konsultasi",
+        subject: cleanSubject,
+      });
+      if (cleanCompany) {
+        params.set("company", cleanCompany);
+      }
+
+      router.push(`/konfirmasi?${params.toString()}`);
     } catch {
-      // client-side continues smoothly
+      setIsSubmitting(false);
+      setError("Koneksi ke server terputus. Isian Anda tetap tersimpan di layar, silakan coba lagi.");
     }
-
-    if (result.kind === "accepted") {
-      router.push("/konfirmasi");
-      return;
-    }
-
-    setError(
-      result.kind === "duplicate"
-        ? "Permintaan serupa baru saja dikirimkan. Silakan periksa kotak masuk email atau pantau status di halaman Lacak Permintaan."
-        : "Sistem tidak dapat memproses penyimpanan permintaan saat ini. Silakan coba beberapa saat lagi."
-    );
   }
 
   return (
@@ -355,59 +340,6 @@ export default function ContactPage() {
                     />
                     <small>{message.length}/2000 karakter</small>
                   </div>
-
-                  <div className="contact-form-field full">
-                    <label htmlFor="attachment">
-                      Lampiran Dokumen Pendukung <span className="contact-optional">opsional (Maks. 5 MB)</span>
-                    </label>
-                    <p className="contact-field-hint">
-                      Unggah profil perusahaan, rincian susunan peserta, atau draf kebutuhan (PDF, Excel, Word, atau ZIP).
-                    </p>
-
-                    {!attachedFile ? (
-                      <div className="contact-file-upload-box">
-                        <input
-                          id="attachment"
-                          type="file"
-                          accept=".pdf,.xlsx,.xls,.docx,.doc,.zip"
-                          onChange={handleFileSelect}
-                          className="contact-file-input"
-                        />
-                        <label htmlFor="attachment" className="contact-file-dropzone">
-                          <Paperclip size={20} className="contact-upload-icon" aria-hidden="true" />
-                          <div className="contact-upload-text">
-                            <strong>Pilih atau seret dokumen ke sini</strong>
-                            <small>Maksimal 5 MB (.pdf, .xlsx, .docx, .zip)</small>
-                          </div>
-                        </label>
-                      </div>
-                    ) : (
-                      <div className="contact-file-selected-card">
-                        <div className="contact-file-info">
-                          <FileText size={24} className="contact-file-icon" aria-hidden="true" />
-                          <div>
-                            <strong>{attachedFile.name}</strong>
-                            <small>{(attachedFile.size / 1024 / 1024).toFixed(2)} MB • Dokumen siap ditinjau</small>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={removeAttachedFile}
-                          className="contact-file-remove-btn"
-                          aria-label="Hapus file lampiran"
-                        >
-                          <X size={16} aria-hidden="true" /> Hapus
-                        </button>
-                      </div>
-                    )}
-
-                    {fileError && (
-                      <div className="contact-field-error-box">
-                        <AlertCircle size={15} aria-hidden="true" />
-                        <span>{fileError}</span>
-                      </div>
-                    )}
-                  </div>
                 </div>
 
                 <div className="contact-privacy-note">
@@ -447,8 +379,10 @@ export default function ContactPage() {
                 <button
                   className="contact-page-button contact-page-button-dark"
                   type="submit"
+                  disabled={isSubmitting}
                 >
-                  Kirim Permintaan Konsultasi <ArrowRight size={18} aria-hidden="true" />
+                  {isSubmitting ? "Mengirim..." : "Kirim Permintaan Konsultasi"}{" "}
+                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
               </form>
             </section>
