@@ -111,23 +111,32 @@ Frontend memakai **Next.js 16.5 (App Router)**, **React 19**, **TypeScript 5**, 
 
 ```text
 neo-agency/
-├── README.md
+├── .github/                 Templat issue dan PR
+├── apps/
+│   ├── web/                 Frontend Next.js 16.5 + API interim (aktif)
+│   │   ├── app/             Halaman publik, portal, /api/consultations, /api/health
+│   │   ├── components/      Navigasi, layout, dan komponen antarmuka
+│   │   ├── lib/             Validator bersama, utilitas server, dan data contoh
+│   │   ├── public/          Logo, foto, dan aset statis
+│   │   ├── scripts/         Skrip backup & restore JSON interim
+│   │   ├── tests/           14 tes regresi responsif dan kontras
+│   │   └── package.json
+│   └── api/                 (Tahap berikutnya) Spesifikasi backend Rust (Axum + SQLx)
 ├── docs/
-│   ├── assets/
-│   │   ├── workflow.svg       Diagram alur kerja B2B2E
-│   │   └── architecture.svg   Diagram arsitektur hybrid Next.js + Rust
-│   └── backup-interim.md      Prosedur backup & restore JSON sementara
-└── apps/
-    ├── web/                   Frontend Next.js 16.5 + API interim (aktif)
-    │   ├── app/               Halaman publik, portal, /api/consultations, /api/health
-    │   ├── components/        Navigasi, layout, dan komponen antarmuka
-    │   ├── lib/               Validator bersama, utilitas server, dan data contoh
-    │   ├── public/            Logo, foto, dan aset statis
-    │   ├── scripts/           Skrip backup & restore JSON interim
-    │   ├── tests/             14 tes regresi responsif dan kontras
-    │   └── package.json
-    └── api/                   (Tahap berikutnya) Backend Rust (Axum + SQLx)
+│   ├── assets/              Diagram SVG alur kerja dan arsitektur
+│   ├── api-contract.md      Kontrak HTTP endpoint aktif & target
+│   ├── architecture.md      Rancangan teknis hybrid Next.js + Rust
+│   └── backup-interim.md    Prosedur backup & restore JSON sementara
+├── scripts/                 Skrip verifikasi lintas platform (verify.ps1 / verify.sh)
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+└── SECURITY.md
 ```
+
+Rujukan teknis lanjutan tersedia pada [arsitektur sistem](docs/architecture.md) dan [kontrak API](docs/api-contract.md).
 
 ---
 
@@ -162,3 +171,5 @@ Jalankan seluruh perintah dari `apps/web`:
 | --- | --- |
 | [Yoga Adiyatma](https://github.com/calmegooy) | Project Manager, Scrum Master, analis, backend Rust (`apps/api`), basis data, dan operasional server. |
 | [Ratih Intan Dwyatmasari](https://github.com/ratihintandwy) | UI/UX, integrasi frontend (`apps/web`), QA, skenario uji, dan dokumentasi pengguna. |
+
+Panduan pengembangan lokal ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan kerentanan di [SECURITY.md](SECURITY.md), riwayat perubahan di [CHANGELOG.md](CHANGELOG.md), kode etik di [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), dan lisensi di [LICENSE](LICENSE).
