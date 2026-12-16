@@ -27,9 +27,5 @@
   .benefit-detail-questions { padding: 36px 0 56px; }
   .benefit-detail-preparation { padding: 36px 0; }
 }
-.benefit-detail-visual { margin: 0 0 72px; }
-.benefit-detail-visual img { display: block; width: 100%; max-height: 510px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; }
 @media (max-width: 700px) {
-  .benefit-detail-visual { margin-bottom: 48px; }
-  .benefit-detail-visual img { aspect-ratio: 4 / 3; border-radius: 20px; }
 }

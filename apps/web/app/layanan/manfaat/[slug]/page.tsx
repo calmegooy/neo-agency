@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { benefitTopics } from "@/lib/public-content";
+import { benefits } from "@/lib/benefits";
+import { InteractiveServiceCatalog } from "../../InteractiveServiceCatalog";
 import "../../layanan.css";
 import "./manfaat.css";
 
@@ -71,7 +73,8 @@ export default async function BenefitPage({ params }: PageProps) {
   const { slug } = await params;
   const benefit = benefitTopics.find((item) => item.slug === slug);
   const detail = benefitDetails[slug];
-  if (!benefit || !detail) notFound();
+  const topic = benefits.find(item => item.slug === slug);
+  if (!benefit || !detail || !topic) notFound();
 
   return (
     <PublicPageShell className="neo-service-shell">
@@ -85,9 +88,7 @@ export default async function BenefitPage({ params }: PageProps) {
           <p>{detail.intro}</p>
         </header>
 
-        <figure className="benefit-detail-visual">
-          <img src={"/neo-manfaat-" + benefit.slug + ".webp"} alt={"Ilustrasi suasana " + benefit.title.toLowerCase()} width="1400" height="788" />
-        </figure>
+        <InteractiveServiceCatalog key={slug} topic={topic} />
 
         <section className="benefit-detail-questions" aria-labelledby="questions-title">
           <div>
@@ -105,8 +106,7 @@ export default async function BenefitPage({ params }: PageProps) {
           <p className="benefit-detail-label">UNTUK HR / PIC PERUSAHAAN</p>
           <h2 id="preparation-title">Sebelum memulai pembahasan</h2>
           <p>{detail.preparation}</p>
-          <p>Cakupan peserta, manfaat, batas, dan persyaratan mengikuti produk serta ketentuan polis yang berlaku.</p>
-          <Link className="benefit-detail-button" href="/kontak">Mulai konsultasi <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className="benefit-detail-button" href="#topik-manfaat">Pilih produk untuk dibahas <ArrowRight size={17} aria-hidden="true" /></Link>
         </section>
 
         <nav className="benefit-detail-more" aria-label="Topik manfaat lainnya">
