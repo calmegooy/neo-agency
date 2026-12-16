@@ -538,6 +538,19 @@ function log_action(PDO $pdo, string $action, string $resource, ?int $id): void
 
 $pdo = database();
 $action = (string) ($_GET['action'] ?? 'session');
+if (str_starts_with($action, 'workspace_') || str_starts_with($action, 'brief_')) {
+    require_once __DIR__ . '/workspace.php';
+    try {
+        workspace_dispatch($pdo, $action);
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        if ($error instanceof PDOException && $error->getCode() === '23000') {
+            fail('Data sudah terdaftar. Periksa kembali isian Anda.', 409);
+        }
+        error_log('Workspace: ' . get_class($error) . ' at line ' . $error->getLine());
+        fail('Permintaan belum dapat diproses. Coba kembali.', 500);
+    }
+}
 
 if ($action === 'site_status') {
     respond(['ok' => true, 'enabled' => website_enabled($pdo)]);
@@ -762,6 +775,7 @@ if ($action === 'login') {
         fail('Username atau password tidak sesuai.', 401);
     }
     clear_login_failures($pdo, $identifier);
+    $_SESSION = [];
     session_regenerate_id(true);
     $_SESSION['admin_id'] = (int) $admin['id'];
     $_SESSION['admin_username'] = (string) $admin['username'];
