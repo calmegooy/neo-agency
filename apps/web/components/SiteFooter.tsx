@@ -17,6 +17,7 @@ export function SiteFooter({ backToTopHref = "#main" }: { backToTopHref?: string
             <Link href="/layanan">Layanan</Link>
             <Link href="/cara-kerja">Cara Kerja</Link>
             <Link href="/faq">FAQ</Link>
+            <Link href="/privasi">Privasi</Link>
           </nav>
           <nav aria-label="Layanan pengunjung">
             <span>AKSES</span>
@@ -26,8 +27,7 @@ export function SiteFooter({ backToTopHref = "#main" }: { backToTopHref?: string
         </div>
         <div className="footer-disclaimer">
           <p>
-            <strong>Prototipe akademik.</strong> Neo Agency mendemonstrasikan alur konsultasi program
-            kesehatan karyawan. Aplikasi ini tidak menerbitkan polis, menerima premi, atau memproses klaim.
+            <strong>Demo akademik.</strong> Gunakan data fiktif. Aplikasi ini tidak menerbitkan polis, menerima premi, atau memproses klaim.
           </p>
         </div>
         <div className="footer-bottom">

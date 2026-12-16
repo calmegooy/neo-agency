@@ -100,7 +100,7 @@ export function getAdminConsultations(): DemoConsultation[] {
           id: pub.id,
           organizationId: null,
           serviceId: pub.serviceId,
-          serviceName: serviceObj?.name ?? "Sistem Paket (Minimal 5 Peserta)",
+          serviceName: serviceObj?.name ?? "Paket terstruktur",
           requesterName: pub.requesterName,
           requesterEmail: pub.requesterEmail,
           requesterPhone: pub.requesterPhone,

@@ -21,7 +21,7 @@ const steps = [
   {
     number: "03",
     title: "Pantau status & tindak lanjut",
-    body: "Gunakan nomor referensi unik dan verifikasi kode akses (OTP) untuk memantau tahapan telaah konsultan secara aman dan transparan.",
+    body: "Masukkan nomor referensi dan email pengajuan untuk melihat status terbaru serta waktu perubahannya.",
     image: "/neo-office-lounge-v2.webp",
     href: "/lacak",
     action: "Lacak status pengajuan",

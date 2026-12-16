@@ -3257,7 +3257,7 @@ export default function AdminPortalPage() {
                         id="srv-name"
                         value={srvName}
                         onChange={(e) => setSrvName(e.target.value)}
-                        placeholder="Contoh: Sistem Kustom Korporat (Minimal 20 Peserta)"
+                        placeholder="Contoh: Program kustom"
                         required
                       />
                     </div>
@@ -3285,7 +3285,7 @@ export default function AdminPortalPage() {
                         id="srv-segment"
                         value={srvTargetSegment}
                         onChange={(e) => setSrvTargetSegment(e.target.value)}
-                        placeholder="Contoh: Perusahaan menengah & besar (Minimal 20 calon peserta)"
+                        placeholder="Contoh: Perusahaan yang ingin meninjau manfaat keluarga"
                         required
                       />
                     </div>

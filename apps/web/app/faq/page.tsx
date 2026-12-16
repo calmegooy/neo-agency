@@ -25,7 +25,7 @@ export default function FaqPage() {
           />
           <div className="faq-page-hero-content">
             <p className="faq-page-label">PERTANYAAN UMUM</p>
-            <h1 id="faq-hero-title">Kejelasan informasi sebelum melangkah.</h1>
+            <h1 id="faq-hero-title">Pertanyaan sebelum memilih program.</h1>
             <p>
               Temukan jawaban praktis mengenai topik konsultasi, informasi yang perlu disiapkan HR,
               perbedaan skema program, fasilitas penjaminan cashless, hingga batas kewenangan konsultan.
@@ -45,26 +45,17 @@ export default function FaqPage() {
         <section className="faq-page-intro" aria-labelledby="faq-intro-title">
           <div>
             <p className="faq-page-label">KEJELASAN INFORMASI</p>
-            <h2 id="faq-intro-title">Jawaban transparan seputar proses dan ketentuan.</h2>
+            <h2 id="faq-intro-title">Apa yang perlu diperiksa HR?</h2>
           </div>
           <div className="faq-page-intro-copy">
             <p>
-              Merancang program perlindungan kesehatan kumpulan sering kali memunculkan berbagai pertanyaan teknis
-              dari tim HR maupun pimpinan perusahaan. Kami merangkum sepuluh pertanyaan yang paling sering diajukan
-              agar Anda memiliki gambaran yang terang sebelum memulai diskusi.
+              Mulailah dari manfaat yang paling dibutuhkan tim. Bedakan layanan dasar dari pilihan tambahan, lalu catat batas biaya dan syarat yang belum jelas.
             </p>
             <p>
-              Kami memegang batas peran yang tegas: Neo Agency adalah konsultan independen yang membantu
-              merumuskan kebutuhan, menyusun komparasi opsi berimbang, dan menyiapkan materi sosialisasi bagi
-              karyawan. Penerbitan polis resmi dan pemrosesan klaim medis tetap menjadi kewenangan penyedia
-              asuransi berwenang yang dipilih perusahaan.
+              Periksa Ringkasan Informasi Produk dan Layanan (RIPLAY) sebelum rapat. Untuk manfaat yang sudah berlaku, gunakan polis perusahaan sebagai acuan.
             </p>
-            <p>
-              Jika ada kebutuhan khusus organisasi Anda yang belum tercantum di bawah ini, tim konsultan kami
-              selalu siap berdiskusi secara langsung.
-            </p>
-            <Link href="/kontak" className="faq-page-text-link">
-              Diskusikan pertanyaan perusahaan Anda <ArrowUpRight size={17} aria-hidden="true" />
+            <Link href="/privasi" className="faq-page-text-link">
+              Cara kami menangani data simulasi <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -112,6 +103,7 @@ export default function FaqPage() {
                 </summary>
                 <div className="faq-accordion-content">
                   <p>{item.answer}</p>
+                  {index === 4 && <a className="faq-page-text-link" href="https://www.prudential.co.id/content/dam/prudential-aem-lbu/plai/pdf/ps-riplay-umum-padk37-prucorporate-medical-non-uob-batch-4-261106.pdf" target="_blank" rel="noreferrer">RIPLAY PRUCorporate Medical · hlm. 1 (PDF) ↗</a>}
                 </div>
               </details>
             ))}
@@ -125,7 +117,7 @@ export default function FaqPage() {
             <p className="faq-page-label">MASIH ADA PERTANYAAN?</p>
             <h2 id="faq-cta-title">Mulai dari kebutuhan perusahaan Anda.</h2>
             <p>
-              Sampaikan pertanyaan Anda atau jadwalkan sesi konsultasi awal bersama tim konsultan kami.
+              Susun kebutuhan awal dan tandai informasi yang masih perlu dikonfirmasi. Gunakan data fiktif untuk simulasi.
             </p>
             <Link href="/kontak" className="faq-page-button faq-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />
