@@ -13,8 +13,8 @@ try {
   npm run build
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-  Write-Host "==> Running UI layout and contrast regression tests..."
-  node --test tests/responsive-buttons.test.mjs
+  Write-Host "==> Running web regression tests..."
+  node --test tests/*.test.mjs
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } finally {
   Pop-Location

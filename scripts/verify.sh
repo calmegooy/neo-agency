@@ -11,5 +11,5 @@ npm run typecheck
 echo "==> Running production build..."
 npm run build
 
-echo "==> Running UI layout and contrast regression tests..."
-node --test tests/responsive-buttons.test.mjs
+echo "==> Running web regression tests..."
+node --test tests/*.test.mjs
