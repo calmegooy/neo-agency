@@ -34,7 +34,7 @@ Jalankan skrip verifikasi dari akar repositori agar pemeriksaan TypeScript, buil
   ./scripts/verify.sh
   ```
 
-Pastikan seluruh pemeriksaan (`npm run typecheck`, `npm run build`, dan `node --test tests/responsive-buttons.test.mjs`) lulus tanpa peringatan atau error.
+Jalankan `npm run typecheck`, `npm run build`, dan `node --test tests/*.test.mjs` dari `apps/web`. Untuk perubahan alur pengajuan atau pelacakan, jalankan juga pengujian integrasi dengan direktori data sementara sesuai [README](README.md#pengujian).
 
 ## Konvensi kode
 

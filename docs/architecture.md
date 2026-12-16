@@ -8,7 +8,7 @@ Neo Agency dirancang dengan **arsitektur hybrid** yang memisahkan antarmuka web 
 
 ### Frontend & API interim (`apps/web` — aktif)
 - **Framework:** Next.js 16.5 (App Router), React 19, TypeScript 5.
-- **Gaya antarmuka:** CSS manual monokrom editorial per rute, diuji melalui 14 tes regresi di `apps/web/tests/responsive-buttons.test.mjs`.
+- **Gaya antarmuka:** CSS manual monokrom editorial per rute, diuji melalui tes regresi di `apps/web/tests`.
 - **Lapisan interim aktif:**
   - `apps/web/lib/validation.ts`: validasi dan normalisasi input tunggal untuk klien dan server.
   - `apps/web/lib/server/consultation-store.ts`: penulisan atomik JSON (`.tmp` → rename), manajemen `Idempotency-Key` 24 jam, serta probe kesiapan direktori data.
@@ -32,5 +32,5 @@ Neo Agency dirancang dengan **arsitektur hybrid** yang memisahkan antarmuka web 
 
 ## 3. Batasan arsitektur saat ini
 
-- Halaman `/lacak` dan portal `/portal/*` (`admin`, `hr`, `peserta`) saat ini masih berjalan sebagai simulasi browser menggunakan `sessionStorage` dan akan dipindahkan penuh ke `apps/api` + PostgreSQL 16 pada fase integrasi backend.
+- Halaman `/lacak` membaca status dari `POST /api/consultations/track`. Portal `/portal/*` (`admin`, `hr`, `peserta`) saat ini masih berjalan sebagai simulasi browser menggunakan `sessionStorage` dan akan dipindahkan penuh ke `apps/api` + PostgreSQL 16 pada fase integrasi backend.
 - Penulisan ke `apps/web/data/consultations.json` bersifat interim untuk pengembangan lokal dan dilengkapi skrip rotasi cadangan di `apps/web/scripts/`.

@@ -26,26 +26,29 @@ Menyimpan pengajuan brief konsultasi baru secara atomik.
   ```json
   {
     "serviceId": "SRV-CUSTOM-20",
-    "serviceName": "Skema Disesuaikan",
+    "serviceName": "Program kustom",
     "requesterName": "Nama PIC",
     "requesterEmail": "pic@perusahaan.example",
     "requesterPhone": "081234567890",
     "companyName": "PT Contoh",
     "subject": "Konsultasi Program Kesehatan",
+    "consent": true,
     "message": "Penjelasan kebutuhan minimal 20 karakter."
   }
   ```
 - **Respons `200 OK` (baru / duplikat isi / replay idempoten):**
-  - `kind`: `"accepted" | "duplicate" | "idempotent_replay"`
-  - `consultation`: objek pengajuan tersimpan termasuk `id` (`NA-YYYYMMDD-XXXXXX`).
+  - `kind`: `"accepted" | "idempotent_replay"`. Penanda potensi duplikasi hanya untuk peninjauan internal.
+  - `consultation`: hanya berisi `id` (`NA-YYYYMMDD-XXXXXX`).
 - **Respons `400 Bad Request`:** validasi input gagal (`{ "error": "...", "fields": { ... } }`).
+- **Respons `409 Conflict`:** kunci yang sama digunakan dengan isi berbeda. Buat kunci baru jika pengajuan diubah.
 - **Respons `500 Internal Server Error`:** penulisan ke penyimpanan gagal (klien tidak menampilkan konfirmasi).
 
-### `GET /api/consultations?ref=<REFERENSI>&email=<EMAIL>`
-Mengambil ringkasan status publik untuk pelacakan pengajuan tertentu.
+### `POST /api/consultations/track`
 
-- **Parameter wajib:** `ref` dan `email`. Permintaan tanpa keduanya ditolak dengan `400 Bad Request`.
-- **Respons `200 OK`:** mengembalikan subset publik (`id`, `status`, `serviceName`, `subject`, `companyName`, `createdAt`, `updatedAt`, dan `statusHistory` publik tanpa `changedByName`, `requesterEmail`, `requesterPhone`, `internalNote`, maupun `orgAccess`).
+Halaman `/lacak` mengirim JSON `{"ref":"NA-20261216-ABCDEF","email":"pic@example.invalid"}` agar email tidak masuk ke URL. `GET /api/consultations` dinonaktifkan (`405`).
+
+- **Parameter wajib:** `ref` dan `email`. Permintaan tanpa salah satu parameter ditolak dengan `400 Bad Request`.
+- **Respons `200 OK`:** mengembalikan subset publik (`id`, `status`, `createdAt`, `updatedAt`, dan `statusHistory` berisi `newStatus` dan `changedAt` tanpa `changedByName`, `requesterEmail`, `requesterPhone`, `internalNote`, maupun `orgAccess`).
 - **Respons `404 Not Found`:** kombinasi referensi dan email tidak cocok.
 
 ---

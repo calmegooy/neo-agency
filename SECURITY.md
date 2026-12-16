@@ -13,7 +13,7 @@ Sertakan langkah reproduksi, endpoint atau berkas terdampak, serta estimasi damp
 | Komponen | Status kontrol keamanan |
 | --- | --- |
 | `POST /api/consultations` | Aktif: validasi input terpusat, proteksi duplikasi `Idempotency-Key`, referensi kriptografis, dan penulisan atomik. |
-| `GET /api/consultations` | Aktif: menolak daftar terbuka tanpa parameter (`400`); wajib `ref` dan `email`, hanya mengembalikan status publik tersanitasi. |
+| `POST /api/consultations/track` | Referensi dan email dikirim dalam badan JSON. Respons hanya berisi nomor, status dan waktu. Metode GET untuk pelacakan dinonaktifkan. |
 | `GET /api/health` | Aktif: memeriksa izin tulis penyimpanan (`200`/`503`) tanpa membocorkan path internal atau stack trace. |
 | `apps/web/app/portal/*` & `PATCH /api/consultations` | Simulasi sementara: autentikasi portal, isolasi lintas perusahaan, dan otorisasi mutasi server sedang dipindahkan ke service backend `apps/api` (Rust + PostgreSQL). |
 
