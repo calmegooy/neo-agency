@@ -236,7 +236,7 @@ export default function ProfilePage() {
             <p className="profile-page-label">PERSIAPAN HR</p>
             <h2 id="profile-foundations-title">Apa yang perlu dibawa ke ruang diskusi?</h2>
             <p className="profile-page-foundations-lead">
-              Untuk mencoba layanan yang masih dalam pengembangan ini, gunakan data fiktif saja.
+              Siapkan perkiraan jumlah karyawan, kebutuhan tanggungan, dan manfaat yang ingin dipertahankan.
             </p>
             <ol className="profile-page-foundations-list">
               {foundations.map((item) => (
@@ -350,7 +350,7 @@ export default function ProfilePage() {
             <p className="profile-page-label">MULAI KONSULTASI</p>
             <h2 id="profile-cta-title">Apa yang ingin Anda tanyakan?</h2>
             <p>
-              Tulis pertanyaan dalam ringkasan yang bisa Anda ubah sebelum dikirim. Gunakan data fiktif, termasuk untuk kontak HR.
+              Catat manfaat yang ingin Anda bandingkan dan pertanyaan yang belum terjawab.
             </p>
             <Link href="/kontak#formulir-konsultasi" className="profile-page-button profile-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />

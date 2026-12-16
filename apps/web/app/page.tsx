@@ -28,7 +28,7 @@ const homeServiceHighlights = [
     number: "01",
     title: "Rawat inap",
     summary:
-      "Dalam contoh program di katalog, rawat inap merupakan manfaat dasar. Periksa batas biaya kamar dan tindakan yang ditanggung.",
+      "Pada PRUCorporate Medical dan PRUWorks Medical, rawat inap merupakan manfaat dasar. Periksa batas biaya kamar dan tindakan yang ditanggung.",
   },
   {
     number: "02",
@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="home-value-heading">
               <h2 id="home-value-title">Apa yang perlu HR siapkan sebelum konsultasi?</h2>
               <p>
-                Mulai dengan tiga pertanyaan ini. Selama layanan masih dalam pengembangan, gunakan data fiktif saja.
+                Tentukan siapa yang akan ikut, manfaat apa yang dibutuhkan, dan kapan program mulai berlaku.
               </p>
             </div>
             <div className="home-value-grid">
@@ -205,7 +205,7 @@ export default function HomePage() {
               <h2 id="closing-title">Siapkan ringkasan untuk konsultan.</h2>
               <div>
                 <p>
-                  Gunakan data fiktif. Anda bisa mengubah ringkasan sebelum mengirimnya. Jangan sertakan
+                  Periksa kembali prioritas manfaat sebelum mengirim ringkasan. Jangan sertakan
                   nama atau riwayat kesehatan karyawan.
                 </p>
                 <Link href="/kontak#formulir-konsultasi" className="button button-light">

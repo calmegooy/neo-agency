@@ -19,7 +19,7 @@ const steps = [
   {
     number: "02",
     title: "Periksa isi formulir",
-    text: "Ubah ringkasan kebutuhan sebelum mengirim formulir. Pastikan semua informasi, termasuk kontak HR, bersifat fiktif.",
+    text: "Ubah ringkasan kebutuhan sebelum mengirim formulir. Periksa kembali pilihan manfaat dan perkiraan jumlah peserta.",
   },
   {
     number: "03",
@@ -143,7 +143,7 @@ export default function HowItWorksPage() {
             <p className="how-page-label">PANDUAN UNTUK HR</p>
             <h1 id="how-hero-title">Cara mengajukan dan melacak konsultasi.</h1>
             <p>
-              Siapkan ringkasan kebutuhan perusahaan. Gunakan data fiktif saja selama layanan ini masih dalam pengembangan.
+              Bandingkan paket PRUCorporate Medical dengan pilihan manfaat PRUWorks Medical yang dapat disesuaikan.
             </p>
             <div className="how-page-actions">
               <Link href="/kontak#formulir-konsultasi" className="how-page-button how-page-button-light">
@@ -172,7 +172,7 @@ export default function HowItWorksPage() {
               kebutuhan kelompok, tanpa rincian medis tiap orang.
             </p>
             <p>
-              Gunakan nama perusahaan dan kontak rekaan. Untuk email, misalnya, gunakan hr@example.com.
+              Cukup cantumkan perkiraan jumlah peserta tanpa menyertakan daftar nama karyawan.
             </p>
             <Link href="/layanan" className="how-page-text-link">
               Lihat pilihan topik <ArrowUpRight size={17} aria-hidden="true" />
@@ -319,7 +319,7 @@ export default function HowItWorksPage() {
             <p className="how-page-label">SIAP MEMULAI?</p>
             <h2 id="how-cta-title">Susun pertanyaan untuk konsultan.</h2>
             <p>
-              Periksa kembali ringkasan dan kontak HR sebelum mengirim. Gunakan data fiktif saja.
+              Periksa kembali ringkasan kebutuhan sebelum mengirim. Jangan sertakan data kesehatan karyawan.
             </p>
             <Link href="/kontak#formulir-konsultasi" className="how-page-button how-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />

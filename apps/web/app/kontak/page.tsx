@@ -113,7 +113,7 @@ export default function ContactPage() {
         setPhoneError(validation.fieldErrors.requesterPhone);
         setError("Harap periksa kembali format nomor WhatsApp Anda.");
       } else {
-        setError(validation.fieldErrors.consent ? "Centang persetujuan penggunaan data fiktif." : validation.error);
+        setError(validation.fieldErrors.consent ? "Centang persetujuan penggunaan data contoh." : validation.error);
       }
       return;
     }
@@ -174,7 +174,7 @@ export default function ContactPage() {
     <PublicPageShell className="neo-contact-shell">
       <div className="contact-page">
         <header className="brief-intro">
-          <p className="contact-page-label">Konsultasi korporat / Demo</p>
+          <p className="contact-page-label">Asuransi kesehatan kumpulan</p>
           <h1>Susun ringkasan kebutuhan tim Anda.</h1>
           <p>Mulai dari perkiraan. Hal yang belum diketahui bisa dibahas saat konsultasi.</p>
         </header>
@@ -186,7 +186,7 @@ export default function ContactPage() {
             </div>
             <div className="contact-privacy-note">
               <ShieldCheck size={20} aria-hidden="true" />
-              <p><strong>Gunakan data fiktif saja.</strong> Jangan masukkan data pribadi, riwayat medis,
+              <p><strong>Gunakan data contoh untuk formulir ini.</strong> Jangan masukkan data pribadi, riwayat medis,
                 daftar karyawan, atau informasi perusahaan asli.</p>
             </div>
             <form onSubmit={submit} noValidate autoComplete="off">
@@ -258,7 +258,7 @@ export default function ContactPage() {
               </div>
               {step === 2 && (
                 <fieldset className="brief-contact" disabled={isSubmitting}>
-                  <legend>Kontak fiktif untuk simulasi</legend>
+                  <legend>Kontak penanggung jawab</legend>
                   <div className="contact-form-grid">
                     <div className="contact-form-field">
                       <label htmlFor="name">
@@ -351,10 +351,10 @@ export default function ContactPage() {
                     </div>
 
                   </div>
-                  <p className="contact-legal-disclaimer">Simulasi ini tidak mencakup penerbitan polis, pembayaran premi, atau persetujuan klaim.</p>
+                  <p className="contact-legal-disclaimer">Formulir ini tidak menerbitkan polis, menerima premi, atau memproses klaim.</p>
                   <label className="contact-consent-label">
                     <input type="checkbox" checked={consent} required onChange={event => setConsent(event.target.checked)} />
-                    <span>Saya hanya menggunakan data fiktif dan menyetujui pemrosesannya sesuai{" "}
+                    <span>Saya hanya menggunakan data contoh dan menyetujui pemrosesannya sesuai{" "}
                       <a href="/privasi" target="_blank" rel="noopener noreferrer">kebijakan privasi (tab baru)</a>. *</span>
                   </label>
                   {error && <p className="contact-error-msg" role="alert">{error}</p>}
@@ -383,7 +383,7 @@ export default function ContactPage() {
               </div></li>
               <li className="contact-step-item"><span>02</span><div>
                 <strong>Lacak pengajuan</strong>
-                <p>Gunakan nomor referensi dan email fiktif yang sama untuk melihat status.</p>
+                <p>Gunakan nomor referensi dan email yang sama untuk melihat status.</p>
               </div></li>
             </ul>
             <a href="/layanan" className="contact-page-text-link">Pelajari manfaat <ArrowRight size={15} aria-hidden="true" /></a>

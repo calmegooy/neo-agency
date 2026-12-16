@@ -55,7 +55,7 @@ export default function FaqPage() {
               Periksa Ringkasan Informasi Produk dan Layanan (RIPLAY) sebelum rapat. Untuk manfaat yang sudah berlaku, gunakan polis perusahaan sebagai acuan.
             </p>
             <Link href="/privasi" className="faq-page-text-link">
-              Cara kami menangani data simulasi <ArrowUpRight size={17} aria-hidden="true" />
+              Cara kami menangani data <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -117,7 +117,7 @@ export default function FaqPage() {
             <p className="faq-page-label">MASIH ADA PERTANYAAN?</p>
             <h2 id="faq-cta-title">Mulai dari kebutuhan perusahaan Anda.</h2>
             <p>
-              Susun kebutuhan awal dan tandai informasi yang masih perlu dikonfirmasi. Gunakan data fiktif untuk simulasi.
+              Susun kebutuhan awal dan tandai informasi yang masih perlu dikonfirmasi. Tidak perlu melampirkan data karyawan.
             </p>
             <Link href="/kontak" className="faq-page-button faq-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />

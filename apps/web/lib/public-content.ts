@@ -80,7 +80,7 @@ export const preparationItems = [
 export const frequentlyAskedQuestions = [
   {
     "question": "Apa yang bisa saya lakukan di Neo Agency?",
-    "answer": "Anda bisa membandingkan topik manfaat, merangkum kebutuhan perusahaan dan mengirim permintaan konsultasi. Ini simulasi akademik. Gunakan perusahaan dan kontak fiktif."
+    "answer": "Anda bisa membandingkan topik manfaat, merangkum kebutuhan perusahaan dan mengirim permintaan konsultasi. Untuk membandingkan paket dan program kustom, lihat PRUCorporate Medical dan PRUWorks Medical."
   },
   {
     "question": "Apa bedanya paket terstruktur dan program kustom?",
@@ -112,7 +112,7 @@ export const frequentlyAskedQuestions = [
   },
   {
     "question": "Informasi apa yang tidak boleh dikirim?",
-    "answer": "Jangan masukkan data pribadi asli, NIK, diagnosis, rekam medis, data klaim, daftar karyawan atau rincian keuangan rahasia. Gunakan contoh fiktif dan kebutuhan tingkat perusahaan saja."
+    "answer": "Jangan masukkan data pribadi asli, NIK, diagnosis, rekam medis, data klaim, daftar karyawan atau rincian keuangan rahasia. Cukup berikan perkiraan jumlah peserta dan prioritas manfaat."
   },
   {
     "question": "Apakah ringkasan ini menggantikan polis?",
