@@ -73,13 +73,15 @@ test('admin has CMS, both assignment controls, and access management', async () 
   assert.doesNotMatch(accounts, /value="admin"/)
   assert.match(render(Organizations, {data}), /name="guide"/)
 })
-test('standalone portal checks session before showing login with separate admin entry', async () => {
+test('standalone portal checks session and hides CMS access from visitors', async () => {
   const { Workspace, Login } = await load('Workspace.tsx')
   assert.match(render(Workspace), /Memeriksa sesi/)
   const html = render(Login)
   assert.ok(html.includes('Neo Agency'))
   assert.match(html, /aria-label="Akses tanpa akun"/)
-  for (const text of ['/admin','/lacak','/konsultasi','type="password"','type="email"','method="post"']) assert.ok(html.includes(text), text)
+  assert.doesNotMatch(html, /admin|\bcms\b/i)
+  assert.match(html, /aria-label="Tampilkan kata sandi"/)
+  for (const text of ['/lacak','/konsultasi','type="password"','type="email"','method="post"']) assert.ok(html.includes(text), text)
 })
 test('case uses public product and benefit labels instead of IDs', async () => {
   const { Dashboard } = await load('Dashboard.tsx')

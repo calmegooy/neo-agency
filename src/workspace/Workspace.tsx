@@ -1,30 +1,41 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, FileText, Search, LogOut, RefreshCw } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Mail, LockKeyhole, FileText, Search, LogOut, RefreshCw } from 'lucide-react'
 import { Dashboard } from './Dashboard'
 import { request, roles, SessionExpired, type Data, type Save, type Session } from './api'
 import './workspace.css'
 
 export function Login({ login }: { login: (credentials: object) => void }) {
+  const [visible, setVisible] = useState(false)
   return <div className="ws-login">
     <div className="ws-intro">
       <span className="ws-label">Neo Agency</span>
       <h1>Portal konsultasi</h1>
-      <p>Kelola konsultasi perusahaan dan lihat panduan manfaat karyawan dalam satu portal.</p>
-
+      <p>Pantau konsultasi perusahaan dan temukan panduan manfaat karyawan.</p>
     </div>
     <article>
-      <div><h2>Masuk ke portal</h2><p>Gunakan akun dari admin Neo Agency.</p></div>
+      <div><h2>Masuk ke portal</h2><p>Gunakan email yang terdaftar di Neo Agency.</p></div>
       <form method="post" onSubmit={e => {
         e.preventDefault()
         const fields = new FormData(e.currentTarget)
-        e.currentTarget.querySelector<HTMLInputElement>('input[type=password]')!.value = ''
+        e.currentTarget.querySelector<HTMLInputElement>('input[name=password]')!.value = ''
+        setVisible(false)
         login({ email: fields.get('email'), password: fields.get('password') })
       }}>
-        <label>Email<input name="email" type="email" autoComplete="username" required /></label>
-        <label>Kata sandi<input name="password" type="password" autoComplete="current-password" required /></label>
+        <div className="ws-field">
+          <label htmlFor="portal-email">Email</label>
+          <div><Mail aria-hidden="true" /><input id="portal-email" name="email" type="email" autoComplete="username" required /></div>
+        </div>
+        <div className="ws-field">
+          <label htmlFor="portal-password">Kata sandi</label>
+          <div><LockKeyhole aria-hidden="true" />
+            <input id="portal-password" name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" required />
+            <button type="button" aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'} onClick={() => setVisible(!visible)}>
+              {visible ? <EyeOff /> : <Eye />}
+            </button>
+          </div>
+        </div>
         <button className="ws-primary">Masuk <ArrowRight /></button>
       </form>
-      <small>Admin? <a href="/admin">Masuk melalui CMS</a>, lalu buka portal.</small>
     </article>
     <nav className="ws-quick" aria-label="Akses tanpa akun">
       <span className="ws-label">Tanpa akun</span>

@@ -27,7 +27,15 @@
 .ws-intro p { margin: 20px 0 32px; max-width: 45ch; font-size: 17px; }
 .ws-intro .ws-links { gap: 20px; }
 .ws article { padding: clamp(18px, 3vw, 36px); background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #33270912, 0 4px 20px #33270908; }
-.ws-login article { border-top: 4px solid var(--gold); }
+.ws-field > div { position: relative; margin-top: 6px; }
+.ws-field > div > svg { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: #766c56; width: 18px; pointer-events: none; }
+.ws-field > div > button { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); padding: 0; width: 44px; background: transparent; border: 0; }
+.ws-field > div > input { padding: 12px 46px; min-height: 50px; border-radius: 10px; }
+.ws-field input:focus-visible { outline: 2px solid #956e09; outline-offset: 1px; }
+.ws-login button.ws-primary { border-radius: 28px; min-height: 50px; margin-top: 6px; font-size: 16px; }
+.ws-login button.ws-primary:hover { background: #ebc442; border-color: #ebc442; }
+.ws-login h2 { letter-spacing: -.035em; }
+.ws-login article p { line-height: 1.5; }
 .ws form { gap: 16px; }
 .ws label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
 .ws input, .ws textarea, .ws select { width: 100%; padding: 11px 12px; background: #fff; border: 1px solid #c7c2b8; border-radius: 7px; font-size: 16px; font-weight: 500; color: var(--ink); }
