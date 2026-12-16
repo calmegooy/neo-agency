@@ -2,6 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const read = name => readFileSync(name,'utf8');
+test('each insurance product and category has its own catalog image', () => {
+  const data = JSON.parse(read('src/data/catalog.json'));
+  const categories = data.page_sections.filter(s => s.section_key.startsWith('individual_category_'));
+  for (const rows of [categories, data.products]) {
+    assert.equal(new Set(rows.map(row => row.image_url)).size, rows.length);
+    for (const row of rows) assert.match(row.image_url, /^\/assets\/products\//);
+  }
+  assert.match(data.products.find(p => p.slug === 'pruwell-medical').image_url, /asuransi-well-medical.webp$/);
+  assert.match(data.products.find(p => p.slug === 'prusehat').image_url, /asuransi-sehat.webp$/);
+});
 test('catalogue, sections and stories have local images and independent contacts',()=>{
   assert.ok(existsSync('src/data/catalog.json'));
   const text=read('src/data/catalog.json');

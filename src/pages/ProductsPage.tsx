@@ -61,37 +61,12 @@ function ProductName({ name }: { name: string }) {
   )
 }
 
-const individualImageReplacements = new Map<string, string>([
-  ['pruwell-medical.jpg', 'asuransi-well-medical.webp'],
-  ['prusehat.jpg', 'asuransi-sehat.webp'],
-  ['prucritical-benefit-88.jpg', 'asuransi-critical-benefit-88.webp'],
-  ['prucritical-amanah.jpg', 'asuransi-critical-amanah.webp'],
-  ['prusolusi-kondisi-kritis-syariah.png', 'asuransi-solusi-kondisi-kritis-syariah.webp'],
-  ['prulady.avif', 'asuransi-lady.webp'],
-  ['prumapan.jpg', 'asuransi-mapan.webp'],
-  ['prucerah.png', 'asuransi-cerah.webp'],
-  ['prusmart-plan.jpg', 'asuransi-smart-plan.webp'],
-  ['prufuture.jpg', 'asuransi-future.webp'],
-  ['prucinta.jpg', 'asuransi-cinta.webp'],
-  ['pruanugerah-syariah.jpg', 'asuransi-anugerah-syariah.webp'],
-  ['pruheritage-syariah.jpg', 'asuransi-heritage-syariah.webp'],
-  ['prutahapan-cemerlang.jpg', 'asuransi-tahapan-cemerlang.webp'],
-])
-
-function individualDisplayImage(image: string) {
-  const assetDirectory = '/assets/products/individual/'
-  if (!image.startsWith(assetDirectory)) return image
-  const replacement = individualImageReplacements.get(image.slice(assetDirectory.length))
-  if (replacement === undefined) return image
-  return replacement ? `${assetDirectory}${replacement}` : ''
-}
-
 const individualCategories: IndividualCategory[] = [
   {
     id: 'kesehatan',
     label: 'Kesehatan',
     intro: 'Pilihan perlindungan kesehatan murni tanpa unsur investasi, dengan cakupan dan tingkat manfaat yang berbeda.',
-    heroImage: '/assets/office/workspace.webp',
+    heroImage: '/assets/products/individual/hero-kesehatan.webp',
     heroAlt: 'Konsultasi kesehatan keluarga bersama dokter',
     icon: HeartPulse,
     products: [
@@ -100,14 +75,14 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Perlindungan kesehatan komprehensif',
         detail: 'Pilihan manfaat rawat inap dengan wilayah pertanggungan dan plan yang dapat disesuaikan dengan kebutuhan, sesuai ketentuan produk.',
         href: 'https://www.prudential.co.id/id/products/asuransi-kesehatan/pruwell-medical/',
-        image: '/assets/office/closing.webp',
+        image: '/assets/products/individual/asuransi-well-medical.webp',
       },
       {
         name: 'PRUSehat',
         summary: 'Perlindungan kesehatan dasar',
         detail: 'Perlindungan untuk kebutuhan perawatan di Indonesia dengan pilihan plan dan manfaat sesuai ketentuan produk.',
         href: 'https://www.prudential.co.id/id/products/asuransi-kesehatan/prusehat/',
-        image: '/assets/office/closing.webp',
+        image: '/assets/products/individual/asuransi-sehat.webp',
       },
     ],
   },
@@ -124,28 +99,28 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Perlindungan kondisi kritis hingga usia 88 tahun',
         detail: 'Manfaat dibayarkan sesuai ketentuan ketika tertanggung mengalami kondisi kritis, meninggal dunia, atau tetap hidup pada usia 88 tahun. Pilihan masa bayar tersedia 5, 10, 15 tahun, atau satu kali bayar.',
         href: 'https://www.prudential.co.id/id/products/asuransi-penyakit-kritis/prucritical-benefit-88/',
-        image: '/assets/products/individual/hero-penyakit-kritis.webp',
+        image: '/assets/products/individual/asuransi-critical-benefit-88.webp',
       },
       {
         name: 'PRUCritical Amanah',
         summary: 'Perlindungan kondisi kritis dari tahap awal hingga akhir',
         detail: 'Tersedia Plan Basic dan Plan Plus dengan pilihan masa pembayaran 5, 10, atau 15 tahun.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-penyakit-kritis/prucritical-amanah/',
-        image: '/assets/products/individual/hero-penyakit-kritis.webp',
+        image: '/assets/products/individual/asuransi-critical-amanah.webp',
       },
       {
         name: 'PRUSolusi Kondisi Kritis Syariah',
         summary: 'Perlindungan kondisi kritis murni dengan santunan pemulihan',
         detail: 'Perlindungan dapat diperpanjang setiap tahun hingga usia 120 tahun dan mencakup manfaat meninggal dunia sesuai ketentuan produk.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-penyakit-kritis/prusolusi-kondisi-kritis-syariah/',
-        image: '/assets/products/individual/hero-penyakit-kritis.webp',
+        image: '/assets/products/individual/asuransi-solusi-kondisi-kritis-syariah.webp',
       },
       {
         name: 'PRULady',
         summary: 'Perlindungan terhadap risiko kanker payudara',
         detail: 'Tersedia Plan Basic dan Plan Plus dengan pilihan masa pembayaran 5, 10, atau 15 tahun.',
         href: 'https://www.prudential.co.id/id/products/asuransi-penyakit-kritis/prulady/',
-        image: '/assets/office/meeting.webp',
+        image: '/assets/products/individual/asuransi-lady.webp',
       },
     ],
   },
@@ -153,7 +128,7 @@ const individualCategories: IndividualCategory[] = [
     id: 'hari-tua',
     label: 'Hari tua',
     intro: 'Perencanaan dana hari tua membantu menjaga kemandirian finansial dan standar hidup pada masa pensiun.',
-    heroImage: '/assets/office/lounge.webp',
+    heroImage: '/assets/products/individual/hero-hari-tua.webp',
     heroAlt: 'Pasangan senior merencanakan masa pensiun bersama',
     icon: PiggyBank,
     products: [
@@ -162,7 +137,7 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Asuransi jiwa dwiguna tradisional',
         detail: 'Menggabungkan Manfaat Dana Mapan dan manfaat meninggal dunia, dengan masa pembayaran premi serta manfaat yang lebih pasti.',
         href: 'https://www.prudential.co.id/id/products/asuransi-jiwa/prumapan/',
-        image: '/assets/office/corridor.webp',
+        image: '/assets/products/individual/asuransi-mapan.webp',
       },
     ],
   },
@@ -170,7 +145,7 @@ const individualCategories: IndividualCategory[] = [
     id: 'pendidikan',
     label: 'Pendidikan',
     intro: 'Persiapan dana pendidikan membantu menjaga keberlanjutan rencana belajar anak saat risiko kehidupan terjadi.',
-    heroImage: '/assets/office/consultation.webp',
+    heroImage: '/assets/products/individual/hero-pendidikan.webp',
     heroAlt: 'Ibu mendampingi anak belajar di rumah',
     icon: GraduationCap,
     products: [
@@ -179,7 +154,7 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Asuransi dengan manfaat dana pendidikan',
         detail: 'Menyediakan manfaat dana pendidikan dan manfaat pembebasan kontribusi bagi orang tua sesuai ketentuan produk.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-pendidikan/prucerah/',
-        image: '/assets/office/lounge.webp',
+        image: '/assets/products/individual/asuransi-cerah.webp',
       },
     ],
   },
@@ -187,7 +162,7 @@ const individualCategories: IndividualCategory[] = [
     id: 'endowment',
     label: 'Endowment',
     intro: 'Asuransi dwiguna memadukan perlindungan jiwa dengan manfaat nilai tunai untuk kebutuhan keuangan yang terencana.',
-    heroImage: '/assets/office/lounge.webp',
+    heroImage: '/assets/products/individual/hero-endowment.webp',
     heroAlt: 'Perencanaan keuangan jangka panjang di rumah',
     icon: WalletCards,
     products: [
@@ -196,7 +171,7 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Asuransi endowment dengan peningkatan manfaat nilai tunai',
         detail: 'Tersedia pilihan masa pembayaran 6 atau 8 tahun serta pilihan proses underwriting GIO dan SIO sesuai ketentuan.',
         href: 'https://www.prudential.co.id/id/products/asuransi-jiwa/prusmart-plan/',
-        image: '/assets/office/closing.webp',
+        image: '/assets/products/individual/asuransi-smart-plan.webp',
       },
     ],
   },
@@ -204,7 +179,7 @@ const individualCategories: IndividualCategory[] = [
     id: 'jiwa',
     label: 'Jiwa',
     intro: 'Pilihan perlindungan jiwa tradisional untuk membantu keluarga menghadapi dampak finansial dari risiko meninggal dunia.',
-    heroImage: '/assets/office/corridor.webp',
+    heroImage: '/assets/products/individual/hero-jiwa.webp',
     heroAlt: 'Keluarga lintas generasi berjalan bersama',
     icon: HeartHandshake,
     products: [
@@ -213,35 +188,35 @@ const individualCategories: IndividualCategory[] = [
         summary: 'Asuransi jiwa murni dengan perlindungan hingga usia 100 tahun',
         detail: 'Tersedia pilihan masa pembayaran premi 5, 10, atau 15 tahun.',
         href: 'https://www.prudential.co.id/id/products/asuransi-jiwa/prufuture/',
-        image: '/assets/office/closing.webp',
+        image: '/assets/products/individual/asuransi-future.webp',
       },
       {
         name: 'PRUCinta',
         summary: 'Asuransi jiwa murni dengan masa kepesertaan 20 tahun',
         detail: 'Dilengkapi manfaat pengembalian kontribusi sesuai ketentuan produk, dengan masa pembayaran 10 tahun.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-jiwa/prucinta/',
-        image: '/assets/office/workspace.webp',
+        image: '/assets/products/individual/asuransi-cinta.webp',
       },
       {
         name: 'PRUAnugerah Syariah',
         summary: 'Perlindungan jiwa hingga usia 120 tahun',
         detail: 'Memberikan santunan asuransi hingga 150% dan Manfaat Dana Usia Mapan sesuai ketentuan produk.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-jiwa/pruanugerah-syariah/',
-        image: '/assets/office/consultation.webp',
+        image: '/assets/products/individual/asuransi-anugerah-syariah.webp',
       },
       {
         name: 'PRUHeritage Syariah',
         summary: 'Perlindungan jiwa hingga usia 100 tahun',
         detail: 'Menyediakan peningkatan manfaat meninggal dunia hingga 150% serta pilihan masa pembayaran yang beragam.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-jiwa/pruheritage-syariah/',
-        image: '/assets/office/lounge.webp',
+        image: '/assets/products/individual/asuransi-heritage-syariah.webp',
       },
       {
         name: 'PRUTahapan Cemerlang',
         summary: 'Perlindungan jiwa dengan manfaat dana tahapan',
         detail: 'Tersedia Plan Pro dan Plan Max, manfaat pembebasan kontribusi, serta santunan sesuai risiko yang dipertanggungkan.',
         href: 'https://www.prudentialsyariah.co.id/id/products/asuransi-jiwa/prutahapan-cemerlang/',
-        image: '/assets/office/meeting.webp',
+        image: '/assets/products/individual/asuransi-tahapan-cemerlang.webp',
       },
     ],
   },
@@ -252,7 +227,7 @@ const corporateSolutions = [
     eyebrow: 'Sistem paket',
     name: 'Asuransi Kumpulan (Group) Corporate',
     minimum: 'Minimum 5 karyawan',
-    image: '/assets/sector-factory-exterior-v1.webp',
+    image: '/assets/products/group/corporate.jpg',
     imageAlt: 'Tim perusahaan merayakan hasil kerja bersama',
     description: 'Pilihan paket perlindungan bagi badan usaha yang membutuhkan proses awal lebih sederhana.',
     benefits: [
@@ -266,7 +241,7 @@ const corporateSolutions = [
     eyebrow: 'Sistem custom',
     name: 'Asuransi Kumpulan (Group) Works Custom',
     minimum: 'Minimum 20 karyawan',
-    image: '/assets/sector-factory-exterior-v1.webp',
+    image: '/assets/products/group/works-custom.jpg',
     imageAlt: 'Tim perusahaan membahas kebutuhan perlindungan karyawan',
     description: 'Perlindungan yang dapat disesuaikan dengan kebutuhan dan struktur manfaat perusahaan.',
     benefits: [
@@ -471,7 +446,7 @@ export function IndividualProductsPage() {
             <div className="individual-product-grid">
               {selectedCategory.products.map((product, index) => {
                 const name = publicCopy(product.name)
-                const image = individualDisplayImage(product.image)
+                const image = product.image
                 return (
                   <article className="individual-product-card" key={product.name}>
                     {image && (

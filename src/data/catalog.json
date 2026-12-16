@@ -1233,12 +1233,12 @@
       "status": "published",
       "page_key": "individual",
       "eyebrow": "Kategori perlindungan",
-      "image_url": "/assets/office/workspace.webp",
+      "image_url": "/assets/products/individual/hero-kesehatan.webp",
       "button_label": "Lihat semua produk",
       "button_url": "#pilihan-produk",
       "sort_order": 4,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Konsultasi kesehatan keluarga bersama dokter",
       "image_position": "center center",
       "overlay_strength": 58
     },
@@ -1256,7 +1256,7 @@
       "button_url": "#pilihan-produk",
       "sort_order": 5,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Stetoskop dan catatan medis di ruang konsultasi",
       "image_position": "center center",
       "overlay_strength": 58
     },
@@ -1269,12 +1269,12 @@
       "status": "published",
       "page_key": "individual",
       "eyebrow": "Kategori perlindungan",
-      "image_url": "/assets/office/lounge.webp",
+      "image_url": "/assets/products/individual/hero-hari-tua.webp",
       "button_label": "Lihat semua produk",
       "button_url": "#pilihan-produk",
       "sort_order": 6,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Pasangan senior merencanakan masa pensiun bersama",
       "image_position": "center center",
       "overlay_strength": 58
     },
@@ -1287,12 +1287,12 @@
       "status": "published",
       "page_key": "individual",
       "eyebrow": "Kategori perlindungan",
-      "image_url": "/assets/office/consultation.webp",
+      "image_url": "/assets/products/individual/hero-pendidikan.webp",
       "button_label": "Lihat semua produk",
       "button_url": "#pilihan-produk",
       "sort_order": 7,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Ibu mendampingi anak belajar di rumah",
       "image_position": "center center",
       "overlay_strength": 58
     },
@@ -1305,12 +1305,12 @@
       "status": "published",
       "page_key": "individual",
       "eyebrow": "Kategori perlindungan",
-      "image_url": "/assets/office/lounge.webp",
+      "image_url": "/assets/products/individual/hero-endowment.webp",
       "button_label": "Lihat semua produk",
       "button_url": "#pilihan-produk",
       "sort_order": 8,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Perencanaan keuangan jangka panjang di rumah",
       "image_position": "center center",
       "overlay_strength": 58
     },
@@ -1323,12 +1323,12 @@
       "status": "published",
       "page_key": "individual",
       "eyebrow": "Kategori perlindungan",
-      "image_url": "/assets/office/corridor.webp",
+      "image_url": "/assets/products/individual/hero-jiwa.webp",
       "button_label": "Lihat semua produk",
       "button_url": "#pilihan-produk",
       "sort_order": 9,
       "mobile_image_url": "",
-      "image_alt": "",
+      "image_alt": "Keluarga lintas generasi berjalan bersama",
       "image_position": "center center",
       "overlay_strength": 58
     }
@@ -1347,7 +1347,7 @@
       "sort_order": 1,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/sector-factory-exterior-v1.webp"
+      "image_url": "/assets/products/group/corporate.jpg"
     },
     {
       "id": 16,
@@ -1362,7 +1362,7 @@
       "sort_order": 2,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/sector-factory-exterior-v1.webp"
+      "image_url": "/assets/products/group/works-custom.jpg"
     },
     {
       "id": 1,
@@ -1377,7 +1377,7 @@
       "sort_order": 1,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/closing.webp"
+      "image_url": "/assets/products/individual/asuransi-well-medical.webp"
     },
     {
       "id": 2,
@@ -1392,7 +1392,7 @@
       "sort_order": 2,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/closing.webp"
+      "image_url": "/assets/products/individual/asuransi-sehat.webp"
     },
     {
       "id": 3,
@@ -1407,7 +1407,7 @@
       "sort_order": 3,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/products/individual/hero-penyakit-kritis.webp"
+      "image_url": "/assets/products/individual/asuransi-critical-benefit-88.webp"
     },
     {
       "id": 4,
@@ -1422,7 +1422,7 @@
       "sort_order": 4,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/products/individual/hero-penyakit-kritis.webp"
+      "image_url": "/assets/products/individual/asuransi-critical-amanah.webp"
     },
     {
       "id": 5,
@@ -1437,7 +1437,7 @@
       "sort_order": 5,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/products/individual/hero-penyakit-kritis.webp"
+      "image_url": "/assets/products/individual/asuransi-solusi-kondisi-kritis-syariah.webp"
     },
     {
       "id": 6,
@@ -1452,7 +1452,7 @@
       "sort_order": 6,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/meeting.webp"
+      "image_url": "/assets/products/individual/asuransi-lady.webp"
     },
     {
       "id": 7,
@@ -1467,7 +1467,7 @@
       "sort_order": 7,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/corridor.webp"
+      "image_url": "/assets/products/individual/asuransi-mapan.webp"
     },
     {
       "id": 8,
@@ -1482,7 +1482,7 @@
       "sort_order": 8,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/lounge.webp"
+      "image_url": "/assets/products/individual/asuransi-cerah.webp"
     },
     {
       "id": 9,
@@ -1497,7 +1497,7 @@
       "sort_order": 9,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/closing.webp"
+      "image_url": "/assets/products/individual/asuransi-smart-plan.webp"
     },
     {
       "id": 10,
@@ -1512,7 +1512,7 @@
       "sort_order": 10,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/closing.webp"
+      "image_url": "/assets/products/individual/asuransi-future.webp"
     },
     {
       "id": 11,
@@ -1527,7 +1527,7 @@
       "sort_order": 11,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/workspace.webp"
+      "image_url": "/assets/products/individual/asuransi-cinta.webp"
     },
     {
       "id": 12,
@@ -1542,7 +1542,7 @@
       "sort_order": 12,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/consultation.webp"
+      "image_url": "/assets/products/individual/asuransi-anugerah-syariah.webp"
     },
     {
       "id": 13,
@@ -1557,7 +1557,7 @@
       "sort_order": 13,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/lounge.webp"
+      "image_url": "/assets/products/individual/asuransi-heritage-syariah.webp"
     },
     {
       "id": 14,
@@ -1572,7 +1572,7 @@
       "sort_order": 14,
       "status": "published",
       "benefits_text": "",
-      "image_url": "/assets/office/meeting.webp"
+      "image_url": "/assets/products/individual/asuransi-tahapan-cemerlang.webp"
     }
   ],
   "recognition": [
