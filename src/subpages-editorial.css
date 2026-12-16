@@ -1,0 +1,182 @@
+/* Public subpages follow the approved Beranda visual language. */
+.main-subpage {
+  padding-top: 0 !important;
+  color: #171715;
+  background: #faf9f6;
+}
+
+.main-subpage .page-hero,
+.main-subpage .contact-editorial .contact-editorial-heading {
+  min-height: min(82svh, 780px);
+  padding-top: clamp(142px, 15vw, 184px);
+  padding-bottom: clamp(84px, 10vw, 124px);
+  background-color: #171612;
+}
+.main-subpage .page-hero-grid {
+  justify-content: flex-start;
+  text-align: left;
+}
+.main-subpage .page-hero-copy {
+  width: min(790px, 70%);
+  align-items: flex-start;
+}
+.main-subpage .page-hero .eyebrow {
+  justify-content: flex-start;
+  color: rgba(255,255,255,.86);
+}
+.main-subpage .page-hero-copy h1,
+.main-subpage .contact-editorial .contact-editorial-heading h2 {
+  max-width: 16ch;
+  margin: 22px 0 0;
+  font-size: clamp(54px, 5.35vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.057em;
+  text-wrap: balance;
+}
+.main-subpage .page-hero-description,
+.main-subpage .contact-editorial .contact-editorial-heading .contact-intro {
+  max-width: 48ch;
+  margin: 22px 0 0;
+  color: rgba(255,255,255,.9);
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.main-subpage .page-hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(5,6,5,.91) 0%, rgba(5,6,5,.75) 34%, rgba(5,6,5,.24) 76%, rgba(5,6,5,.08) 100%),
+    linear-gradient(180deg, rgba(5,6,5,.42), transparent 36%, rgba(5,6,5,.3));
+  opacity: clamp(.66, calc(var(--page-hero-overlay, .58) + .15), .91);
+}
+.main-subpage .contact-editorial .contact-editorial-heading::after {
+  background:
+    linear-gradient(90deg, rgba(5,6,5,.91) 0%, rgba(5,6,5,.75) 34%, rgba(5,6,5,.24) 76%, rgba(5,6,5,.08) 100%),
+    linear-gradient(180deg, rgba(5,6,5,.42), transparent 36%, rgba(5,6,5,.3));
+  opacity: clamp(.66, calc(var(--contact-intro-opacity, .58) + .15), .91);
+}
+.main-subpage .page-hero.is-media-only,
+.main-subpage .contact-editorial .contact-editorial-heading.is-media-only {
+  padding: 0;
+}
+
+/* Quiet type and spacing across the four public pages. */
+.main-subpage .product-section-heading h2,
+.main-subpage .nbo-support-heading h2,
+.main-subpage .nbo-intro-copy h2,
+.main-subpage .nbo-reward-copy h2,
+.main-subpage .nbo-fit h2 {
+  font-weight: 400;
+  letter-spacing: -.052em;
+  line-height: 1.06;
+}
+.main-subpage .individual-products,
+.main-subpage .group-products-editorial,
+.main-subpage .nbo-intro,
+.main-subpage .nbo-support,
+.main-subpage .nbo-reward,
+.main-subpage .nbo-fit {
+  padding-block: clamp(76px, 7vw, 112px);
+}
+.main-subpage .individual-products,
+.main-subpage .group-products-editorial,
+.main-subpage .nbo-intro,
+.main-subpage .nbo-reward,
+.main-subpage .contact-editorial {
+  background: #faf9f6;
+}
+.main-subpage .individual-category-tabs button { font-size: 15px; }
+.main-subpage .individual-category-hero-copy p,
+.main-subpage .individual-product-summary,
+.main-subpage .individual-product-detail,
+.main-subpage .group-overview-copy > p,
+.main-subpage .group-products-editorial .product-section-heading p,
+.main-subpage .group-products-editorial .corporate-benefits p,
+.main-subpage .group-products-editorial .portal-link-copy > span,
+.main-subpage .group-product-guidance .product-guidance-copy > p,
+.main-subpage .nbo-intro-copy > p,
+.main-subpage .nbo-support-heading p,
+.main-subpage .nbo-support-item p,
+.main-subpage .nbo-reward-copy > p,
+.main-subpage .nbo-fit p,
+.main-subpage .nbo-fit-list span {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.main-subpage .individual-category-hero-copy a,
+.main-subpage .individual-product-card-body > a,
+.main-subpage .group-overview-copy > a,
+.main-subpage .group-products-editorial .corporate-product-action,
+.main-subpage .group-product-guidance .product-guidance-actions .button {
+  font-size: 15px;
+}
+.main-subpage .individual-product-card,
+.main-subpage .group-products-editorial .corporate-product-card,
+.main-subpage .nbo-support-item {
+  box-shadow: none;
+}
+.main-subpage .individual-product-card-body { min-height: 300px; }
+.main-subpage .individual-product-card h3 { font-size: clamp(24px, 1.8vw, 30px); }
+.main-subpage .individual-product-label,
+.main-subpage .individual-product-number,
+.main-subpage .individual-category-hero-copy > small { font-size: 12px; }
+.main-subpage .group-overview-copy h2,
+.main-subpage .group-product-guidance .product-guidance-copy h2 { font-weight: 400; }
+.main-subpage .group-products-editorial .corporate-benefits strong { font-size: 17px; }
+.main-subpage .group-products-editorial .portal-link-copy small { font-size: 12px; }
+.main-subpage .group-products-editorial .portal-link-copy strong { font-size: 21px; }
+.main-subpage .group-products-editorial .portal-link-copy b { font-size: 15px; }
+
+/* Contact remains a working form, with comfortable reading and input sizes. */
+.main-subpage .contact-editorial .contact-grid {
+  padding-top: clamp(76px, 7vw, 112px);
+  padding-bottom: clamp(76px, 7vw, 112px);
+}
+.main-subpage .contact-editorial .contact-hero-copy .contact-intro { margin: 0; }
+.main-subpage .contact-editorial .contact-form-wrap label,
+.main-subpage .contact-editorial .contact-form-wrap input,
+.main-subpage .contact-editorial .contact-form-wrap select,
+.main-subpage .contact-editorial .contact-form-wrap textarea,
+.main-subpage .contact-editorial .contact-details strong,
+.main-subpage .contact-editorial .contact-details span {
+  font-size: 16px;
+}
+.main-subpage .contact-editorial .contact-form-wrap input,
+.main-subpage .contact-editorial .contact-form-wrap select,
+.main-subpage .contact-editorial .contact-form-wrap textarea {
+  min-height: 52px;
+}
+
+@media (max-width: 760px) {
+  .main-subpage .page-hero,
+  .main-subpage .contact-editorial .contact-editorial-heading {
+    min-height: min(82svh, 720px);
+    padding: 128px 20px 76px;
+  }
+  .main-subpage .page-hero-grid { width: 100%; }
+  .main-subpage .page-hero-copy,
+  .main-subpage .contact-editorial .contact-editorial-heading > .contact-hero-copy { width: 100%; }
+  .main-subpage .page-hero-copy h1,
+  .main-subpage .contact-editorial .contact-editorial-heading h2 {
+    max-width: 15ch;
+    font-size: clamp(43px, 10vw, 61px);
+    line-height: 1.04;
+  }
+  .main-subpage .page-hero-description,
+  .main-subpage .contact-editorial .contact-editorial-heading .contact-intro {
+    max-width: 38ch;
+    font-size: 16px;
+    line-height: 1.58;
+  }
+  .main-subpage .page-hero-overlay,
+  .main-subpage .contact-editorial .contact-editorial-heading::after {
+    background: linear-gradient(180deg, rgba(5,6,5,.64), rgba(5,6,5,.34) 48%, rgba(5,6,5,.76));
+  }
+  .main-subpage .individual-products,
+  .main-subpage .group-products-editorial,
+  .main-subpage .nbo-intro,
+  .main-subpage .nbo-support,
+  .main-subpage .nbo-reward,
+  .main-subpage .nbo-fit { padding-block: 66px; }
+  .main-subpage .contact-editorial .contact-grid { padding: 66px 20px; }
+}

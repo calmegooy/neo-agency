@@ -1,0 +1,707 @@
+/* Karier & NBO: editorial pacing drawn from the approved Beranda. */
+.main-subpage .nbo-intro,
+.main-subpage .nbo-reward { background: #faf9f6; }
+.main-subpage .nbo-support,
+.main-subpage .nbo-fit { background: #fff; }
+.main-subpage .nbo-intro .page-width,
+.main-subpage .nbo-support .page-width,
+.main-subpage .nbo-reward .page-width,
+.main-subpage .nbo-fit .page-width { max-width: 1320px; }
+
+.main-subpage .nbo-intro-grid {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(50px, 7vw, 112px);
+  align-items: center;
+}
+.main-subpage .nbo-intro-copy { max-width: 560px; }
+.main-subpage .nbo-intro-copy h2 {
+  max-width: 17ch;
+  margin: 22px 0 24px;
+  font-size: clamp(42px, 4.2vw, 64px);
+  line-height: 1.08;
+}
+.main-subpage .nbo-intro-copy > p {
+  max-width: 47ch;
+  margin: 0;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+.main-subpage .nbo-intro-copy .button { margin-top: 30px; }
+.main-subpage .nbo-intro-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(410px, 39vw, 590px);
+  object-fit: cover;
+  object-position: center 42%;
+}
+.main-subpage .nbo-intro-photo span {
+  position: static;
+  display: block;
+  margin-top: 12px;
+  padding: 0;
+  color: #77736a;
+  background: none;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.main-subpage .nbo-support-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .55fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(42px, 5vw, 68px);
+}
+.main-subpage .nbo-support-heading h2 {
+  max-width: 18ch;
+  margin: 20px 0 0;
+  font-size: clamp(42px, 4.35vw, 66px);
+  line-height: 1.07;
+}
+.main-subpage .nbo-support-heading p {
+  max-width: 34ch;
+  margin: 0 0 6px;
+  font-size: clamp(17px, 1.18vw, 19px);
+  line-height: 1.65;
+}
+.main-subpage .nbo-support-grid {
+  display: block;
+  margin-top: 0;
+  border: 0;
+  background: transparent;
+}
+.main-subpage .nbo-support-item,
+.main-subpage .nbo-support-item:nth-child(2),
+.main-subpage .nbo-support-item:last-child {
+  display: grid;
+  grid-template-columns: 74px minmax(220px, .72fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 56px);
+  align-items: start;
+  min-height: 0;
+  padding: clamp(26px, 3vw, 42px) 0;
+  border: 0;
+  border-top: 1px solid #d9d5cb;
+  color: #171715;
+  background: transparent;
+  box-shadow: none;
+}
+.main-subpage .nbo-support-item:last-child { border-bottom: 1px solid #d9d5cb; }
+.main-subpage .nbo-support-item:hover {
+  z-index: auto;
+  background: transparent;
+  transform: none;
+}
+.main-subpage .nbo-support-item > .nbo-support-number {
+  display: block;
+  margin: 6px 0 0;
+  color: #8b751f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.main-subpage .nbo-support-item h3 {
+  max-width: 22ch;
+  margin: 0;
+  color: #171715;
+  font-size: clamp(23px, 2vw, 31px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -.045em;
+}
+.main-subpage .nbo-support-item p {
+  max-width: 57ch;
+  margin: 0;
+  color: #55534f;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.65;
+}
+
+.main-subpage .nbo-reward-grid {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .82fr);
+  gap: clamp(50px, 7vw, 112px);
+  align-items: center;
+}
+.main-subpage .nbo-reward-gallery {
+  display: grid;
+  grid-template-columns: 1.05fr .83fr;
+  gap: 16px;
+  align-items: end;
+  min-height: 0;
+}
+.main-subpage .nbo-reward-gallery img,
+.main-subpage .nbo-reward-gallery .nbo-reward-main,
+.main-subpage .nbo-reward-gallery .nbo-reward-small {
+  position: static;
+  width: 100%;
+  height: auto;
+  border: 0;
+  background: #ebe6df;
+  box-shadow: none;
+}
+.main-subpage .nbo-reward-gallery .nbo-reward-main { aspect-ratio: 3 / 3.4; object-fit: cover; object-position: center top; }
+.main-subpage .nbo-reward-gallery .nbo-reward-small { aspect-ratio: 3 / 3.05; object-fit: cover; object-position: center top; }
+.main-subpage .nbo-reward-copy h2 {
+  max-width: 18ch;
+  margin: 22px 0 24px;
+  font-size: clamp(42px, 3.9vw, 60px);
+  line-height: 1.08;
+}
+.main-subpage .nbo-reward-copy > p {
+  max-width: 46ch;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+.main-subpage .nbo-reward-points { margin-top: 36px; border-color: #d9d5cb; }
+.main-subpage .nbo-reward-points span {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 19px 0;
+  border-color: #d9d5cb;
+  color: #292824;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.45;
+}
+.main-subpage .nbo-reward-points b,
+.main-subpage .nbo-fit-list b {
+  color: #8b751f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.main-subpage .nbo-fit-grid {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(60px, 8vw, 140px);
+  align-items: start;
+}
+.main-subpage .nbo-fit h2 {
+  max-width: 17ch;
+  margin: 22px 0 24px;
+  font-size: clamp(42px, 4.2vw, 64px);
+  line-height: 1.08;
+}
+.main-subpage .nbo-fit p {
+  max-width: 43ch;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+.main-subpage .nbo-fit-list { border-color: #d9d5cb; }
+.main-subpage .nbo-fit-list span {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-color: #d9d5cb;
+  color: #292824;
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.45;
+}
+.main-subpage .nbo-closing { min-height: 520px; }
+.main-subpage .nbo-closing .career-content h2 {
+  max-width: 16ch;
+  font-size: clamp(46px, 4.5vw, 70px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+.main-subpage .nbo-closing .career-content p {
+  max-width: 48ch;
+  color: rgba(255,255,255,.88);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .main-subpage .nbo-intro-grid,
+  .main-subpage .nbo-reward-grid,
+  .main-subpage .nbo-fit-grid { grid-template-columns: 1fr; gap: 36px; }
+  .main-subpage .nbo-support-heading { grid-template-columns: 1fr; gap: 18px; }
+  .main-subpage .nbo-support-heading p { max-width: 58ch; }
+  .main-subpage .nbo-support-item,
+  .main-subpage .nbo-support-item:nth-child(2),
+  .main-subpage .nbo-support-item:last-child {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 12px 20px;
+  }
+  .main-subpage .nbo-support-item p { grid-column: 2; }
+  .main-subpage .nbo-reward-gallery { max-width: 680px; }
+  .main-subpage .nbo-fit-list { margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  .main-subpage .nbo-intro-copy h2,
+  .main-subpage .nbo-support-heading h2,
+  .main-subpage .nbo-reward-copy h2,
+  .main-subpage .nbo-fit h2 { font-size: clamp(37px, 9vw, 49px); }
+  .main-subpage .nbo-intro-photo img { height: 350px; }
+  .main-subpage .nbo-support-item,
+  .main-subpage .nbo-support-item:nth-child(2),
+  .main-subpage .nbo-support-item:last-child { padding-block: 24px; }
+  .main-subpage .nbo-reward-gallery { gap: 9px; }
+  .main-subpage .nbo-reward-gallery .nbo-reward-main { aspect-ratio: 3 / 4; }
+  .main-subpage .nbo-reward-gallery .nbo-reward-small { aspect-ratio: 3 / 3.4; }
+  .main-subpage .nbo-fit-list span { padding-block: 20px; }
+  .main-subpage .nbo-closing { min-height: 500px; }
+}
+
+/* Montserrat is scoped to the career page and its footer. */
+@font-face {
+  font-family: 'Neo Agency Montserrat';
+  src: url('/assets/fonts/montserrat-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+body:has(.career-page) .site-footer,
+.main-subpage .career-page {
+  --sans: 'Neo Agency Montserrat', sans-serif;
+  font-family: var(--sans);
+}
+body:has(.career-page) .site-footer :is(a, p, span, strong),
+.main-subpage .career-page :is(h1, h2, h3, p, a, button, span, b, strong) {
+  font-family: 'Neo Agency Montserrat', sans-serif;
+}
+.main-subpage .career-page .page-hero-copy h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: 1px;
+}
+.main-subpage .career-page .nbo-intro-copy h2,
+.main-subpage .career-page .nbo-support-heading h2,
+.main-subpage .career-page .nbo-reward-copy h2,
+.main-subpage .career-page .nbo-closing .career-content h2 {
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 1px;
+  text-wrap: balance;
+}
+.main-subpage .career-page .nbo-support-item h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.main-subpage .career-page .page-hero-description,
+.main-subpage .career-page .nbo-intro-copy > p,
+.main-subpage .career-page .nbo-support-heading p,
+.main-subpage .career-page .nbo-support-item p,
+.main-subpage .career-page .nbo-reward-copy > p,
+.main-subpage .career-page .nbo-closing .career-content p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+@media (max-width: 600px) {
+  .main-subpage .career-page .page-hero-copy h1 { font-size: clamp(36px, 9vw, 48px); }
+  .main-subpage .career-page :is(.nbo-intro-copy, .nbo-support-heading, .nbo-reward-copy) h2,
+  .main-subpage .career-page .nbo-closing .career-content h2 { font-size: clamp(30px, 8vw, 38px); line-height: 1.22; letter-spacing: .02em; }
+}
+
+/* Spacing follows the Indoprima reference while retaining Montserrat. */
+.main-subpage .career-page .page-hero-copy h1 {
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+}
+.main-subpage .career-page .nbo-intro-copy h2,
+.main-subpage .career-page .nbo-support-heading h2,
+.main-subpage .career-page .nbo-reward-copy h2,
+.main-subpage .career-page .nbo-closing .career-content h2 {
+  letter-spacing: -0.1px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.main-subpage .career-page .nbo-intro-copy h2 { max-width: none; }
+.main-subpage .career-page .nbo-support-item h3 {
+  letter-spacing: -0.1px;
+  line-height: 1.3;
+}
+.main-subpage .career-page .page-hero-description,
+.main-subpage .career-page .nbo-intro-copy > p,
+.main-subpage .career-page .nbo-support-heading p,
+.main-subpage .career-page .nbo-support-item p,
+.main-subpage .career-page .nbo-reward-copy > p,
+.main-subpage .career-page .nbo-closing .career-content p {
+  letter-spacing: 0;
+  line-height: 1.657;
+}
+@media (max-width: 600px) {
+  .main-subpage .career-page :is(.nbo-intro-copy, .nbo-support-heading, .nbo-reward-copy) h2,
+  .main-subpage .career-page .nbo-closing .career-content h2 { letter-spacing: -0.1px; line-height: 1.3; }
+}
+
+/* Consistent, compact heading spacing throughout the career page. */
+.main-subpage .career-page .page-hero-copy h1,
+.main-subpage .career-page .nbo-intro-copy h2,
+.main-subpage .career-page .nbo-support-heading h2,
+.main-subpage .career-page .nbo-support-item h3,
+.main-subpage .career-page .nbo-reward-copy h2,
+.main-subpage .career-page .nbo-closing .career-content h2 { line-height: 1.1; }
+@media (max-width: 600px) {
+  .main-subpage .career-page .page-hero-copy h1,
+  .main-subpage .career-page :is(.nbo-intro-copy, .nbo-support-heading, .nbo-reward-copy) h2,
+  .main-subpage .career-page .nbo-support-item h3,
+  .main-subpage .career-page .nbo-closing .career-content h2 { line-height: 1.1; }
+}
+
+/* Sharp architectural editorial layout for Karier & NBO sections. */
+.main-subpage .career-page :is(.nbo-intro, .nbo-support, .nbo-reward) { padding-block: clamp(76px, 7vw, 112px); }
+.main-subpage .career-page :is(.nbo-intro, .nbo-support, .nbo-reward) .page-width { max-width: 1200px; }
+.main-subpage .career-page .nbo-intro { background: #fff; }
+.main-subpage .career-page .nbo-intro-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(40px,6vw,80px); align-items:center; }
+.main-subpage .career-page .nbo-intro-copy { max-width:520px; }
+.main-subpage .career-page .nbo-intro-photo img { display:block; width:100%; height:clamp(360px,37vw,500px); object-fit:cover; border-radius:0; }
+.main-subpage .career-page .nbo-intro-photo span { color:#77736a; margin-top:14px; }
+.main-subpage .career-page .nbo-intro-copy .button { border-radius:0; }
+
+.main-subpage .career-page .nbo-support { background:#fbfaf7; border-block:1px solid #e4dfd6; }
+.main-subpage .career-page .nbo-support-heading { grid-template-columns:minmax(0,1fr) minmax(240px,.6fr); gap:clamp(28px,6vw,80px); margin-bottom:48px; }
+.main-subpage .career-page .nbo-support-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:0; border:0; background:transparent; }
+.main-subpage .career-page .nbo-support-item,
+.main-subpage .career-page .nbo-support-item:nth-child(2),
+.main-subpage .career-page .nbo-support-item:last-child { display:flex; flex-direction:column; gap:0; min-width:0; min-height:270px; padding:28px; border:1px solid #dcd7cd; border-top:2px solid #8b751f; border-radius:0; background:#fff; box-shadow:none; transform:none; transition:border-color .2s ease; }
+.main-subpage .career-page .nbo-support-item:hover { border-color:#bca95c; border-top-color:#8b751f; background:#fff; transform:none; }
+.main-subpage .career-page .nbo-support-item > .nbo-support-number { margin:0 0 36px; color:#8b751f; font-size:14px; }
+.main-subpage .career-page .nbo-support-item h3 { margin:0; font-size:clamp(20px,1.8vw,25px); }
+.main-subpage .career-page .nbo-support-item p { margin:14px 0 0; font-size:15px; line-height:1.6; }
+
+.main-subpage .career-page .nbo-reward { background:#fff; }
+.main-subpage .career-page .nbo-reward-grid { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(40px,6vw,80px); align-items:center; }
+.main-subpage .career-page .nbo-reward-gallery { display:grid; grid-template-columns:1.05fr .83fr; align-items:end; gap:16px; min-height:0; padding:0; border:0; border-radius:0; background:transparent; }
+.main-subpage .career-page .nbo-reward-gallery .nbo-reward-main,
+.main-subpage .career-page .nbo-reward-gallery .nbo-reward-small { position:static; width:100%; height:auto; object-fit:cover; object-position:center top; border:0; border-radius:0; box-shadow:none; }
+.main-subpage .career-page .nbo-reward-gallery .nbo-reward-main { aspect-ratio:3 / 3.4; }
+.main-subpage .career-page .nbo-reward-gallery .nbo-reward-small { aspect-ratio:3 / 3.05; }
+.main-subpage .career-page .nbo-reward-points { margin-top:32px; border-top:1px solid #dcd7cd; }
+.main-subpage .career-page .nbo-reward-points span { border-bottom:1px solid #dcd7cd; }
+.main-subpage .career-page .nbo-closing .career-overlay {
+  background: linear-gradient(90deg, rgba(16, 15, 13, .92) 0%, rgba(16, 15, 13, .76) 46%, rgba(16, 15, 13, .28) 100%);
+}
+.main-subpage .career-page .nbo-closing .button { border-radius:0; }
+.main-subpage .career-page :is(.nbo-intro-grid,.nbo-reward-grid).without-media,
+.main-subpage .career-page :is(.nbo-intro-grid,.nbo-reward-grid).is-media-only { grid-template-columns:1fr; }
+
+@media (max-width:900px) {
+ .main-subpage .career-page .nbo-intro-grid,
+ .main-subpage .career-page .nbo-reward-grid,
+ .main-subpage .career-page .nbo-support-heading { grid-template-columns:1fr; gap:36px; }
+ .main-subpage .career-page .nbo-support-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .main-subpage .career-page .nbo-support-item:last-child { grid-column:1 / -1; }
+ .main-subpage .career-page .nbo-reward-gallery { max-width:none; }
+}
+@media (max-width:600px) {
+ .main-subpage .career-page :is(.nbo-intro,.nbo-support,.nbo-reward) { padding-block:64px; }
+ .main-subpage .career-page .nbo-intro-photo img { height:320px; border-radius:0; }
+ .main-subpage .career-page .nbo-support-grid { grid-template-columns:1fr; gap:12px; }
+ .main-subpage .career-page .nbo-support-item,
+ .main-subpage .career-page .nbo-support-item:nth-child(2),
+ .main-subpage .career-page .nbo-support-item:last-child { grid-column:auto; min-height:0; padding:24px; border-radius:0; }
+ .main-subpage .career-page .nbo-support-item > .nbo-support-number { margin-bottom:24px; }
+ .main-subpage .career-page .nbo-reward-gallery { gap:9px; padding:0; border-radius:0; }
+ .main-subpage .career-page .nbo-reward-gallery img { border-radius:0; }
+ .main-subpage .career-page .nbo-reward-gallery .nbo-reward-main { aspect-ratio:3 / 4; }
+ .main-subpage .career-page .nbo-reward-gallery .nbo-reward-small { aspect-ratio:3 / 3.4; }
+}
+
+/* Produk Individu follows the same typography as Karier & NBO. */
+.main-subpage:has(.individual-products),
+body:has(.individual-products) .site-footer {
+  --sans: 'Neo Agency Montserrat', sans-serif;
+  font-family: var(--sans);
+}
+.main-subpage:has(.individual-products) :is(h1, h2, h3, h4, p, a, button, span, strong, b, small, figcaption),
+body:has(.individual-products) .site-footer :is(a, p, span, strong) {
+  font-family: 'Neo Agency Montserrat', sans-serif;
+}
+.main-subpage:has(.individual-products) .page-hero-copy h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.individual-products) :is(.product-context-copy, .product-section-heading, .product-guidance-copy) h2 {
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+  text-wrap: pretty;
+}
+.main-subpage:has(.individual-products) :is(.individual-category-hero-copy, .individual-product-list-heading, .individual-product-card) h3 {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.individual-products) :is(.page-hero-description, .product-context-copy p, .product-section-heading p, .individual-category-hero-copy p, .individual-product-summary, .individual-product-detail, .product-guidance-copy p) {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.657;
+  letter-spacing: 0;
+}
+@media (max-width: 600px) {
+  .main-subpage:has(.individual-products) .page-hero-copy h1 { font-size: clamp(36px, 9vw, 48px); }
+  .main-subpage:has(.individual-products) :is(.product-context-copy, .product-section-heading, .product-guidance-copy) h2 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.1;
+  }
+}
+
+/* Produk Kumpulan typography, consistent with the other public pages. */
+.main-subpage:has(.group-products-editorial),
+body:has(.group-products-editorial) .site-footer {
+  --sans: 'Neo Agency Montserrat', sans-serif;
+  font-family: var(--sans);
+}
+.main-subpage:has(.group-products-editorial) :is(h1, h2, h3, h4, p, a, button, span, strong, b, small, figcaption),
+body:has(.group-products-editorial) .site-footer :is(a, p, span, strong) {
+  font-family: 'Neo Agency Montserrat', sans-serif;
+}
+.main-subpage:has(.group-products-editorial) .page-hero-copy h1 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.group-products-editorial) :is(.group-overview-copy, .product-section-heading, .product-guidance-copy) h2 {
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+  text-wrap: pretty;
+}
+.main-subpage:has(.group-products-editorial) :is(.corporate-product-card, .portal-intro) h3 {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.group-products-editorial) :is(.page-hero-description, .group-overview-copy p, .product-section-heading p, .corporate-product-overlay p, .portal-intro p, .product-guidance-copy p) {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.657;
+  letter-spacing: 0;
+}
+@media (max-width: 600px) {
+  .main-subpage:has(.group-products-editorial) .page-hero-copy h1 { font-size: clamp(36px, 9vw, 48px); }
+  .main-subpage:has(.group-products-editorial) :is(.group-overview-copy, .product-section-heading, .product-guidance-copy) h2 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.1;
+  }
+}
+
+/* Portal actions remain part of their existing accessible links. */
+.main-subpage:has(.group-products-editorial) .portal-links .portal-link-copy b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border: 1px solid #191816;
+  border-radius: 0;
+  background: #191816;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.main-subpage:has(.group-products-editorial) .portal-links .portal-link-copy b svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.main-subpage:has(.group-products-editorial) .portal-links a:is(:hover, :focus-visible) .portal-link-copy b {
+  border-color: #806b15;
+  background: #806b15;
+}
+.main-subpage:has(.group-products-editorial) .portal-links a:focus-visible {
+  outline: 2px solid #806b15;
+  outline-offset: -2px;
+}
+
+/* Keep benefit descriptions readable within each product card. */
+.main-subpage:has(.group-products-editorial) .corporate-benefits {
+  grid-template-columns: 1fr;
+}
+.main-subpage:has(.group-products-editorial) .corporate-benefits > div,
+.main-subpage:has(.group-products-editorial) .corporate-benefits > div:last-child {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 18px 22px;
+  border-right: 0;
+  border-bottom: 1px solid #e4dfd6;
+}
+.main-subpage:has(.group-products-editorial) .corporate-benefits > div:last-child { border-bottom: 0; }
+.main-subpage:has(.group-products-editorial) .corporate-benefits svg { margin: 3px 0 0; }
+.main-subpage:has(.group-products-editorial) .corporate-benefits p { margin: 0; font-size: 14px; line-height: 1.6; }
+.main-subpage:has(.group-products-editorial) .corporate-benefits strong { display: block; margin-bottom: 5px; font-size: 16px; line-height: 1.3; }
+
+/* Keep the group hero aligned with the individual product hero. */
+.main-subpage:has(.group-products-editorial) .page-hero {
+  min-height: min(82svh, 780px);
+  align-items: center;
+  padding-top: clamp(142px, 15vw, 184px);
+  padding-bottom: clamp(84px, 10vw, 124px);
+}
+.main-subpage:has(.group-products-editorial) .page-hero-copy h1 {
+  max-width: 16ch;
+  margin-top: 22px;
+  line-height: 1.1;
+}
+@media (max-width: 760px) {
+  .main-subpage:has(.group-products-editorial) .page-hero {
+    min-height: min(82svh, 720px);
+    padding: 128px 20px 76px;
+  }
+  .main-subpage:has(.group-products-editorial) .page-hero-copy h1 { max-width: 15ch; }
+}
+
+/* Neutral reference styling for the product benefits and portal actions. */
+.main-subpage:has(.group-products-editorial) .corporate-benefits { background: #fff; }
+.main-subpage:has(.group-products-editorial) .corporate-benefits > div { border-color: #ececee; }
+.main-subpage:has(.group-products-editorial) .corporate-benefits p { color: #52525b; }
+.main-subpage:has(.group-products-editorial) .portal-links .portal-link-copy b {
+  border-color: #09090b;
+  border-radius: 0;
+  background: #09090b;
+}
+.main-subpage:has(.group-products-editorial) .portal-links a:is(:hover, :focus-visible) .portal-link-copy b {
+  border-color: #3f3f46;
+  background: #3f3f46;
+}
+.main-subpage:has(.group-products-editorial) .page-hero-grid { top: -16px; }
+@media (max-width: 760px) {
+  .main-subpage:has(.group-products-editorial) .page-hero-grid { top: -8px; }
+}
+
+/* Match the individual hero height while leaving room for longer copy. */
+.main-subpage:has(.group-products-editorial) .page-hero-grid { top: 0; }
+@media (min-width: 761px) and (max-width: 1200px) {
+  .main-subpage:has(.group-products-editorial) .page-hero { padding-bottom: 48px; }
+}
+@media (max-width: 760px) {
+  .main-subpage:has(.group-products-editorial) .page-hero-grid { top: 0; }
+  .main-subpage:has(.group-products-editorial) .page-hero { padding-bottom: 48px; }
+}
+
+/* Shared hero size for the four public subpages; Beranda remains independent. */
+.main-subpage:has(.individual-products) .page-hero,
+.main-subpage:has(.group-products-editorial) .page-hero,
+.main-subpage:has(.career-page) .page-hero,
+.main-subpage .contact-editorial .contact-editorial-heading {
+  box-sizing: border-box;
+  height: clamp(620px, 82svh, 780px);
+  min-height: max-content;
+  padding-top: clamp(120px, 12vw, 160px);
+  padding-bottom: clamp(56px, 7vw, 80px);
+}
+@media (max-width: 760px) {
+  .main-subpage:has(.individual-products) .page-hero,
+  .main-subpage:has(.group-products-editorial) .page-hero,
+  .main-subpage:has(.career-page) .page-hero,
+  .main-subpage .contact-editorial .contact-editorial-heading {
+    height: clamp(640px, 82svh, 720px);
+    min-height: max-content;
+    padding: 120px 20px 48px;
+  }
+}
+
+/* Give the longer group title a balanced line width. */
+.main-subpage:has(.group-products-editorial) .page-hero-copy h1 { max-width: 19ch; }
+
+/* Match the white content background of Produk Individu. */
+.main-subpage:has(.group-products-editorial) .group-overview,
+.main-subpage:has(.group-products-editorial) .group-products-editorial,
+.main-subpage:has(.group-products-editorial) .group-product-guidance { background-color: #fff; }
+
+/* Match the individual product consultation section. */
+.main-subpage:has(.group-products-editorial) .group-product-guidance {
+  padding-block: var(--public-section-space, 108px);
+  border-top: 1px solid var(--line);
+  background: #f7f4ec;
+}
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-layout {
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-icon { width: 72px; height: 72px; background: rgba(255,255,255,.58); }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-icon svg { width: 34px; height: 34px; }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-copy { display: block; }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-copy h2 { max-width: 820px; margin: 24px 0 18px; }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-copy > p { max-width: 780px; margin: 0; }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-actions { display: flex; align-items: center; flex-direction: row; gap: 24px; margin-top: 30px; }
+.main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-actions .button { min-height: revert; padding: 15px 24px; border-radius: 0; font-size: 15px; }
+@media (max-width: 760px) {
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-layout { grid-template-columns: 1fr; gap: 22px; }
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-icon { width: 58px; height: 58px; }
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-icon svg { width: 28px; height: 28px; }
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-copy h2 { margin-top: 18px; }
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-actions { align-items: stretch; flex-direction: column; gap: 16px; }
+  .main-subpage:has(.group-products-editorial) .group-product-guidance .product-guidance-actions .button { width: 100%; justify-content: center; }
+}
+
+/* Blend the product consultation sections into the shared home-style footer. */
+.main-subpage:has(.individual-products) .product-guidance,
+.main-subpage:has(.group-products-editorial) .group-product-guidance {
+  background: #f3f0e8;
+}
+
+/* Keep the final section copy slightly higher. */
+.main-subpage .career-page .nbo-closing .career-content,
+.main-subpage .map-section.has-image .map-content {
+  position: relative;
+  z-index: 3;
+  top: -32px;
+}
+@media (max-width: 760px) {
+  .main-subpage .career-page .nbo-closing .career-content,
+  .main-subpage .map-section.has-image .map-content { top: -20px; }
+  .main-subpage .career-page .nbo-closing,
+  .main-subpage .map-section.has-image { padding-block: 60px 100px; }
+}
+
+/* Kontak typography follows the other public subpages. */
+.main-subpage:has(.contact-editorial),
+body:has(.contact-editorial) .site-footer {
+  --sans: 'Neo Agency Montserrat', sans-serif;
+  font-family: var(--sans);
+}
+.main-subpage:has(.contact-editorial) :is(h1, h2, h3, h4, p, a, button, label, input, select, textarea, option, span, strong, b, small),
+body:has(.contact-editorial) .site-footer :is(a, p, span, strong) {
+  font-family: 'Neo Agency Montserrat', sans-serif;
+}
+.main-subpage:has(.contact-editorial) .contact-editorial-heading h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.contact-editorial) .map-content h2 {
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.contact-editorial) :is(.contact-form-heading h3, .form-success h4) {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+}
+.main-subpage:has(.contact-editorial) :is(.contact-intro, .form-admin-intro, .map-content p, .form-success p) {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.657;
+  letter-spacing: 0;
+}
+.main-subpage:has(.contact-editorial) :is(input, select, textarea) { font-size: 16px; }
+@media (max-width: 600px) {
+  .main-subpage:has(.contact-editorial) .contact-editorial-heading h2 { font-size: clamp(36px, 9vw, 48px); }
+  .main-subpage:has(.contact-editorial) .map-content h2 { font-size: clamp(30px, 8vw, 38px); }
+}
