@@ -75,3 +75,24 @@
   .hb-row p { font-size: 13px; padding: 10px 12px; }
   .hb-actions .button { width: 100%; padding: 10px; }
 }
+
+.hr-brief {
+  padding-top: clamp(110px, 9vw, 150px);
+  background: linear-gradient(90deg,#15120dee,#1a140a88),url('/assets/office/meeting.webp') center 55% / cover;
+  background-size: 100% 100%, cover;
+}
+.hr-brief h1, .hr-brief .hb-head a { color: white; }
+.hr-brief .eyebrow { color: #ffe393; }
+.hr-brief .hb-head a:hover { color: #ffe393; }
+.hb-steps { background: #faf8f1; border-radius: 12px 12px 0 0; overflow: hidden; }
+.hb-steps li { padding: 20px 8%; }
+.hb-steps li[aria-current] { background: var(--gold); border-color: var(--gold); }
+.hb-steps [aria-current] span { color: #43340c; }
+.hb-sheet { border-radius: 0 0 12px 12px; }
+.hb-narrow .hb-sheet { border-radius: 12px; }
+.hb-narrow > a, .hb-narrow > .hb-actions a, .hb-narrow > div:not(.hb-sheet) > a { color: white; }
+@media(max-width:780px) {
+  .hr-brief { padding-top: 92px; }
+  .hr-brief h1 { margin: 10px 0 24px; }
+  .hb-steps li { padding: 12px 8px; }
+}

@@ -68,7 +68,7 @@ export function Layout({ children }: PropsWithChildren) {
     ? contactSections.contact_address.body.split(/\n+/).filter(Boolean)
     : contact.addressLines
   const mapHref = contactSections.contact_address?.button_url || contact.mapHref
-  const hasPublicHero = navigation.some(([href]) => href === pathname)
+  const hasPublicHero = pathname === '/konsultasi' || pathname === '/lacak' || navigation.some(([href]) => href === pathname)
   const usesEditorialFooter = hasPublicHero || pathname.startsWith('/perjalanan/')
 
   useEffect(() => {

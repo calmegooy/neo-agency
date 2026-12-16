@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, LogOut, RefreshCw } from 'lucide-react'
+import { ArrowRight, FileText, Search, LogOut, RefreshCw } from 'lucide-react'
 import { Dashboard } from './Dashboard'
 import { request, roles, SessionExpired, type Data, type Save, type Session } from './api'
 import './workspace.css'
@@ -9,11 +9,11 @@ export function Login({ login }: { login: (credentials: object) => void }) {
     <div className="ws-intro">
       <span className="ws-label">Neo Agency</span>
       <h1>Portal konsultasi</h1>
-      <p>Masuk dengan akun yang diberikan admin untuk mengelola konsultasi atau melihat manfaat karyawan.</p>
-      <div className="ws-links"><a href="/konsultasi">Ajukan konsultasi</a><a href="/lacak">Lacak pengajuan</a></div>
+      <p>Kelola konsultasi perusahaan dan lihat panduan manfaat karyawan dalam satu portal.</p>
+
     </div>
     <article>
-      <h2>Masuk ke portal</h2>
+      <div><h2>Masuk ke portal</h2><p>Gunakan akun dari admin Neo Agency.</p></div>
       <form method="post" onSubmit={e => {
         e.preventDefault()
         const fields = new FormData(e.currentTarget)
@@ -26,6 +26,11 @@ export function Login({ login }: { login: (credentials: object) => void }) {
       </form>
       <small>Admin? <a href="/admin">Masuk melalui CMS</a>, lalu buka portal.</small>
     </article>
+    <nav className="ws-quick" aria-label="Akses tanpa akun">
+      <span className="ws-label">Tanpa akun</span>
+      <a href="/konsultasi"><FileText />Ajukan konsultasi <ArrowRight /></a>
+      <a href="/lacak"><Search />Lacak pengajuan <ArrowRight /></a>
+    </nav>
   </div>
 }
 
@@ -97,10 +102,11 @@ export function Workspace() {
     setSession({ user: null, csrf: '' })
   })
 
-  return <main className="ws" lang="id" aria-busy={busy}>
+  return <main className={user ? 'ws' : 'ws ws-entry'} lang="id" aria-busy={busy}>
     <div className="ws-shell">
       <header className="ws-row">
-        <a href="/" aria-label="Neo Agency — Beranda"><img src="/assets/neo-logo-black.png" alt="Neo Agency" /></a>
+        <a href="/" aria-label="Neo Agency — Beranda"><img src={user ? '/assets/neo-logo-black.png' : '/assets/neo-logo-white.png'} alt="Neo Agency" /></a>
+        {!user && <a href="/" className="ws-home">Kembali ke beranda <ArrowRight /></a>}
         {user && <div className="ws-links">
           <button disabled={busy} onClick={() => perform(refresh)}><RefreshCw /> Muat ulang</button>
           <button disabled={busy} onClick={logout}><LogOut /> Keluar</button>

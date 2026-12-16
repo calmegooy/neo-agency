@@ -69,3 +69,42 @@
   .ws header img { width: 100px; }
   .ws header .ws-links { gap: 5px; }
 }
+
+main.ws { margin: 0; padding: 0; border: 0; }
+.ws-entry {
+  background: linear-gradient(180deg, #100d0980, transparent 48%), linear-gradient(90deg, #0e0d0bed, #15110a88 68%, #15110a66), url('/assets/office/consultation.webp') center / cover;
+}
+.ws-entry header { border-color: #ffffff44; }
+.ws-entry .ws-home { display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; font-size: 14px; }
+.ws-entry .ws-home:hover { background: none; color: #f6d971; }
+.ws-entry .ws-login { max-width: none; margin: clamp(40px, 9vh, 110px) auto 0; grid-template-columns: 1fr minmax(365px, 430px); gap: 64px 7%; }
+.ws-entry .ws-intro h1 { color: white; font-size: clamp(42px, 5vw, 74px); letter-spacing: -.045em; }
+.ws-entry .ws-intro p { color: #f7f4ec; margin-bottom: 0; }
+.ws-intro .ws-label { color: #ffe28a; }
+.ws-login article { border: none; background: #fffdf8; box-shadow: 0 18px 54px #100c052e; }
+.ws-login article p { margin-top: 6px; font-size: 14px; }
+.ws .ws-quick { grid-column: 1/-1; display: grid; grid-template-columns: .72fr 1fr 1fr; gap: 0; overflow: hidden; background: #fffef9f5; border-radius: 12px; }
+.ws-quick .ws-label, .ws .ws-quick a { display: flex; align-items: center; padding: 26px 8%; margin: 0; border-radius: 0; gap: 14px; }
+.ws-quick .ws-label { background: var(--gold); color: #342b0b; align-self: stretch; justify-content: center; }
+.ws-quick .ws-label::before { background: currentColor; margin: 0; width: 24px; }
+.ws .ws-quick a { justify-content: flex-start; border-left: 1px solid #d7d1c4; font-size: 16px; }
+.ws .ws-quick a:hover { background: #fff3cc; }
+.ws .ws-quick a svg:first-child { color: #806418; width: 23px; height: 23px; }
+.ws-quick a svg:last-child { margin-left: auto; }
+.ws .ws-quick a:focus-visible { outline-offset: -4px; }
+.ws-content > div:first-child { padding: clamp(22px,4vw,52px); background: linear-gradient(90deg,#15120df2,#15120d77),url('/assets/office/workspace.webp') center 50% / cover; border-radius: 12px; }
+.ws-content h1 { color: white; }
+.ws-content .ws-label { color: #ffe297; }
+.ws-content .ws-stats { background: #fffdf8; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+.ws-content nav [aria-current] { background: var(--gold); color: #17140c; }
+@media (max-width: 760px) {
+  .ws-entry { background-image: linear-gradient(#110f0bbe 30%, #110f0b66), url('/assets/office/consultation.webp'); }
+  .ws-entry .ws-login { grid-template-columns: 1fr; max-width: 490px; gap: 24px; margin-top: 28px; }
+  .ws-entry .ws-intro h1 { font-size: clamp(30px, 8vw, 40px); }
+  .ws-entry .ws-intro p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  .ws-entry .ws-home { font-size: 12px; gap: 5px; }
+  .ws-entry header { min-height: 74px; padding: 10px 0; }
+  .ws .ws-quick { grid-template-columns: 1fr; }
+  .ws .ws-quick a, .ws-quick .ws-label { padding: 14px 20px; justify-content: flex-start; border-bottom: 1px solid #ddd8cd; }
+  .ws-login article { gap: 16px; }
+}

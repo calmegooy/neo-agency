@@ -78,6 +78,7 @@ test('standalone portal checks session before showing login with separate admin 
   assert.match(render(Workspace), /Memeriksa sesi/)
   const html = render(Login)
   assert.ok(html.includes('Neo Agency'))
+  assert.match(html, /aria-label="Akses tanpa akun"/)
   for (const text of ['/admin','/lacak','/konsultasi','type="password"','type="email"','method="post"']) assert.ok(html.includes(text), text)
 })
 test('case uses public product and benefit labels instead of IDs', async () => {
