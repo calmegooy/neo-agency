@@ -9,60 +9,12 @@ import {
 import { generateUniqueReference } from "@/lib/server/reference";
 import { normalizeEmail, validateConsultationInput } from "@/lib/validation";
 
-function sanitizePublicConsultation(item: DemoConsultation) {
-  return {
-    id: item.id,
-    status: item.status,
-    serviceName: item.serviceName,
-    subject: item.subject,
-    companyName: item.companyName,
-    createdAt: item.createdAt,
-    updatedAt: item.updatedAt,
-    statusHistory: item.statusHistory.map(({ oldStatus, newStatus, changedAt, reason }) => ({
-      oldStatus,
-      newStatus,
-      changedAt,
-      reason,
-    })),
-  };
-}
-
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const ref = searchParams.get("ref")?.trim() ?? "";
-    const email = normalizeEmail(searchParams.get("email"));
-
-    if (!ref || !email) {
-      return NextResponse.json(
-        { error: "Parameter ref dan email wajib disertakan." },
-        { status: 400 }
-      );
-    }
-
-    const list = readConsultations();
-    const match = list.find(
-      (c) =>
-        c.id.toUpperCase() === ref.toUpperCase() &&
-        c.requesterEmail.toLowerCase() === email
-    );
-
-    if (!match) {
-      return NextResponse.json({ error: "Permintaan tidak ditemukan" }, { status: 404 });
-    }
-
-    return NextResponse.json({ consultation: sanitizePublicConsultation(match) });
-  } catch (err) {
-    console.error("GET /api/consultations storage error:", err instanceof Error ? err.message : "unknown");
-    return NextResponse.json({ error: "Gagal membaca data konsultasi." }, { status: 500 });
-  }
-}
-
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const validation = validateConsultationInput(body, {
       fallbackServiceId: "SRV-CUSTOM-20",
+      requireConsent: true,
     });
     if (!validation.valid) {
       return NextResponse.json(
@@ -89,11 +41,15 @@ export async function POST(request: NextRequest) {
       if (existingId) {
         const replayed = currentList.find((c) => c.id === existingId);
         if (replayed) {
+          const fields = { serviceId, serviceName, requesterName, requesterEmail, requesterPhone, companyName: companyName ?? "", subject, message };
+          if ((Object.keys(fields) as (keyof typeof fields)[]).some(key => replayed[key] !== fields[key])) {
+            return NextResponse.json({ error: "Isi pengajuan berubah. Gunakan kunci pengiriman baru." }, { status: 409 });
+          }
           return NextResponse.json(
             {
               success: true,
               kind: "idempotent_replay",
-              consultation: replayed,
+              consultation: { id: replayed.id },
             },
             { status: 200 }
           );
@@ -165,8 +121,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      kind: existing ? "duplicate" : "accepted",
-      consultation: newConsultation,
+      kind: "accepted",
+      consultation: { id: newConsultation.id },
     });
   } catch (err: unknown) {
     console.error("POST /api/consultations error:", err instanceof Error ? err.message : "unknown");

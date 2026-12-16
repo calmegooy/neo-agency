@@ -71,7 +71,7 @@ export function validateConsultationInput(
   const employeeCountRaw = normalizeText(raw.employeeCount);
   const subject = normalizeText(raw.subject);
   const message = normalizeMultilineText(raw.message);
-  const consent = Boolean(raw.consent);
+  const consent = raw.consent === true;
 
   const fieldErrors: Record<string, string> = {};
 
