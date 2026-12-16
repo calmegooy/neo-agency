@@ -4,7 +4,7 @@ dist
 *.local
 *.tsbuildinfo
 
-# Previous True Agency workspace (local only)
+# Legacy workspace files
 /api/
 /index.html
 /package.json
@@ -35,12 +35,11 @@ backups/
 netlify-demo/
 *.zip
 
-# Private workspace notes and tooling state
+# Local workspace settings
 /.operator/
 .agent/
 .superpowers/
+AGENTS.md
+*HANDOFF.md
 /MULAI_ANTIGRAVITY.md
-/OPENCODE_HANDOFF.md
-/apps/web/OPENCODE_HANDOFF.md
-/apps/web/AGENTS.md
 /apps/web/docs/superpowers/
