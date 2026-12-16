@@ -18,8 +18,7 @@ Lihat `/cara-kerja`, `/faq`, dan `/privasi` untuk memahami proses dan batas peng
 Gunakan Node.js 24 dan npm. Dari akar repositori:
 
 ```sh
-cd apps/web
-npm ci
+npm --prefix apps/web ci
 npm run dev
 ```
 
@@ -27,15 +26,15 @@ Buka http://127.0.0.1:3000. Aplikasi Next.js menggunakan Route Handlers dan peny
 
 ## Pengujian
 
-Jalankan dari `apps/web`:
+Dari akar repositori:
 
 ```sh
-node --test tests/*.test.mjs
+npm test
 npm run typecheck
 npm run build
 ```
 
-Untuk pengujian integrasi, gunakan direktori sementara terpisah dan dua terminal Bash di `apps/web`. Jangan jalankan bersamaan dengan build.
+Untuk pengujian integrasi, gunakan direktori sementara terpisah dan dua terminal di `apps/web`. Jangan jalankan bersamaan dengan build.
 
 ```sh
 # Terminal 1
@@ -44,24 +43,19 @@ NEO_DATA_DIR="$(mktemp -d)" npm run dev -- --port 3187
 NEO_LOCAL_TEST=1 node --test tests/consultation-local.mjs
 ```
 
-## Arsitektur dan batas operasional
+## Struktur proyek
 
 | Bagian | Implementasi |
 | --- | --- |
 | `apps/web/app` | Halaman publik, portal simulasi, dan API Next.js. |
 | `apps/web/lib` | Aturan manfaat, penyusunan ringkasan, validasi, dan penyimpanan server. |
 | `apps/web/tests` | Regresi antarmuka, aturan bisnis, privasi, dan integrasi lokal. |
-| `apps/api` | Rencana backend Rust dan PostgreSQL, belum menjadi dependensi runtime. |
 
 Portal admin, HR, dan peserta masih menggunakan simulasi browser. Perubahan di portal tidak boleh dianggap sebagai perubahan status di server. Sebelum dibuka ke publik, operasi admin perlu autentikasi dan otorisasi server, pemisahan akses antarorganisasi, serta penyimpanan persisten dan pembatasan permintaan. Hosting statis saja tidak menjalankan API ini.
-
-[Arsitektur](docs/architecture.md) · [Kontrak API](docs/api-contract.md) · [Cadangan dan pemulihan](docs/backup-interim.md)
 
 ## Tim
 
 | Anggota | Fokus |
 | --- | --- |
-| [Yoga Adiyatma](https://github.com/calmegooy) | Project Manager, Scrum Master, analis, backend Rust (`apps/api`), basis data, dan operasional server. |
+| [Yoga Adiyatma](https://github.com/calmegooy) | Project Manager, Scrum Master, analis, arsitektur backend, basis data, dan operasional server. |
 | [Ratih Intan Dwyatmasari](https://github.com/ratihintandwy) | UI/UX, integrasi frontend (`apps/web`), QA, skenario uji, dan dokumentasi pengguna. |
-
-Panduan pengembangan lokal ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan kerentanan di [SECURITY.md](SECURITY.md), riwayat perubahan di [CHANGELOG.md](CHANGELOG.md), kode etik di [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), dan lisensi di [LICENSE](LICENSE).
