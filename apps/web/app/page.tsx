@@ -8,39 +8,39 @@ import { SiteFooter } from "@/components/SiteFooter";
 const reasons = [
   {
     icon: ClipboardList,
-    title: "Dimulai dari kebutuhan riil",
-    body: "Pembahasan berangkat dari profil demografi karyawan, riwayat manfaat sebelumnya, serta target anggaran organisasi.",
+    title: "Siapa yang akan ikut?",
+    body: "Perkirakan jumlah karyawan dan tentukan apakah keluarga juga perlu dipertimbangkan. Tidak perlu daftar nama.",
   },
   {
     icon: Hash,
-    title: "Rekomendasi berimbang tanpa bias",
-    body: "Memberikan telaah objektif antara efisiensi biaya korporasi dan fleksibilitas plafon perlindungan yang memadai bagi karyawan.",
+    title: "Berapa anggarannya?",
+    body: "Jika anggaran belum pasti, catat dulu manfaat yang ingin dipertahankan saat membandingkan biaya.",
   },
   {
     icon: UsersRound,
-    title: "Pendampingan operasional menyeluruh",
-    body: "Mendampingi manajemen dari komparasi proposal, penyiapan berkas kepesertaan, hingga materi sosialisasi manfaat ke karyawan.",
+    title: "Apa yang ditanyakan karyawan?",
+    body: "Rangkum pertanyaan yang sering muncul, misalnya apakah biaya konsultasi dokter termasuk dalam rawat jalan.",
   },
 ] as const;
 
 const homeServiceHighlights = [
   {
     number: "01",
-    title: "Skema Program Korporat",
+    title: "Rawat inap",
     summary:
-      "Pilihan antara Sistem Paket Korporat yang efisien dengan proses GIO sederhana atau Sistem Kustom Terintegrasi dengan penjenjangan kelas jabatan.",
+      "Dalam contoh program di katalog, rawat inap merupakan manfaat dasar. Periksa batas biaya kamar dan tindakan yang ditanggung.",
   },
   {
     number: "02",
-    title: "Modul Manfaat Medis Lengkap",
+    title: "Rawat jalan dan manfaat tambahan",
     summary:
-      "Rawat inap dan pembedahan sebagai proteksi inti, dilengkapi opsi modul rawat jalan, persalinan, gigi, kacamata, serta asuransi jiwa dan kecelakaan.",
+      "Rawat jalan bisa menjadi manfaat opsional. Tanyakan syarat untuk menambahkan perawatan gigi, persalinan, atau kacamata.",
   },
   {
     number: "03",
-    title: "Kemudahan Operasional & TPA Cashless",
+    title: "Cara berobat",
     summary:
-      "Akses berobat tanpa uang muka di ribuan rumah sakit rekanan, opsi perluasan keluarga (1+3), dan asistensi administrasi mutasi bagi tim HR.",
+      "Di mana karyawan bisa berobat? Tanyakan cara memeriksa daftar fasilitas kesehatan dan kapan peserta perlu membayar lebih dulu.",
   },
 ] as const;
 
@@ -56,13 +56,12 @@ export default function HomePage() {
           <div className="page-width">
             <div className="section-topline">
               <span>NEO AGENCY</span>
-              <span>KONSULTASI KESEHATAN KARYAWAN (B2B2E)</span>
+              <span>ASURANSI KESEHATAN KARYAWAN</span>
             </div>
             <div className="home-value-heading">
-              <h2 id="home-value-title">Satu kemitraan terpadu untuk merancang perlindungan kesehatan tim.</h2>
+              <h2 id="home-value-title">Apa yang perlu HR siapkan sebelum konsultasi?</h2>
               <p>
-                Dari pemetaan profil risiko hingga sosialisasi manfaat, kami mendampingi perusahaan di setiap
-                fase strategis.
+                Mulai dengan tiga pertanyaan ini. Selama layanan masih dalam pengembangan, gunakan data fiktif saja.
               </p>
             </div>
             <div className="home-value-grid">
@@ -88,31 +87,30 @@ export default function HomePage() {
         {/* 01 / Profil */}
         <section id="profil" className="section section-intro page-width">
           <div className="section-topline">
-            <span>01 / PROFIL PERUSAHAAN</span>
-            <span>MITRA STRATEGIS MANAJEMEN &amp; HR</span>
+            <span>01 / PROFIL</span>
+            <span>PERAN KONSULTAN</span>
           </div>
           <div className="intro-grid">
-            <h2>Konsultasi independen untuk pimpinan dan HR perusahaan.</h2>
+            <h2>Kami mendengarkan kebutuhan HR sebelum membahas pilihan.</h2>
             <div className="intro-copy">
               <p>
-                Memilih program asuransi kesehatan kumpulan bukan sekadar memilih brosur paket, melainkan
-                merancang instrumen kepedulian jangka panjang bagi produktivitas tim. Kami mendampingi
-                pimpinan dan HR memetakan kebutuhan perlindungan dari komposisi peserta, struktur kelas
-                manfaat, hingga anggaran yang rasional.
+                Misalnya, perusahaan ingin menambah manfaat rawat jalan tanpa mengurangi anggaran rawat inap.
+                Konsultan Neo Agency membantu HR merumuskan hal yang perlu dibandingkan, seperti batas biaya
+                per kunjungan dan biaya yang masih harus dibayar karyawan.
               </p>
               <p>
-                Dengan telaah awal yang tertata, manajemen dapat mengambil keputusan strategis secara terukur
-                tanpa terbebani kerumitan klausul teknis polis.
+                Konsultasi ini tidak mendaftarkan peserta. Perusahaan asuransi yang menerbitkan polis dan
+                memutuskan klaim.
               </p>
               <Link href="/profil" className="intro-link">
-                Pelajari profil &amp; nilai kami <ArrowUpRight size={17} aria-hidden="true" />
+                Kenali peran Neo Agency <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
           </div>
           <div className="editorial-media" aria-hidden="true">
             <img
               src="/neo-office-meeting-v2.webp"
-              alt="Tim konsultan Neo Agency berdiskusi di ruang rapat"
+              alt=""
               loading="lazy"
             />
           </div>
@@ -123,20 +121,19 @@ export default function HomePage() {
           <div className="page-width">
             <div className="section-topline">
               <span>02 / KATALOG LAYANAN</span>
-              <span>SOLUSI KORPORAT &amp; MODUL MANFAAT</span>
+              <span>TOPIK KONSULTASI</span>
             </div>
             <div className="service-heading">
-              <h2 id="neo-service-title">Katalog solusi yang fleksibel dan modular.</h2>
+              <h2 id="neo-service-title">Manfaat apa saja yang perlu dibandingkan?</h2>
               <p>
-                Pilihan skema mulai dari Sistem Paket Korporat (5+ peserta) hingga Sistem Kustom Terintegrasi
-                (20+ peserta), didukung modul rawat inap, rawat jalan, gigi, persalinan, dan kacamata.
+                Gunakan contoh ini untuk menyusun pertanyaan. Manfaat yang berlaku mengikuti ketentuan polis.
               </p>
             </div>
             <div className="service-editorial-grid">
               <div className="service-editorial-image" aria-hidden="true">
                 <img
                   src="/neo-consultation-nook-v1.webp"
-                  alt="Ruang konsultasi solusi korporat Neo Agency"
+                  alt=""
                   loading="lazy"
                 />
               </div>
@@ -154,10 +151,10 @@ export default function HomePage() {
                 </ol>
                 <div className="service-foot">
                   <Link href="/layanan" className="neo-service-cta">
-                    Lihat rincian katalog layanan <ArrowUpRight size={18} aria-hidden="true" />
+                    Lihat katalog layanan <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>
-                  <Link href="/kontak" className="service-secondary-link">
-                    Konsultasikan kebutuhan tim <ArrowUpRight size={18} aria-hidden="true" />
+                  <Link href="/cara-kerja" className="service-secondary-link">
+                    Pelajari cara kerja <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -169,31 +166,28 @@ export default function HomePage() {
         <section className="home-access-section" aria-labelledby="home-access-title">
           <div className="page-width">
             <div className="section-topline">
-              <span>03 / DUKUNGAN B2B2E</span>
-              <span>KEMITRAAN DUA ARAH</span>
+              <span>03 / CONTOH DISKUSI</span>
+              <span>RAWAT JALAN</span>
             </div>
             <div className="home-access-heading">
-              <h2 id="home-access-title">Perlindungan tepat untuk setiap pemangku kepentingan.</h2>
+              <h2 id="home-access-title">Satu manfaat, dua pertanyaan berbeda.</h2>
               <p>
-                Menghubungkan kepastian pengendalian anggaran bagi manajemen dan ketenangan akses medis
-                berkualitas bagi seluruh karyawan.
+                Saat membahas rawat jalan, HR perlu melihat biaya bagi perusahaan sekaligus pengeluaran karyawan saat berobat.
               </p>
             </div>
             <div className="home-access-grid">
               <article>
                 <span>UNTUK MANAJEMEN &amp; HR</span>
-                <h3>Kemudahan administrasi dan evaluasi biaya.</h3>
+                <h3>Berapa tambahan biaya bagi perusahaan?</h3>
                 <p>
-                  Mempermudah peninjauan rasio klaim berkala, penyesuaian kelas manfaat sesuai jenjang
-                  jabatan, serta efisiensi proses pendaftaran karyawan baru.
+                  Bandingkan biaya dengan dan tanpa rawat jalan untuk jumlah peserta yang sama. Periksa apakah obat dan pemeriksaan laboratorium termasuk.
                 </p>
               </article>
               <article>
                 <span>UNTUK KARYAWAN &amp; KELUARGA</span>
-                <h3>Kenyamanan fasilitas dan kemudahan klaim.</h3>
+                <h3>Berapa yang harus dibayar saat berobat?</h3>
                 <p>
-                  Memberikan pemahaman jelas mengenai batasan pertanggungan, jaringan rumah sakit rekanan
-                  cashless, dan prosedur klaim yang tidak berbelit.
+                  Tanyakan siapa yang membayar selisih jika biaya kunjungan melebihi batas manfaat dan bagaimana cara mengajukan penggantian biaya.
                 </p>
               </article>
             </div>
@@ -206,17 +200,20 @@ export default function HomePage() {
         {/* Closing Section */}
         <section className="closing-section" aria-labelledby="closing-title">
           <div className="page-width closing-card">
-            <p className="eyebrow">HUBUNGI KAMI</p>
+            <p className="eyebrow">FORMULIR KONSULTASI</p>
             <div className="closing-grid">
-              <h2 id="closing-title">Mulai dari kebutuhan nyata organisasi Anda.</h2>
+              <h2 id="closing-title">Siapkan ringkasan untuk konsultan.</h2>
               <div>
                 <p>
-                  Ceritakan gambaran perusahaan, estimasi peserta, dan pertanyaan utama yang ingin dibahas
-                  bersama tim konsultan kami.
+                  Gunakan data fiktif. Anda bisa mengubah ringkasan sebelum mengirimnya. Jangan sertakan
+                  nama atau riwayat kesehatan karyawan.
                 </p>
-                <Link href="/kontak" className="button button-light">
+                <Link href="/kontak#formulir-konsultasi" className="button button-light">
                   Buka formulir konsultasi <ArrowRight size={18} aria-hidden="true" />
                 </Link>
+                <p>
+                  Sudah mengirim? <Link href="/lacak">Cek status</Link> dengan nomor referensi dan email yang sama.
+                </p>
               </div>
             </div>
           </div>

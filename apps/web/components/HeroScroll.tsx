@@ -72,17 +72,17 @@ export function HeroScroll() {
         />
         <div className="hero-readability" aria-hidden="true" />
         <div className="hero-middle-veil" aria-hidden="true" style={{ opacity: middleOpacity }} />
-        <div className="hero-phase hero-intro page-width" style={{ opacity: introOpacity, pointerEvents: introOpacity > 0.55 ? "auto" : "none" }}>
+        <div className="hero-phase hero-intro page-width" inert={introOpacity <= 0.55} style={{ opacity: introOpacity, pointerEvents: introOpacity > 0.55 ? "auto" : "none" }}>
           <div className="hero-copy">
             <p className="eyebrow">NEO AGENCY <span className="eyebrow-line" /> KONSULTASI KESEHATAN KARYAWAN</p>
             <h1>Kebutuhan<br /><em>lebih dulu.</em></h1>
             <p className="hero-lead">
-              Konsultasi program asuransi kesehatan kumpulan terpadu untuk perusahaan. Menjembatani efisiensi
-              anggaran bagi manajemen dan ketenangan proteksi medis cashless bagi seluruh anggota tim.
+              Bandingkan manfaat asuransi kesehatan karyawan, pilih prioritas tim Anda, lalu susun
+              pertanyaan untuk dibahas bersama konsultan.
             </p>
             <div className="hero-actions">
               <Link className="button button-light" href="/kontak">Mulai konsultasi <ArrowUpRight size={18} /></Link>
-              <Link className="button button-outline" href="/lacak">Lacak permintaan <ArrowUpRight size={18} /></Link>
+              <Link className="button button-outline" href="/layanan">Bandingkan manfaat <ArrowUpRight size={18} /></Link>
             </div>
           </div>
         </div>
@@ -92,7 +92,7 @@ export function HeroScroll() {
         </div>
         <div className="hero-phase hero-outro" style={{ opacity: outroOpacity }} aria-hidden={outroOpacity < 0.05}>
           <p className="eyebrow">NEO AGENCY</p>
-          <h2>Dari kebutuhan,<br />menjadi layanan yang <em>jelas.</em></h2>
+          <h2>Dari prioritas tim<br />ke agenda <em>konsultasi.</em></h2>
           <span className="outro-rule" aria-hidden="true" />
         </div>
       </div>

@@ -304,7 +304,7 @@ em { font-family: var(--font-sans); font-weight: 400; font-style: normal; letter
   }
   .site-header:not(.is-on-film) .site-nav-shell,
   .site-header.is-compact:not(.is-on-film) .site-nav-shell {
-    background: rgba(248,248,246,.94); color: var(--carbon);
+    background: #fafafa; color: var(--carbon);
     border-color: rgba(255,255,255,.7);
     box-shadow: 0 22px 48px rgba(50,45,42,.12), inset 0 1px rgba(255,255,255,.85);
   }
@@ -320,6 +320,8 @@ em { font-family: var(--font-sans); font-weight: 400; font-style: normal; letter
     color: inherit; border-color: color-mix(in srgb, currentColor 54%, transparent);
     background: transparent;
   }
+  .site-header.is-on-film .site-nav-shell.is-open { background: #1f1f1f; color: #fff; }
+  .site-nav-shell a[aria-current="page"] { font-weight: 700; }
   .hero-intro { padding-top: 68px; }
   .hero-copy h1 { font-size: clamp(47px,12vw,72px); }
   .hero-brand-mark { width: 170px; }

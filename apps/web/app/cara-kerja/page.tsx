@@ -5,125 +5,125 @@ import { PublicPageShell } from "@/components/PublicPageShell";
 import "./cara-kerja.css";
 
 export const metadata: Metadata = {
-  title: "Cara Kerja & Metodologi Konsultasi | Neo Agency",
+  title: "Cara mengajukan dan melacak konsultasi | Neo Agency",
   description:
-    "Pelajari alur konsultasi asuransi kesehatan karyawan terstruktur di Neo Agency: pemetaan profil risiko, perbandingan opsi program, hingga implementasi kepesertaan dan sosialisasi tim.",
+    "Panduan untuk HR: susun ringkasan kebutuhan perusahaan, kirim permintaan konsultasi, dan cek status dengan nomor referensi dan email.",
 };
 
 const steps = [
   {
     number: "01",
-    title: "Pengajuan Kebutuhan & Pemetaan Tim",
-    text: "HR atau PIC menyampaikan gambaran organisasi, jumlah peserta, dan prioritas manfaat. Permintaan dicatat dengan nomor referensi unik untuk pelacakan mandiri.",
+    title: "Pilih topik",
+    text: "Pilih manfaat yang ingin dibahas. Tambahkan perkiraan jumlah peserta dan pertanyaan utama HR.",
   },
   {
     number: "02",
-    title: "Analisis Komparasi Opsi Program",
-    text: "Konsultan menyusun telaah komparasi antara Sistem Paket Korporat dan Sistem Kustom Terintegrasi, simulasi limit kamar, serta proyeksi efisiensi anggaran premi.",
+    title: "Periksa isi formulir",
+    text: "Ubah ringkasan kebutuhan sebelum mengirim formulir. Pastikan semua informasi, termasuk kontak HR, bersifat fiktif.",
   },
   {
     number: "03",
-    title: "Penyelarasan Manajemen & Finalisasi Polis",
-    text: "Mendampingi HR mempresentasikan rekomendasi objektif kepada pimpinan dan memfasilitasi pengesahan polis resmi bersama pihak penyedia asuransi.",
+    title: "Simpan nomor referensi",
+    text: "Setelah server menyimpan permintaan, nomor referensi muncul di layar. Catat nomor itu beserta email yang Anda masukkan.",
   },
   {
     number: "04",
-    title: "Aktivasi Kepesertaan & Sosialisasi Karyawan",
-    text: "Pendaftaran data peserta, aktivasi e-card fasilitas penjaminan cashless RS rekanan, serta sosialisasi buku panduan manfaat agar seluruh tim memahami haknya.",
+    title: "Cek status",
+    text: "Buka halaman pelacakan. Masukkan nomor referensi dan email yang sama dengan yang Anda gunakan di formulir.",
   },
 ] as const;
 
 const preparationItems = [
   {
     number: "01",
-    title: "Komposisi & Demografi Peserta",
-    text: "Perkiraan jumlah karyawan aktif, rentang usia, dan rencana perluasan perlindungan ke pasangan serta anak sah (skema 1+3).",
+    title: "Perkiraan peserta",
+    text: "Gunakan jumlah karyawan secara keseluruhan. Jangan sertakan daftar nama, nomor identitas, atau riwayat kesehatan.",
   },
   {
     number: "02",
-    title: "Prioritas Manfaat Medis",
-    text: "Kebutuhan utama organisasi—apakah fokus pada rawat inap dan ICU, atau perlu penambahan rawat jalan, gigi, persalinan, dan kacamata.",
+    title: "Prioritas manfaat",
+    text: "Misalnya, perusahaan ingin mempertahankan rawat inap dan mempertimbangkan tambahan rawat jalan.",
   },
   {
     number: "03",
-    title: "Evaluasi Program Eksisting",
-    text: "Catatan kendala pelayanan atau utilisasi klaim asuransi sebelumnya (bila ada) sebagai bahan perbaikan efisiensi premi.",
+    title: "Batas anggaran",
+    text: "Jika belum ada angka, sebutkan hal yang ingin dibandingkan, misalnya biaya dengan dan tanpa manfaat tambahan.",
   },
   {
     number: "04",
-    title: "Penentu Keputusan & Jadwal",
-    text: "Pihak manajemen yang akan mengesahkan program serta target waktu implementasi atau jadwal pembaharuan polis (renewal).",
+    title: "Pertanyaan untuk konsultan",
+    text: "Tulis satu pertanyaan yang paling mendesak agar konsultan tahu bagian mana yang perlu dibahas lebih dulu.",
   },
 ] as const;
 
 const discussionQuestions = [
   {
     number: "01",
-    badge: "Komposisi Peserta",
-    question: "Siapa yang akan dilindungi?",
+    badge: "Kepesertaan",
+    question: "Bisakah keluarga ikut?",
     detail:
-      "Menentukan hierarki perlindungan karyawan dan apakah skema dibuka untuk pasangan dan anak sah (skema keluarga 1+3).",
+      "Tanyakan syarat untuk pasangan dan anak serta apakah batas manfaat berlaku per orang atau per keluarga.",
   },
   {
     number: "02",
-    badge: "Struktur Plafon Manfaat",
-    question: "Sejauh mana batas cakupannya?",
+    badge: "Batas biaya",
+    question: "Berapa biaya yang diganti?",
     detail:
-      "Menimbang pilihan antara batasan tabel plafon (Inner Limit) atau perlindungan komprehensif sesuai tagihan kuitansi rumah sakit (As Charge).",
+      "Periksa apakah ada batas per kunjungan selain batas tahunan dan siapa yang menanggung selisihnya.",
   },
   {
     number: "03",
-    badge: "Akses & Kemudahan Tim",
-    question: "Bagaimana kemudahan penggunaannya?",
+    badge: "Cara berobat",
+    question: "Kapan perlu membayar dulu?",
     detail:
-      "Memastikan sistem klaim mengutamakan fasilitas Cashless di ribuan RS rekanan agar karyawan tidak terbebani dana talangan di muka.",
+      "Tanyakan cara memeriksa fasilitas kesehatan rekanan dan dokumen yang diperlukan untuk meminta penggantian biaya.",
   },
 ] as const;
 
-const corporateSchemes = [
+const benefitExamples = [
   {
-    badge: "Mulai 5 Karyawan · Proses Cepat",
-    name: "Sistem Paket Korporat",
-    minimum: "Pilihan efisien untuk badan usaha berkembang dan UKM",
+    badge: "Manfaat dasar",
+    name: "Rawat inap",
+    focus: "Batas biaya selama perawatan",
     description:
-      "Solusi perlindungan kesehatan terpadu dengan paket pre-packaged yang efisien dan proses administrasi awal yang ringkas tanpa pemeriksaan medis rumit.",
+      "Gunakan biaya kamar sebagai titik awal untuk membandingkan ketentuan rawat inap.",
     features: [
-      "Perlindungan rawat inap dan pembedahan dengan opsi tambahan rawat jalan dan santunan harian.",
-      "Proteksi jiwa kumpulan dan santunan risiko kecelakaan kerja untuk kelengkapan ketenagakerjaan.",
-      "Kemudahan administrasi dengan proses penerbitan Guaranteed Issue Offer (GIO).",
-      "Fasilitas berobat cashless di jaringan rumah sakit dan klinik rekanan nasional.",
+      "Berapa batas biaya kamar per hari?",
+      "Apakah ada batas jumlah hari perawatan?",
+      "Bagaimana jika kamar sesuai hak peserta penuh?",
+      "Biaya apa saja yang dihitung terpisah?",
     ],
   },
   {
-    badge: "Mulai 20 Karyawan · Fleksibilitas Penuh",
-    name: "Sistem Kustom Terintegrasi",
-    minimum: "Skema komprehensif untuk perusahaan menengah hingga korporasi besar",
+    badge: "Manfaat opsional",
+    name: "Rawat jalan",
+    focus: "Biaya kunjungan dan obat",
     description:
-      "Perlindungan menyeluruh yang dapat dikonfigurasikan sesuai hierarki jabatan, profil risiko industri, serta strategi retensi talenta perusahaan.",
+      "Jika perusahaan mempertimbangkan tambahan rawat jalan, periksa syaratnya sebelum menghitung biaya.",
     features: [
-      "Penjenjangan kelas manfaat dan limit tahunan berdasarkan level jabatan (Direksi, Manajer, Staf).",
-      "Pilihan penggantian biaya medis secara Inner Limit atau As Charge (sesuai tagihan).",
-      "Perluasan modul untuk persalinan, gigi, kacamata, medical check-up, hingga keluarga (1+3).",
-      "Laporan utilisasi klaim triwulanan untuk evaluasi renewal premi yang lebih terukur.",
+      "Apakah perlu rujukan untuk ke dokter spesialis?",
+      "Apakah biaya pemeriksaan laboratorium termasuk?",
+      "Bagaimana batas penggantian biaya obat dihitung?",
+      "Apakah ada bagian biaya yang dibayar peserta?",
     ],
   },
 ] as const;
 
-const serviceCommitments = [
+const followUp = [
   {
     number: "01",
-    title: "Kerahasiaan & Kepatuhan Privasi (UU PDP)",
-    text: "Seluruh data demografi karyawan dan informasi finansial perusahaan dijaga ketat kerahasiaannya untuk analisis kebutuhan semata.",
+    title: "Jika status belum muncul",
+    text: "Salin nomor referensi dari layar konfirmasi dan periksa ejaan email. Gunakan email yang tercantum pada permintaan tersebut.",
   },
   {
     number: "02",
-    title: "Telaah Objektif & Bebas Konflik",
-    text: "Rekomendasi disusun murni berdasarkan kesesuaian profil kebutuhan dan kemampuan anggaran organisasi Anda, tanpa bias produk.",
+    title: "Jika perlu penjelasan",
+    text: "Konsultan dapat membantu memperjelas kebutuhan HR dan pertanyaan yang perlu diajukan kepada perusahaan asuransi.",
   },
   {
     number: "03",
-    title: "Pendampingan Sepanjang Siklus Program",
-    text: "Hadir mendampingi HR di sepanjang tahun kepesertaan: mulai dari pendaftaran awal, rekonsiliasi bulanan, hingga evaluasi rasio klaim tahunan.",
+    title: "Jika ingin mendaftar",
+    text: "Formulir ini hanya untuk konsultasi. Perusahaan asuransi yang menilai pengajuan, menerbitkan polis, dan memutuskan klaim.",
   },
 ] as const;
 
@@ -140,18 +140,17 @@ export default function HowItWorksPage() {
             height="900"
           />
           <div className="how-page-hero-content">
-            <p className="how-page-label">METODOLOGI &amp; CARA KERJA</p>
-            <h1 id="how-hero-title">Alur konsultasi terstruktur dari telaah awal hingga implementasi program.</h1>
+            <p className="how-page-label">PANDUAN UNTUK HR</p>
+            <h1 id="how-hero-title">Cara mengajukan dan melacak konsultasi.</h1>
             <p>
-              Membantu manajemen dan HR menavigasi perancangan asuransi kesehatan karyawan secara terukur,
-              transparan, dan bebas dari kerumitan teknis.
+              Siapkan ringkasan kebutuhan perusahaan. Gunakan data fiktif saja selama layanan ini masih dalam pengembangan.
             </p>
             <div className="how-page-actions">
-              <Link href="/kontak" className="how-page-button how-page-button-light">
+              <Link href="/kontak#formulir-konsultasi" className="how-page-button how-page-button-light">
                 Mulai konsultasi <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
-              <Link href="/layanan" className="how-page-button how-page-button-ghost">
-                Lihat topik layanan <ArrowRight size={17} aria-hidden="true" />
+              <Link href="/lacak" className="how-page-button how-page-button-ghost">
+                Cek status konsultasi <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -160,27 +159,23 @@ export default function HowItWorksPage() {
         {/* 2. Intro Section */}
         <section className="how-page-intro" aria-labelledby="how-intro-title">
           <div>
-            <p className="how-page-label">ALUR KONSULTASI B2B2E</p>
-            <h2 id="how-intro-title">Proses bertahap yang mendampingi perusahaan di setiap fase.</h2>
+            <p className="how-page-label">CONTOH RINGKASAN</p>
+            <h2 id="how-intro-title">Mulai dari satu pertanyaan HR.</h2>
           </div>
           <div className="how-page-intro-copy">
             <p>
-              Merancang program kesehatan kumpulan korporat menuntut keseimbangan antara kepastian efisiensi
-              anggaran perusahaan dan ketenangan perlindungan medis bagi karyawan. Di Neo Agency, setiap
-              pendampingan dimulai dari kondisi riil organisasi—mulai dari jumlah peserta, demografi tim,
-              hingga prioritas manfaat yang paling mendesak.
+              &ldquo;Tim kami bekerja di dua kota. Kami ingin mempertahankan rawat inap dan sedang
+              mempertimbangkan rawat jalan. Bagaimana cara membandingkan akses klinik di kedua kota?&rdquo;
             </p>
             <p>
-              Kami memandu tim HR menyusun parameter kebutuhan, menganalisis matriks perbandingan program,
-              mendampingi presentasi pengesahan pimpinan, hingga menyiapkan materi sosialisasi yang mudah
-              dicerna karyawan.
+              Tambahkan perkiraan jumlah peserta untuk seluruh perusahaan. Konsultan cukup mengetahui
+              kebutuhan kelompok, tanpa rincian medis tiap orang.
             </p>
             <p>
-              Dengan alur kerja yang teratur, manajemen dapat mengambil keputusan strategis secara percaya
-              diri tanpa harus dipusingkan oleh jargon asuransi yang rumit.
+              Gunakan nama perusahaan dan kontak rekaan. Untuk email, misalnya, gunakan hr@example.com.
             </p>
-            <Link href="/kontak" className="how-page-text-link">
-              Ajukan konsultasi perusahaan <ArrowUpRight size={17} aria-hidden="true" />
+            <Link href="/layanan" className="how-page-text-link">
+              Lihat pilihan topik <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -190,11 +185,10 @@ export default function HowItWorksPage() {
           <div className="how-page-section-heading">
             <div>
               <p className="how-page-label">TAHAPAN KONSULTASI</p>
-              <h2 id="how-steps-title">Empat langkah terpadu dari pengajuan hingga sosialisasi.</h2>
+              <h2 id="how-steps-title">Dari formulir hingga cek status.</h2>
             </div>
             <p>
-              Alur pendampingan profesional yang memastikan setiap keputusan perlindungan didukung oleh data
-              dan kebutuhan nyata organisasi.
+              Jika Anda sudah punya nomor referensi, langsung buka halaman pelacakan tanpa mengirim formulir lagi.
             </p>
           </div>
           <div className="how-page-steps-list">
@@ -212,19 +206,18 @@ export default function HowItWorksPage() {
         <section className="how-page-prepare" aria-labelledby="how-prepare-title">
           <div className="how-page-prepare-image">
             <img
-              src="/neo-team-discussion-v1.png"
-              alt="Tim konsultan berdiskusi bersama perwakilan perusahaan di ruang pertemuan"
-              width="1672"
-              height="941"
+              src="/neo-office-workspace-v2.webp"
+              alt=""
+              width="1600"
+              height="1200"
               loading="lazy"
             />
           </div>
           <div className="how-page-prepare-copy">
-            <p className="how-page-label">PERSIAPAN PEMBAHASAN</p>
-            <h2 id="how-prepare-title">Informasi dasar yang memudahkan diskusi awal.</h2>
+            <p className="how-page-label">SEBELUM MENGIRIM</p>
+            <h2 id="how-prepare-title">Apa saja isi ringkasan kebutuhan?</h2>
             <p className="how-page-prepare-lead">
-              Anda tidak perlu menyiapkan berkas formal yang rumit sekaligus. Poin-poin dasar berikut sudah
-              cukup untuk memulai telaah bersama konsultan kami:
+              Pakai daftar ini untuk memeriksa ringkasan Anda. Tidak perlu mengirim dokumen perusahaan.
             </p>
             <ol className="how-page-prepare-list">
               {preparationItems.map((item) => (
@@ -245,11 +238,10 @@ export default function HowItWorksPage() {
           <div className="how-page-section-heading">
             <div>
               <p className="how-page-label">FOKUS DISKUSI</p>
-              <h2 id="how-questions-title">Tiga pertanyaan kunci untuk memperjelas arah kebijakan.</h2>
+              <h2 id="how-questions-title">Pertanyaan yang bisa Anda gunakan.</h2>
             </div>
             <p>
-              Pertanyaan ini membantu manajemen dan HR menyelaraskan ekspektasi sebelum meninjau opsi produk
-              asuransi secara spesifik.
+              Pilih pertanyaan yang sesuai dengan kebutuhan tim, lalu sesuaikan kalimatnya di formulir.
             </p>
           </div>
           <div className="how-page-questions-grid">
@@ -268,21 +260,21 @@ export default function HowItWorksPage() {
         <section className="how-page-schemes" aria-labelledby="how-schemes-title">
           <div className="how-page-section-heading">
             <div>
-              <p className="how-page-label">PENDEKATAN PROGRAM</p>
-              <h2 id="how-schemes-title">Dua jalur solusi yang menyesuaikan skala korporasi.</h2>
+              <p className="how-page-label">CONTOH PERBANDINGAN</p>
+              <h2 id="how-schemes-title">Bedakan manfaat dasar dan opsional.</h2>
             </div>
             <p>
-              Mengacu pada katalog solusi di Layanan, kami membantu menimbang pendekatan yang paling tepat
-              untuk kapasitas organisasi Anda:
+              Dalam contoh ini, rawat inap adalah manfaat dasar dan rawat jalan merupakan pilihan tambahan.
+              Cakupan dan batas biaya mengikuti ketentuan polis.
             </p>
           </div>
 
           <div className="how-schemes-grid">
-            {corporateSchemes.map((scheme) => (
+            {benefitExamples.map((scheme) => (
               <div key={scheme.name} className="how-scheme-card">
                 <span className="how-scheme-badge">{scheme.badge}</span>
                 <h3>{scheme.name}</h3>
-                <p className="how-scheme-min">{scheme.minimum}</p>
+                <p className="how-scheme-min">{scheme.focus}</p>
                 <p>{scheme.description}</p>
                 <ul className="how-scheme-benefits">
                   {scheme.features.map((feat) => (
@@ -301,17 +293,16 @@ export default function HowItWorksPage() {
         <section className="how-page-commitments" aria-labelledby="how-commitments-title">
           <div className="how-page-section-heading">
             <div>
-              <p className="how-page-label">KOMITMEN PENDAMPINGAN</p>
-              <h2 id="how-commitments-title">Integritas dan transparansi di setiap interaksi.</h2>
+              <p className="how-page-label">SETELAH MENGIRIM</p>
+              <h2 id="how-commitments-title">Apa arti status konsultasi?</h2>
             </div>
             <p>
-              Setiap proses konsultasi bersama Neo Agency dijalankan dengan kepatuhan regulasi dan komitmen
-              bebas konflik kepentingan.
+              Status menunjukkan perkembangan permintaan konsultasi. Nomor referensi bukan nomor polis atau bukti kepesertaan.
             </p>
           </div>
 
           <div className="how-commitments-grid">
-            {serviceCommitments.map((item) => (
+            {followUp.map((item) => (
               <article key={item.number} className="how-commitment-card">
                 <span className="how-commitment-number">{item.number} / 03</span>
                 <h3>{item.title}</h3>
@@ -326,12 +317,11 @@ export default function HowItWorksPage() {
           <img src="/neo-office-closing-v2.webp" alt="" loading="lazy" />
           <div className="how-page-cta-content">
             <p className="how-page-label">SIAP MEMULAI?</p>
-            <h2 id="how-cta-title">Bicarakan kebutuhan perlindungan tim Anda.</h2>
+            <h2 id="how-cta-title">Susun pertanyaan untuk konsultan.</h2>
             <p>
-              Mulai dari pertanyaan awal hingga perbandingan opsi program, konsultan kami siap mendampingi
-              organisasi Anda.
+              Periksa kembali ringkasan dan kontak HR sebelum mengirim. Gunakan data fiktif saja.
             </p>
-            <Link href="/kontak" className="how-page-button how-page-button-dark">
+            <Link href="/kontak#formulir-konsultasi" className="how-page-button how-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>

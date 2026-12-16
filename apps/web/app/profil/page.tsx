@@ -5,125 +5,125 @@ import { PublicPageShell } from "@/components/PublicPageShell";
 import "./profil.css";
 
 export const metadata: Metadata = {
-  title: "Profil & Nilai Konsultasi | Neo Agency",
+  title: "Profil dan peran konsultan | Neo Agency",
   description:
-    "Kenali pendekatan Neo Agency dalam mendampingi pimpinan perusahaan dan HR merancang program asuransi kesehatan karyawan secara terukur, objektif, dan transparan.",
+    "Kenali cara Neo Agency membantu HR menyusun kebutuhan asuransi kesehatan karyawan dan batas peran konsultan.",
 };
 
 const missions = [
   {
     number: "01",
-    title: "Pendampingan Strategis Manajemen & HR",
-    text: "Membantu merumuskan kebijakan benefit karyawan yang rasional, efisien, dan kompetitif melalui analisis rasio klaim serta simulasi anggaran tahunan.",
+    title: "Mendengar dulu",
+    text: "Kami mulai dari pertanyaan HR, termasuk hal yang belum bisa dijawab saat mengisi formulir.",
   },
   {
     number: "02",
-    title: "Transparansi & Kemudahan bagi Karyawan",
-    text: "Menyajikan ringkasan manfaat resmi dalam format yang ringkas dan mudah dipahami, didukung kemudahan berobat dengan fasilitas cashless di rumah sakit rekanan.",
+    title: "Menjelaskan pilihan",
+    text: "Kami membedakan manfaat dasar dari pilihan tambahan dan menunjukkan syarat yang perlu diperiksa.",
   },
   {
     number: "03",
-    title: "Integritas Konsultasi & Kepatuhan Privasi",
-    text: "Memberikan telaah perbandingan opsi program secara objektif tanpa bias produk, serta menjaga kerahasiaan data internal perusahaan sesuai UU PDP.",
+    title: "Membatasi informasi yang diminta",
+    text: "Cukup gunakan perkiraan jumlah peserta. Jangan sertakan daftar nama atau riwayat kesehatan karyawan.",
   },
 ] as const;
 
 const foundations = [
   {
     number: "01",
-    title: "Analisis berbasis data riil",
+    title: "Tentukan tujuan",
     summary:
-      "Setiap rekomendasi bertumpu pada komposisi demografi karyawan, profil risiko pekerjaan, dan target efisiensi anggaran korporasi.",
+      "Apakah perusahaan baru menyiapkan program atau ingin meninjau manfaat yang sudah ada?",
   },
   {
     number: "02",
-    title: "Kejelasan informasi bebas jargon",
+    title: "Perkirakan jumlah peserta",
     summary:
-      "Menyederhanakan klausul teknis polis menjadi panduan praktis yang mudah dicerna oleh manajemen maupun seluruh tim kerja.",
+      "Hitung karyawan secara keseluruhan. Bila keluarga juga dipertimbangkan, pisahkan perkiraan jumlah tanggungan.",
   },
   {
     number: "03",
-    title: "Efisiensi beban operasional HR",
+    title: "Urutkan kebutuhan",
     summary:
-      "Meringankan tugas tim HR mulai dari penyiapan data awal, komparasi proposal, hingga pendampingan mutasi kepesertaan berkala.",
+      "Catat manfaat yang perlu dipertahankan dan yang bisa ditinjau kembali jika anggaran terbatas.",
   },
   {
     number: "04",
-    title: "Keberlanjutan biaya jangka panjang",
+    title: "Catat pertanyaan yang tersisa",
     summary:
-      "Menjaga keseimbangan antara kelayakan plafon perlindungan tim dan stabilitas rasio klaim tahunan (claims loss ratio).",
+      "Misalnya, jika karyawan bekerja di beberapa kota, bagaimana cara memeriksa fasilitas kesehatan di tiap lokasi?",
   },
 ] as const;
 
 const principles = [
   {
     number: "01",
-    title: "Integritas (Integrity)",
-    text: "Bekerja dengan jujur, objektif dalam komparasi opsi, dan teguh menjaga kerahasiaan data organisasi serta informasi medis karyawan.",
+    title: "Integritas",
+    text: "Kami membedakan contoh perhitungan dari penawaran resmi perusahaan asuransi.",
   },
   {
     number: "02",
-    title: "Keahlian (Expertise)",
-    text: "Memahami secara mendalam dinamika asuransi kesehatan kumpulan (Sistem Paket maupun Kustom) serta regulasi ketenagakerjaan.",
+    title: "Keterbukaan",
+    text: "Bila syarat suatu manfaat belum jelas, kami menandainya sebagai pertanyaan untuk perusahaan asuransi.",
   },
   {
     number: "03",
-    title: "Pelayanan (Service)",
-    text: "Responsif dalam mendampingi kendala kepesertaan yang dihadapi tim HR dan memberikan panduan saat terjadi kebutuhan klaim darurat.",
+    title: "Pelayanan",
+    text: "Pertanyaan sehari-hari seperti biaya obat sepulang dari rumah sakit juga layak dibahas.",
   },
   {
     number: "04",
-    title: "Kolaborasi (Collaboration)",
-    text: "Menjadi jembatan aktif yang menyelaraskan arahan pimpinan perusahaan, beban kerja HR, dan ketenangan proteksi seluruh tim.",
+    title: "Kerja sama",
+    text: "HR dapat membawa pertanyaan karyawan ke pembahasan anggaran bersama manajemen.",
   },
   {
     number: "05",
-    title: "Kejelasan (Clarity)",
-    text: "Menghadirkan alur konsultasi yang tertib, penyajian data yang transparan, dan pelacakan mandiri yang akuntabel.",
+    title: "Kejelasan",
+    text: "Kami menjelaskan istilah seperti plafon dengan contoh batas biaya yang bisa ditanggung.",
   },
 ] as const;
 
 const audiences = [
   {
     number: "01",
-    badge: "Pengambil keputusan",
-    title: "Pimpinan & Manajemen",
-    text: "Membutuhkan proyeksi anggaran yang akurat, perbandingan opsi yang tidak bias, dan kepastian efisiensi investasi atas kesejahteraan tim.",
+    badge: "Anggaran",
+    title: "Pimpinan perusahaan",
+    text: "Jika anggaran tetap, manfaat mana yang perlu dipertahankan untuk semua karyawan?",
   },
   {
     number: "02",
-    badge: "Pintu masuk utama",
-    title: "HR Manager & PIC",
-    text: "Menerima mandat mengelola program kesehatan dan sering menghadapi pertanyaan berulang. Kami mendampingi dari pemetaan data awal hingga materi sosialisasi.",
+    badge: "Persiapan konsultasi",
+    title: "Tim HR",
+    text: "Apa saja yang perlu dibandingkan agar dua pilihan program bisa dinilai dengan dasar yang sama?",
   },
   {
     number: "03",
-    badge: "Penerima manfaat",
-    title: "Karyawan & Anggota Keluarga",
-    text: "Berhak memahami hak perlindungan medis, batasan pertanggungan, dan prosedur berobat cashless tanpa harus membaca ratusan halaman dokumen polis yang rumit.",
+    badge: "Penggunaan manfaat",
+    title: "Karyawan dan keluarga",
+    text: "Apakah keluarga bisa ikut? Jika bisa, apakah batas biaya berlaku per orang atau untuk seluruh keluarga?",
   },
 ] as const;
 
 const roles = [
   {
-    name: "Perusahaan & Manajemen",
-    responsibility: "Menetapkan kebijakan kompensasi kesejahteraan dan mengesahkan alokasi anggaran premi resmi.",
-    agency: "Menyiapkan matriks komparasi objektif, simulasi biaya, dan rekomendasi program untuk pertimbangan pimpinan.",
+    name: "Manajemen",
+    responsibility: "Menentukan anggaran dan memilih program perusahaan.",
+    agency: "Membantu menyusun pertanyaan untuk membandingkan biaya dan manfaat.",
   },
   {
-    name: "HR / PIC Perusahaan",
-    responsibility: "Mengelola administrasi pendaftaran kepesertaan dan menjembatani komunikasi ke seluruh anggota tim.",
-    agency: "Mendampingi perumusan kebutuhan awal, koordinasi mutasi berkala, dan penyusunan buku panduan manfaat ringkas.",
+    name: "Tim HR",
+    responsibility: "Merangkum kebutuhan perusahaan dan mengajukan konsultasi.",
+    agency: "Membantu memperjelas prioritas dan hal yang masih perlu dikonfirmasi.",
   },
   {
-    name: "Karyawan & Peserta",
-    responsibility: "Memahami dan memanfaatkan hak perlindungan kesehatan sesuai ketentuan organisasinya.",
-    agency: "Menyajikan ringkasan manfaat program yang disetujui dalam format yang transparan, jelas, dan mudah diakses.",
+    name: "Karyawan",
+    responsibility: "Menyampaikan pertanyaan tentang manfaat melalui HR.",
+    agency: "Membahas pertanyaan umum bersama HR tanpa menilai kasus medis perorangan.",
   },
   {
-    name: "Penyedia Asuransi (Insurer)",
-    responsibility: "Menerbitkan polis resmi, mengelola dana premi, dan memproses persetujuan penjaminan klaim medis.",
-    agency: "Bertindak sebagai konsultan pendamping independen; penerbitan polis resmi dan keputusan klaim tetap berada pada penyedia asuransi berwenang.",
+    name: "Perusahaan asuransi",
+    responsibility: "Menilai pengajuan, menerbitkan polis, dan memutuskan klaim.",
+    agency: "Menjelaskan informasi awal. Konsultan tidak berwenang menyetujui pengajuan atau klaim.",
   },
 ] as const;
 
@@ -135,21 +135,20 @@ export default function ProfilePage() {
         <section className="profile-page-hero" aria-labelledby="profile-hero-title">
           <img
             src="/neo-profile-consultation-v1.webp"
-            alt="Konsultasi program kesehatan karyawan di ruang rapat Neo Agency"
+            alt="Diskusi di ruang rapat"
             width="1600"
             height="900"
           />
           <div className="profile-page-hero-content">
             <p className="profile-page-label">TENTANG NEO AGENCY</p>
-            <h1 id="profile-hero-title">Mendampingi perusahaan mengelola perlindungan kesehatan tim.</h1>
+            <h1 id="profile-hero-title">Konsultasi asuransi kesehatan karyawan untuk HR.</h1>
             <p>
-              Kami hadir membantu HR, pimpinan, dan manajemen perusahaan memetakan kebutuhan proteksi,
-              menimbang opsi program kesehatan kumpulan, dan menyajikan informasi yang transparan bagi
-              seluruh karyawan.
+              Neo Agency membantu tim HR merangkum kebutuhan perusahaan dan menyiapkan pertanyaan
+              sebelum membandingkan program asuransi kesehatan.
             </p>
             <div className="profile-page-actions">
-              <Link href="/kontak" className="profile-page-button profile-page-button-light">
-                Mulai konsultasi <ArrowUpRight size={17} aria-hidden="true" />
+              <Link href="/cara-kerja" className="profile-page-button profile-page-button-light">
+                Lihat cara kerja <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
               <Link href="/layanan" className="profile-page-button profile-page-button-ghost">
                 Lihat katalog layanan <ArrowRight size={17} aria-hidden="true" />
@@ -163,28 +162,24 @@ export default function ProfilePage() {
           <div>
             <p className="profile-page-label">PENDEKATAN KAMI</p>
             <h2 id="profile-intro-title">
-              Di antara kebutuhan strategis perusahaan dan ketenangan perlindungan tim.
+              Kami mulai dari pertanyaan karyawan.
             </h2>
           </div>
           <div className="profile-page-intro-copy">
             <p>
-              Memilih program perlindungan kesehatan untuk puluhan atau ratusan karyawan bukan sekadar
-              memilih brosur paket asuransi. Ada pertimbangan rasional mengenai anggaran tahunan, profil
-              risiko kerja industri, komposisi tanggungan keluarga, serta bagaimana ketentuan manfaat tersebut
-              dapat dijelaskan secara transparan kepada setiap anggota tim.
+              “Kalau anak saya berobat, apakah biayanya juga ditanggung?” Untuk menjawabnya, HR perlu
+              memeriksa siapa yang bisa ikut dalam program dan manfaat apa yang berlaku bagi keluarga.
             </p>
             <p>
-              Neo Agency mendampingi HR dan PIC perusahaan dari langkah pemetaan awal, membandingkan opsi
-              Sistem Paket Korporat maupun Sistem Kustom Terintegrasi, hingga menyiapkan materi sosialisasi
-              dalam bahasa yang lugas.
+              Konsultan membantu memecah pertanyaan itu menjadi hal yang bisa diperiksa di dokumen produk.
+              Misalnya, apakah rawat jalan perlu ditambahkan secara terpisah?
             </p>
             <p>
-              Sebagai mitra konsultasi independen, kami memegang batas peran yang jelas: penerbitan polis,
-              pengelolaan premi resmi, dan keputusan klaim medis tetap menjadi kewenangan penyedia asuransi
-              yang disetujui perusahaan.
+              Neo Agency tidak menerbitkan polis atau memutuskan klaim. Ketentuan dalam polis menentukan
+              biaya yang ditanggung perusahaan asuransi.
             </p>
             <Link href="/layanan" className="profile-page-text-link">
-              Pelajari solusi program di Layanan <ArrowUpRight size={17} aria-hidden="true" />
+              Jelajahi topik konsultasi <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -193,27 +188,23 @@ export default function ProfilePage() {
         <section className="profile-page-vision" aria-labelledby="profile-vision-title">
           <div className="profile-page-section-heading">
             <div>
-              <p className="profile-page-label">VISI &amp; MISI</p>
-              <h2 id="profile-vision-title">Komitmen pelayanan dan arah pendampingan.</h2>
+              <p className="profile-page-label">TUJUAN KAMI</p>
+              <h2 id="profile-vision-title">Agar HR bisa menjelaskan pilihan kepada tim.</h2>
             </div>
             <p>
-              Menjadikan program perlindungan kesehatan bukan beban administratif yang membingungkan,
-              melainkan instrumen kepedulian yang nyata bagi produktivitas tim dan stabilitas perusahaan.
+              Karyawan perlu tahu kapan manfaat bisa digunakan dan biaya apa yang mungkin masih perlu mereka bayar.
             </p>
           </div>
           <div className="profile-page-vision-grid">
             <div className="profile-page-vision-card">
               <div>
-                <p className="profile-page-label">VISI UTAMA</p>
+                <p className="profile-page-label">CONTOH PERTANYAAN HR</p>
                 <blockquote className="profile-page-vision-quote">
-                  &ldquo;Menjadi mitra konsultasi terpercaya dalam menjembatani kebutuhan efisiensi anggaran
-                  korporasi dan ketenangan perlindungan kesehatan komprehensif bagi tenaga kerja di Indonesia,
-                  dilandasi integritas, objektivitas, dan tanggung jawab.&rdquo;
+                  &ldquo;Jika biaya kamar melebihi batas harian, apakah karyawan hanya membayar selisihnya?&rdquo;
                 </blockquote>
               </div>
               <p className="profile-page-vision-sub">
-                Fokus kami adalah memastikan setiap pemangku kepentingan memahami manfaat yang dipilih,
-                dari meja pimpinan hingga ke setiap karyawan.
+                Jawabannya bisa berbeda antarprogram. Periksa juga apakah pilihan kamar memengaruhi penggantian biaya lain.
               </p>
             </div>
             <ol className="profile-page-mission-list">
@@ -235,17 +226,17 @@ export default function ProfilePage() {
           <div className="profile-page-foundations-image">
             <img
               src="/neo-profile-client-v1.webp"
-              alt="Perwakilan perusahaan mendiskusikan kebutuhan karyawan bersama konsultan Neo Agency"
+              alt="Diskusi tentang kebutuhan karyawan"
               width="1600"
               height="800"
               loading="lazy"
             />
           </div>
           <div className="profile-page-foundations-copy">
-            <p className="profile-page-label">LANDASAN KERJA</p>
-            <h2 id="profile-foundations-title">Empat prinsip utama dalam mendampingi klien.</h2>
+            <p className="profile-page-label">PERSIAPAN HR</p>
+            <h2 id="profile-foundations-title">Apa yang perlu dibawa ke ruang diskusi?</h2>
             <p className="profile-page-foundations-lead">
-              Prinsip terarah yang menjadi pegangan kami dalam membantu HR dan pimpinan perusahaan:
+              Untuk mencoba layanan yang masih dalam pengembangan ini, gunakan data fiktif saja.
             </p>
             <ol className="profile-page-foundations-list">
               {foundations.map((item) => (
@@ -266,11 +257,10 @@ export default function ProfilePage() {
           <div className="profile-page-section-heading">
             <div>
               <p className="profile-page-label">NILAI INTI</p>
-              <h2 id="profile-principles-title">Lima prinsip dalam setiap proses.</h2>
+              <h2 id="profile-principles-title">Cara kami membahas manfaat.</h2>
             </div>
             <p>
-              Standar integritas dan komitmen layanan yang kami jaga dalam setiap interaksi bersama
-              organisasi mitra.
+              Dalam konsultasi, HR perlu tahu mana yang sudah tercantum dalam dokumen dan mana yang masih perlu ditanyakan.
             </p>
           </div>
           <div className="profile-page-principles-list">
@@ -288,12 +278,11 @@ export default function ProfilePage() {
         <section className="profile-page-audiences" aria-labelledby="profile-audiences-title">
           <div className="profile-page-section-heading">
             <div>
-              <p className="profile-page-label">SIAPA YANG KAMI LAYANI</p>
-              <h2 id="profile-audiences-title">Dukungan tepat untuk setiap pihak di ekosistem perusahaan.</h2>
+              <p className="profile-page-label">SUDUT PANDANG</p>
+              <h2 id="profile-audiences-title">Pertanyaan dari tiap pihak.</h2>
             </div>
             <p>
-              Program kesehatan melibatkan pengambil keputusan, pengelola teknis, dan penerima manfaat.
-              Kami menyusun materi agar setiap pihak memperoleh informasi yang relevan dengan tugasnya.
+              Tim HR dapat merangkum pertanyaan dari pimpinan dan karyawan dalam satu permintaan konsultasi.
             </p>
           </div>
           <div className="profile-page-audiences-grid">
@@ -312,12 +301,11 @@ export default function ProfilePage() {
         <section className="profile-page-roles" aria-labelledby="profile-roles-title">
           <div className="profile-page-section-heading">
             <div>
-              <p className="profile-page-label">BATAS KEWENANGAN &amp; PERAN</p>
-              <h2 id="profile-roles-title">Jembatan yang menjaga batas tanggung jawab.</h2>
+              <p className="profile-page-label">PEMBAGIAN PERAN</p>
+              <h2 id="profile-roles-title">Siapa yang mengambil keputusan?</h2>
             </div>
             <p>
-              Neo Agency bekerja secara fokus di ruang pendampingan dan konsultasi. Kami menegaskan pembagian
-              peran setiap pihak demi transparansi dan akuntabilitas tata kelola.
+              Neo Agency membantu menyiapkan bahan diskusi. Keputusan memilih program tetap di tangan perusahaan.
             </p>
           </div>
 
@@ -351,8 +339,7 @@ export default function ProfilePage() {
           </div>
 
           <p className="profile-page-roles-note">
-            Rangkuman program yang dapat diakses oleh tim HR dan karyawan bersumber langsung dari ketentuan
-            resmi yang telah disepakati dan disahkan bersama pimpinan perusahaan.
+            Nomor referensi hanya digunakan untuk melacak permintaan konsultasi. Nomor ini bukan bukti kepesertaan.
           </p>
         </section>
 
@@ -361,11 +348,11 @@ export default function ProfilePage() {
           <img src="/neo-office-closing-v2.webp" alt="" loading="lazy" />
           <div className="profile-page-cta-content">
             <p className="profile-page-label">MULAI KONSULTASI</p>
-            <h2 id="profile-cta-title">Mari diskusikan kebutuhan perusahaan Anda.</h2>
+            <h2 id="profile-cta-title">Apa yang ingin Anda tanyakan?</h2>
             <p>
-              Sampaikan gambaran awal organisasi dan tantangan yang ingin Anda pecahkan bersama konsultan kami.
+              Tulis pertanyaan dalam ringkasan yang bisa Anda ubah sebelum dikirim. Gunakan data fiktif, termasuk untuk kontak HR.
             </p>
-            <Link href="/kontak" className="profile-page-button profile-page-button-dark">
+            <Link href="/kontak#formulir-konsultasi" className="profile-page-button profile-page-button-dark">
               Buka formulir konsultasi <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
