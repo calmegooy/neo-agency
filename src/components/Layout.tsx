@@ -28,6 +28,8 @@ function ScrollToTop() {
       '/produk-individu': 'Produk Individu | Neo Agency',
       '/produk-kumpulan': 'Produk Kumpulan | Neo Agency',
       '/karier-nbo': 'Karier & New Business Opportunity | Neo Agency',
+      '/konsultasi': 'Konsultasi Perusahaan | Neo Agency',
+      '/lacak': 'Lacak Konsultasi | Neo Agency',
       '/kontak': 'Hubungi Kami | Neo Agency',
     }
     document.title = pathname.startsWith('/perjalanan/') ? 'Perjalanan Neo Agency' : (titles[pathname] ?? titles['/'])
@@ -44,11 +46,13 @@ export function Layout({ children }: PropsWithChildren) {
   const globalSections = usePageSections('global')
   const contactSections = usePageSections('contact')
   const navKeys = ['global_nav_home', 'global_nav_individual', 'global_nav_group', 'global_nav_career', 'global_nav_contact']
-  const menuItems = navigation.map(([href, label], index) => [href, globalSections[navKeys[index]]?.title || label] as const)
+  const menuItems = [...navigation.map(([href, label], index) => [href, globalSections[navKeys[index]]?.title || label] as const), ['/portal', 'Portal'] as const]
+  const allLinks = [...menuItems, ['/konsultasi', 'Konsultasi perusahaan'] as const, ['/lacak', 'Lacak konsultasi'] as const]
   const brandEyebrow = globalSections.global_brand?.eyebrow || 'Agensi Asuransi'
   const brandSubtitle = globalSections.global_brand?.title || 'Semarang'
   const headerCtaLabel = globalSections.global_header_cta?.button_label || 'Mulai konsultasi'
-  const headerCtaUrl = globalSections.global_header_cta?.button_url || '/kontak?interest=Informasi%20umum'
+  const configuredUrl = globalSections.global_header_cta?.button_url
+  const headerCtaUrl = !configuredUrl || configuredUrl === '/kontak?interest=Informasi%20umum' ? '/konsultasi' : configuredUrl
   const footerSection = globalSections.global_footer
   const footerDescription = footerSection?.title || 'Lingkungan profesional untuk belajar, melayani, dan bertumbuh bersama.'
   const footerMotto = footerSection?.body || 'Building People · Serving Families · Growing Together'
@@ -136,7 +140,7 @@ export function Layout({ children }: PropsWithChildren) {
       <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <div className="mobile-menu-links">
           <span className="eyebrow eyebrow-light">Navigasi</span>
-          {menuItems.map(([href, label], index) => (
+          {allLinks.map(([href, label], index) => (
             <NavLink key={href} to={href} end={href === '/'}><small>0{index + 1}</small>{label}</NavLink>
           ))}
         </div>
@@ -156,7 +160,7 @@ export function Layout({ children }: PropsWithChildren) {
           </div>
           <nav className="footer-nav" aria-label="Navigasi footer">
             <span className="footer-label">Navigasi</span>
-            {menuItems.map(([href, label]) => <Link key={href} to={href}>{label}</Link>)}
+            {allLinks.map(([href, label]) => <Link key={href} to={href}>{label}</Link>)}
           </nav>
           <div className="footer-contact">
             <span className="footer-label">Hubungi kami</span>

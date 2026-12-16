@@ -8,6 +8,8 @@ import { GroupProductsPage, IndividualProductsPage } from './pages/ProductsPage'
 import { AgentsPage } from './pages/AgentsPage'
 import { ContactPage } from './pages/ContactPage'
 import { JourneyDetailPage } from './pages/JourneyDetailPage'
+import { ConsultationPage, TrackingPage } from './consultation/Public'
+import { Workspace } from './workspace/Workspace'
 import { AdminApp } from './admin/AdminApp'
 
 export function UnderConstruction() {
@@ -44,6 +46,8 @@ function PublicWebsite() {
         <Route path="/karier-nbo" element={<AgentsPage />} />
         <Route path="/agen-on-duty" element={<Navigate to="/karier-nbo" replace />} />
         <Route path="/perjalanan/:slug" element={<JourneyDetailPage />} />
+        <Route path="/konsultasi" element={<ConsultationPage />} />
+        <Route path="/lacak" element={<TrackingPage />} />
         <Route path="/kontak" element={<ContactPage />} />
         <Route path="/under-construction" element={<UnderConstruction />} />
         <Route path="/underconstruction" element={<UnderConstruction />} />
@@ -75,6 +79,7 @@ function MaintenanceGate() {
 export default function App() {
   return (
     <Routes>
+      <Route path="/portal" element={<Workspace />} />
       <Route path="/admin/*" element={<AdminApp />} />
       <Route path="/under-construction" element={<UnderConstruction />} />
       <Route path="/underconstruction" element={<UnderConstruction />} />

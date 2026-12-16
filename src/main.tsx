@@ -10,6 +10,7 @@ import './editorial-refresh.css'
 import './home-editorial.css'
 import './subpages-editorial.css'
 import './career-editorial.css'
+import './components/navigation.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

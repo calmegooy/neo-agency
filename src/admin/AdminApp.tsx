@@ -604,6 +604,7 @@ function AdminWorkspace({ payload, onPayload }: { payload: AdminPayload; onPaylo
             <SidebarButton active={tab === 'overview'} icon={<LayoutDashboard />} onClick={() => selectTab('overview')}>Ringkasan</SidebarButton>
           </SidebarGroup>
           <SidebarGroup label="Operasional">
+            <SidebarButton active={false} icon={<LayoutDashboard />} onClick={() => window.location.assign('/portal')}>Portal konsultasi</SidebarButton>
             <SidebarButton active={tab === 'inbox'} icon={<Mail />} onClick={() => selectTab('inbox')}>Pesan masuk{counts.newContacts > 0 ? ` (${counts.newContacts})` : ''}</SidebarButton>
             <SidebarButton active={tab === 'site'} icon={<Monitor />} onClick={() => selectTab('site')}>Status website</SidebarButton>
           </SidebarGroup>

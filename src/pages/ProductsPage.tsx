@@ -224,6 +224,7 @@ const individualCategories: IndividualCategory[] = [
 
 const corporateSolutions = [
   {
+    slug: 'prucorporate',
     eyebrow: 'Sistem paket',
     name: 'Asuransi Kumpulan (Group) Corporate',
     minimum: 'Minimum 5 karyawan',
@@ -238,6 +239,7 @@ const corporateSolutions = [
     href: 'https://www.prudential.co.id/id/products/korporasi/prucorporate/',
   },
   {
+    slug: 'pruworks-custom',
     eyebrow: 'Sistem custom',
     name: 'Asuransi Kumpulan (Group) Works Custom',
     minimum: 'Minimum 20 karyawan',
@@ -495,13 +497,14 @@ export function GroupProductsPage() {
     const records = managedProducts.filter((product) => product.audience === 'group').sort((left, right) => left.sort_order - right.sort_order)
     if (!records.length) return corporateSolutions
     return records.map((record, index) => {
-      const base = corporateSolutions[index] || corporateSolutions[corporateSolutions.length - 1]
+      const base = corporateSolutions.find(item => item.slug === record.slug) || corporateSolutions[index] || corporateSolutions[corporateSolutions.length - 1]
       const managedBenefits = (record.benefits_text || '').split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
         const [title, ...description] = line.split('|')
         return [title.trim(), description.join('|').trim()] as [string, string]
       }).filter((item) => item[0] && item[1])
       return {
         ...base,
+        slug: record.slug,
         name: record.name,
         minimum: record.minimum_participants ? `Minimum ${record.minimum_participants}` : base.minimum,
         description: record.summary,
@@ -566,6 +569,9 @@ export function GroupProductsPage() {
               <div className="corporate-benefits">
                 {solution.benefits.map(([title, text]) => <div key={title}><CheckCircle2 /><p><strong>{publicCopy(title)}</strong>{publicCopy(text)}</p></div>)}
               </div>
+              <Link className="group-consult" to={solution.slug === 'prucorporate' ? '/konsultasi?product=prucorporate' : solution.slug === 'pruworks-custom' ? '/konsultasi?product=pruworks' : '/konsultasi'}>
+                Bandingkan manfaat <ChevronRight size={18} />
+              </Link>
             </Reveal>
           ))}
         </div>

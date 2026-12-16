@@ -1,0 +1,27 @@
+.corporate-product-card .group-consult {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid #e4dfd2;
+  color: #735810;
+  background: #faf8ef;
+  font-weight: 700;
+  text-decoration: none;
+}
+.corporate-product-card .group-consult:is(:hover, :focus-visible) {
+  color: #171611;
+  background: #dfba36;
+}
+@media (max-width: 1320px) {
+  .header-inner .brand .brand-context { display: none; }
+}
+@media (max-width: 1120px) {
+  .mobile-menu.is-open { overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-menu .mobile-menu-links a {
+    font-size: clamp(17px, 5.2vw, 24px);
+    padding-block: clamp(8px, 1.3dvh, 16px);
+    min-height: 44px;
+  }
+  .mobile-menu .mobile-menu-contact { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
