@@ -1,45 +1,17 @@
-node_modules
-dist
+node_modules/
+dist/
 .DS_Store
 *.local
 *.tsbuildinfo
 
-# Legacy workspace files
-/api/
-/index.html
-/package.json
-/pnpm-lock.yaml
-/pnpm-workspace.yaml
-/tsconfig.json
-/tsconfig.app.json
-/tsconfig.node.json
-/vite.config.ts
+# Local build outputs and caches
+apps/web/.next/
+apps/web/out/
 
-# Local dependencies, caches, and build output
-.pnpm-store/
-node_modules_stale_*/
-.runtime/
-apps/web/.next*/
-apps/web/artifacts/
-apps/web/e2e_demo/
-
-# Local settings, credentials, and runtime data
-/info-akun.md
+# Local environment, runtime data, and backups
 .env
 .env.*
 !.env.example
 /apps/web/data/
-/apps/web/public/prucorporate.jpg
-/apps/web/public/pruworks-custom.jpg
 backups/
-netlify-demo/
 *.zip
-
-# Local workspace settings
-/.operator/
-.agent/
-.superpowers/
-AGENTS.md
-*HANDOFF.md
-/MULAI_ANTIGRAVITY.md
-/apps/web/docs/superpowers/
