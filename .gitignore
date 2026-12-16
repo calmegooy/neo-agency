@@ -24,6 +24,7 @@ apps/web/artifacts/
 apps/web/e2e_demo/
 
 # Local settings, credentials, and runtime data
+/info-akun.md
 .env
 .env.*
 !.env.example
