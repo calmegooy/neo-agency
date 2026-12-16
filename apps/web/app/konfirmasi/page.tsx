@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, Copy } from "lucide-react";
+import { ArrowRight, FileText, Copy } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 
 function ConfirmationFallback() {
@@ -11,7 +11,7 @@ function ConfirmationFallback() {
     <div className="neo-result-wrap">
       <div className="neo-result-card">
         <div className="neo-result-icon">
-          <CheckCircle2 size={30} aria-hidden="true" />
+          <FileText size={30} aria-hidden="true" />
         </div>
         <p className="neo-eyebrow">KONFIRMASI PERMINTAAN</p>
         <h1>Menyiapkan konfirmasi…</h1>
@@ -22,20 +22,17 @@ function ConfirmationFallback() {
 
 function ConfirmationContent() {
   const searchParams = useSearchParams();
-  const [copied, setCopied] = useState(false);
-
-  const ref = searchParams.get("ref")?.trim() ?? "";
-  const serviceName = searchParams.get("service")?.trim() ?? "Konsultasi";
-  const subject = searchParams.get("subject")?.trim() ?? "";
-  const companyName = searchParams.get("company")?.trim() ?? "";
+  const [copyStatus, setCopyStatus] = useState("");
+  const value = searchParams.get("ref")?.trim().toUpperCase() ?? "";
+  const ref = /^NA-\d{8}-[A-Z0-9]{4,8}$/.test(value) ? value : "";
 
   async function copyReference() {
     if (!ref) return;
     try {
       await navigator.clipboard.writeText(ref);
-      setCopied(true);
+      setCopyStatus("Nomor referensi tersalin.");
     } catch {
-      setCopied(false);
+      setCopyStatus("Pilih nomor di atas, lalu salin secara manual.");
     }
   }
 
@@ -43,14 +40,14 @@ function ConfirmationContent() {
     <div className="neo-result-wrap">
       <div className="neo-result-card">
         <div className="neo-result-icon">
-          <CheckCircle2 size={30} aria-hidden="true" />
+          <FileText size={30} aria-hidden="true" />
         </div>
         <p className="neo-eyebrow">KONFIRMASI PERMINTAAN</p>
         {!ref ? (
           <>
-            <h1>Belum ada pengajuan aktif.</h1>
+            <h1>Nomor referensi tidak tersedia.</h1>
             <p>
-              Silakan isi formulir konsultasi untuk mengajukan telaah program dan memperoleh nomor referensi resmi dari server.
+              Jika sudah mengirim formulir, buka halaman <Link href="/lacak">Lacak</Link> dan masukkan nomor yang Anda simpan.
             </p>
             <Link className="neo-primary-button" href="/kontak">
               Buka formulir <ArrowRight size={18} aria-hidden="true" />
@@ -58,39 +55,18 @@ function ConfirmationContent() {
           </>
         ) : (
           <>
-            <h1>Permintaan konsultasi berhasil disimpan.</h1>
+            <h1>Simpan nomor referensi Anda.</h1>
             <p>
-              Terima kasih telah menghubungi Neo Agency. Permintaan awal organisasi Anda telah tercatat di server dengan nomor referensi di bawah ini. Simpan nomor referensi ini untuk memantau perkembangan telaah melalui halaman Lacak.
+              Gunakan nomor ini bersama email yang Anda isi pada formulir untuk memeriksa status di halaman Lacak. Jangan bagikan keduanya.
             </p>
             <div className="neo-reference-box">
               <span>NOMOR REFERENSI ANDA</span>
               <strong>{ref}</strong>
               <button type="button" onClick={copyReference} aria-label="Salin nomor referensi">
-                <Copy size={18} aria-hidden="true" /> {copied ? "Tersalin" : "Salin"}
+                <Copy size={18} aria-hidden="true" /> Salin
               </button>
             </div>
-            <dl className="neo-result-details">
-              <div>
-                <dt>Layanan</dt>
-                <dd>{serviceName}</dd>
-              </div>
-              {subject && (
-                <div>
-                  <dt>Subjek</dt>
-                  <dd>{subject}</dd>
-                </div>
-              )}
-              {companyName && (
-                <div>
-                  <dt>Perusahaan</dt>
-                  <dd>{companyName}</dd>
-                </div>
-              )}
-              <div>
-                <dt>Status awal</dt>
-                <dd>Baru</dd>
-              </div>
-            </dl>
+            <p role="status">{copyStatus}</p>
             <div className="neo-result-actions">
               <Link className="neo-primary-button" href={`/lacak?ref=${encodeURIComponent(ref)}`}>
                 Lacak permintaan <ArrowRight size={18} aria-hidden="true" />
