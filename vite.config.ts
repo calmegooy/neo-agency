@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: '127.0.0.1', port: 5194, strictPort: true,
-      fs: { deny: ['.env', '.env.*', '**/.git/**', '**/api/**', '**/*.{pem,crt,sqlite}'] },
+      fs: { deny: ['.env', '.env.*', '**/info-akun.md', '**/.git/**', '**/api/**', '**/*.{pem,crt,sqlite}'] },
       proxy: {
         '/api': apiTarget,
       },

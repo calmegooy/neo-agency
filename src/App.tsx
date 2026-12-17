@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import { PublicFaq } from './workspace/Resources'
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { getSiteStatus } from './lib/cms'
@@ -10,7 +12,7 @@ import { ContactPage } from './pages/ContactPage'
 import { JourneyDetailPage } from './pages/JourneyDetailPage'
 import { ConsultationPage, TrackingPage } from './consultation/Public'
 import { Workspace } from './workspace/Workspace'
-import { AdminApp } from './admin/AdminApp'
+const AdminApp = lazy(() => import('./admin/AdminApp').then(module => ({default:module.AdminApp})))
 
 export function UnderConstruction() {
   return (
@@ -27,7 +29,7 @@ export function UnderConstruction() {
           </h1>
         </div>
         <footer className="site-maintenance__footer">
-          <p className="site-maintenance__signature">Neo Agency · Semarang</p>
+          <p className="site-maintenance__signature">Neo Agency</p>
         </footer>
       </div>
     </main>
@@ -48,7 +50,7 @@ function PublicWebsite() {
         <Route path="/perjalanan/:slug" element={<JourneyDetailPage />} />
         <Route path="/konsultasi" element={<ConsultationPage />} />
         <Route path="/lacak" element={<TrackingPage />} />
-        <Route path="/kontak" element={<ContactPage />} />
+        <Route path="/kontak" element={<><ContactPage /><PublicFaq /></>} />
         <Route path="/under-construction" element={<UnderConstruction />} />
         <Route path="/underconstruction" element={<UnderConstruction />} />
         <Route path="/maintenance" element={<UnderConstruction />} />
@@ -80,7 +82,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/portal" element={<Workspace />} />
-      <Route path="/admin/*" element={<AdminApp />} />
+      <Route path="/admin/*" element={<Suspense fallback={<div role="status">Memuat halaman…</div>}><AdminApp /></Suspense>} />
       <Route path="/under-construction" element={<UnderConstruction />} />
       <Route path="/underconstruction" element={<UnderConstruction />} />
       <Route path="/maintenance" element={<UnderConstruction />} />

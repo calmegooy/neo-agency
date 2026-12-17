@@ -1,0 +1,19 @@
+.neo-resources .resource-tools { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+.neo-resources .resource-tag, .neo-faq small { display:block; color:var(--gold-dark); font:700 13px/1.5 var(--sans); margin-bottom:6px; }
+.neo-resources article { border-inline-start:4px solid var(--gold); }
+.neo-resources ul { padding-inline-start:22px; list-style:disc; }
+.neo-resources li::marker { color:var(--gold-dark); }
+.neo-resources .program-callout { padding:14px 16px; border-radius:10px; background:#fffaf0; border:1px solid #e8dcc0; }
+.neo-resources .program-callout strong { display:block; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:8px; }
+.neo-resources fieldset { padding:16px; border:1px solid var(--line); border-radius:10px; background:#fffaf0; }
+.neo-resources fieldset label { display:flex; align-items:center; gap:10px; margin-top:10px; }
+.neo-resources fieldset input { width:18px; height:18px; flex:none; accent-color:var(--gold-dark); }
+.neo-resources [role=alert] { color:#9f321c; }
+.neo-faq { width:min(100%,940px); margin:48px auto; padding:clamp(18px,4vw,42px); background:#fffaf0; border:1px solid var(--line); border-radius:18px; overflow-wrap:anywhere; }
+.neo-faq h2 { font-size:clamp(28px,4vw,40px); line-height:1.15; margin-bottom:20px; }
+.neo-faq details { border-top:1px solid var(--line); }
+.neo-faq summary { cursor:pointer; list-style:none; font-weight:700; position:relative; padding:18px 34px 18px 0; }
+.neo-faq summary::-webkit-details-marker { display:none; }
+.neo-faq summary::after { content:'+'; position:absolute; right:4px; top:22px; font-size:24px; color:var(--gold-dark); }
+.neo-faq details[open] summary::after { content:'−'; }
+.neo-faq p { white-space:pre-wrap; line-height:1.75; padding-bottom:20px; }

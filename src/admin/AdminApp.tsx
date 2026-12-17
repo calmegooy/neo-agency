@@ -53,6 +53,8 @@ import {
 } from '../lib/cms'
 import { slugifyJourney } from '../data/journeyEntries'
 import './admin-refresh.css'
+import { Workspace } from '../workspace/Workspace'
+import { Users, ClipboardList, CopyCheck, MessagesSquare, BookOpen, ChartColumn, Layers, History, FileSpreadsheet } from 'lucide-react'
 
 type AdminTab = 'overview' | 'inbox' | 'site' | 'global' | 'home' | 'individual' | 'group' | 'career' | 'contact' | 'journey'
 type ContentView = 'content' | 'products' | 'media' | 'journeys' | 'settings'
@@ -72,7 +74,7 @@ const pageMeta: Record<AdminTab, { title: string; description: string; icon: typ
   individual: { title: 'Produk Individu', description: 'Kelola penjelasan kebutuhan, produk, gambar, dan tautan resmi.', icon: HeartPulse },
   group: { title: 'Produk Kumpulan', description: 'Kelola produk perusahaan, portal PRUWorks, serta ajakan konsultasi.', icon: Building2 },
   career: { title: 'Karier & NBO', description: 'Kelola materi peluang, dukungan, reward, dan ajakan bergabung.', icon: BriefcaseBusiness },
-  contact: { title: 'Kontak', description: 'Kelola formulir, informasi kantor, dan kanal komunikasi.', icon: ContactRound },
+  contact: { title: 'Kontak', description: 'Kelola pengantar dan formulir kontak.', icon: ContactRound },
   journey: { title: 'Perjalanan & Koleksi', description: 'Kelola kartu, halaman detail, galeri, dan publikasi perjalanan Neo Agency.', icon: Images },
 }
 
@@ -121,7 +123,7 @@ const imageEnabledSections = new Set([
   'individual_category_kesehatan', 'individual_category_kritis', 'individual_category_hari_tua',
   'individual_category_pendidikan', 'individual_category_endowment', 'individual_category_jiwa',
   'group_hero', 'group_context', 'group_portals', 'career_hero', 'career_intro',
-  'career_rewards', 'career_closing', 'contact_intro', 'contact_office',
+  'career_rewards', 'career_closing', 'contact_intro',
 ])
 
 const defaultSectionImages: Record<string, string> = {
@@ -148,7 +150,6 @@ const defaultSectionImages: Record<string, string> = {
   career_rewards: '/assets/awards/mdrt-2022-plaque-red-stage.webp',
   career_closing: '/assets/awards/koleksi-piala.jpeg',
   contact_intro: '/assets/office/contact-office-blur.webp',
-  contact_office: '/assets/awards/koleksi-piala.jpeg',
 }
 
 const buttonEnabledSections = new Set([
@@ -156,8 +157,8 @@ const buttonEnabledSections = new Set([
   'individual_category_kesehatan', 'individual_category_kritis', 'individual_category_hari_tua',
   'individual_category_pendidikan', 'individual_category_endowment', 'individual_category_jiwa',
   'group_portal_hr', 'group_portal_employee',
-  'group_guidance', 'career_intro', 'career_closing', 'contact_form', 'contact_phone', 'contact_email',
-  'contact_instagram', 'contact_address', 'contact_office', 'global_header_cta', 'global_footer',
+  'group_guidance', 'career_intro', 'career_closing', 'contact_form',
+  'global_header_cta', 'global_footer',
 ])
 
 const openingSectionKeys = new Set([
@@ -280,10 +281,10 @@ function LoginScreen({ onLogin }: { onLogin: (payload: AdminPayload) => void }) 
   return (
     <main className="admin-login-shell">
       <section className="admin-login-card" aria-labelledby="admin-login-title">
-        <div className="admin-login-brand"><img src="/assets/neo-logo-black.png" alt="Neo Agency" /><span>Admin CMS</span></div>
+        <div className="admin-login-brand"><img src="/assets/neo-logo-black.png" alt="Neo Agency" /><span>Administrasi</span></div>
         <span className="admin-kicker"><LockKeyhole /> Area internal</span>
         <h1 id="admin-login-title">{screen === 'forgot' ? 'Lupa password?' : screen === 'reset' ? 'Buat password baru' : 'Masuk ke Admin'}</h1>
-        <p>{screen === 'forgot' ? 'Masukkan username atau email pemulihan yang terdaftar. Kami akan mengirimkan petunjuk jika akun ditemukan.' : screen === 'reset' ? 'Gunakan password baru dengan minimal 12 karakter.' : 'Masuk untuk mengelola konten website Neo Agency.'}</p>
+        <p>{screen === 'forgot' ? 'Masukkan username atau email pemulihan yang terdaftar. Kami akan mengirimkan petunjuk jika akun ditemukan.' : screen === 'reset' ? 'Gunakan password baru dengan minimal 12 karakter.' : 'Kelola konsultasi, akses perusahaan, dan konten Neo Agency.'}</p>
         <form onSubmit={submit}>
           {screen !== 'reset' && <label>{screen === 'forgot' ? 'Username atau email pemulihan' : 'Username'}<input autoComplete={screen === 'forgot' ? 'username' : 'username'} value={username} onChange={(event) => setUsername(event.target.value)} required /></label>}
           {screen === 'login' && <label>Password<span className="admin-password-field"><input type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button className="admin-password-toggle" type="button" aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}</button></span></label>}
@@ -341,7 +342,17 @@ export function AdminApp() {
   return <AdminWorkspace payload={payload} onPayload={setPayload} />
 }
 
+const operations = [
+  ['Ringkasan layanan', LayoutDashboard], ['Permintaan konsultasi', ClipboardList],
+  ['Verifikasi duplikasi', CopyCheck], ['Organisasi', Building2], ['Kelola akun', Users],
+  ['Program & FAQ', BookOpen], ['Pertanyaan peserta', MessagesSquare],
+  ['Katalog layanan', Layers], ['Laporan', ChartColumn], ['Log audit', History],
+] as const
+
 function AdminWorkspace({ payload, onPayload }: { payload: AdminPayload; onPayload: (payload: AdminPayload) => void }) {
+  const [section, setSection] = useState('Ringkasan layanan')
+  const [opsCounts, setOpsCounts] = useState<Record<string, number>>({})
+  const [expanded, toggleMenu] = useState(false)
   const [tab, setTab] = useState<AdminTab>('overview')
   const [view, setView] = useState<ContentView>('content')
   const [query, setQuery] = useState('')
@@ -409,6 +420,9 @@ function AdminWorkspace({ payload, onPayload }: { payload: AdminPayload; onPaylo
   }, [tab, pageProducts.length, visibleSections.length])
 
   const selectTab = (next: AdminTab, nextView?: ContentView) => {
+    setSection('')
+    toggleMenu(false)
+    window.scrollTo(0,0)
     setTab(next)
     setView(nextView ?? (next === 'journey' ? 'journeys' : next === 'individual' || next === 'group' ? 'products' : 'content'))
     setQuery('')
@@ -597,43 +611,57 @@ function AdminWorkspace({ payload, onPayload }: { payload: AdminPayload; onPaylo
 
   return (
     <div className="admin-shell">
-      <aside className="admin-sidebar">
-        <div className="admin-brand"><img src="/assets/neo-logo-black.png" alt="Neo Agency" /><span>Content Admin</span></div>
-        <nav aria-label="Navigasi admin">
-          <SidebarGroup label="Dashboard">
-            <SidebarButton active={tab === 'overview'} icon={<LayoutDashboard />} onClick={() => selectTab('overview')}>Ringkasan</SidebarButton>
+      <aside className="admin-sidebar" data-expanded={expanded}>
+        <div className="admin-brand"><img src="/assets/neo-logo-black.png" alt="Neo Agency" /><span>Administrasi</span></div>
+        <button className="ops-menu" aria-expanded={expanded} aria-controls="admin-menu" onClick={() => toggleMenu(!expanded)}>{expanded ? 'Tutup menu' : 'Menu admin'} <ChevronRight /></button>
+        <nav id="admin-menu" aria-label="Navigasi admin">
+          <SidebarGroup label="Layanan">
+            {operations.map(([name, Icon]) => <SidebarButton key={name} active={section === name} badge={opsCounts[name]} icon={<Icon />} onClick={() => {
+              setSection(name); toggleMenu(false); window.scrollTo(0,0)
+            }}>{name}</SidebarButton>)}
+          </SidebarGroup>
+          <SidebarGroup label="Pintasan portal">
+            <a className="admin-sidebar-link" href="/portal" target="_blank" rel="noreferrer"><ExternalLink /><span>Portal HR &amp; Peserta</span></a>
+          </SidebarGroup>
+          <SidebarGroup label="Website">
+            <SidebarButton active={!section && tab === 'overview'} icon={<LayoutDashboard />} onClick={() => selectTab('overview')}>Ringkasan konten</SidebarButton>
           </SidebarGroup>
           <SidebarGroup label="Operasional">
-            <SidebarButton active={false} icon={<LayoutDashboard />} onClick={() => window.location.assign('/portal')}>Portal konsultasi</SidebarButton>
-            <SidebarButton active={tab === 'inbox'} icon={<Mail />} onClick={() => selectTab('inbox')}>Pesan masuk{counts.newContacts > 0 ? ` (${counts.newContacts})` : ''}</SidebarButton>
-            <SidebarButton active={tab === 'site'} icon={<Monitor />} onClick={() => selectTab('site')}>Status website</SidebarButton>
+            <SidebarButton active={!section && tab === 'inbox'} icon={<Mail />} onClick={() => selectTab('inbox')}>Pesan masuk{counts.newContacts > 0 ? ` (${counts.newContacts})` : ''}</SidebarButton>
+            <SidebarButton active={!section && tab === 'site'} icon={<Monitor />} onClick={() => selectTab('site')}>Status website</SidebarButton>
           </SidebarGroup>
           <SidebarGroup label="Halaman website">
-            <SidebarButton active={tab === 'global'} icon={<FileText />} onClick={() => selectTab('global')}>Header & footer</SidebarButton>
-            <SidebarButton active={tab === 'home' && view !== 'media'} icon={<Home />} onClick={() => selectTab('home')}>Beranda</SidebarButton>
-            <SidebarButton active={tab === 'individual'} icon={<HeartPulse />} onClick={() => selectTab('individual')}>Produk Individu</SidebarButton>
-            <SidebarButton active={tab === 'group'} icon={<Building2 />} onClick={() => selectTab('group')}>Produk Kumpulan</SidebarButton>
-            <SidebarButton active={tab === 'career'} icon={<BriefcaseBusiness />} onClick={() => selectTab('career')}>Karier & NBO</SidebarButton>
-            <SidebarButton active={tab === 'contact'} icon={<ContactRound />} onClick={() => selectTab('contact')}>Kontak</SidebarButton>
+            <SidebarButton active={!section && tab === 'global'} icon={<FileText />} onClick={() => selectTab('global')}>Header & footer</SidebarButton>
+            <SidebarButton active={!section && tab === 'home' && view !== 'media'} icon={<Home />} onClick={() => selectTab('home')}>Beranda</SidebarButton>
+            <SidebarButton active={!section && tab === 'individual'} icon={<HeartPulse />} onClick={() => selectTab('individual')}>Produk Individu</SidebarButton>
+            <SidebarButton active={!section && tab === 'group'} icon={<Building2 />} onClick={() => selectTab('group')}>Produk Kumpulan</SidebarButton>
+            <SidebarButton active={!section && tab === 'career'} icon={<BriefcaseBusiness />} onClick={() => selectTab('career')}>Karier & NBO</SidebarButton>
+            <SidebarButton active={!section && tab === 'contact'} icon={<ContactRound />} onClick={() => selectTab('contact')}>Kontak</SidebarButton>
           </SidebarGroup>
           <SidebarGroup label="Aset">
-            <SidebarButton active={tab === 'home' && view === 'media'} icon={<Award />} onClick={() => selectTab('home', 'media')}>Penghargaan</SidebarButton>
+            <SidebarButton active={!section && tab === 'home' && view === 'media'} icon={<Award />} onClick={() => selectTab('home', 'media')}>Penghargaan</SidebarButton>
           </SidebarGroup>
           <SidebarGroup label="Arsip & publikasi">
-            <SidebarButton active={tab === 'journey'} icon={<Images />} onClick={() => selectTab('journey')}>Perjalanan & Koleksi</SidebarButton>
+            <SidebarButton active={!section && tab === 'journey'} icon={<Images />} onClick={() => selectTab('journey')}>Perjalanan & Koleksi</SidebarButton>
           </SidebarGroup>
         </nav>
+        <div className="admin-sidebar-promo">
+          <div className="admin-sidebar-promo-head"><FileSpreadsheet /><strong>Laporan Konsultasi</strong></div>
+          <small>Unduh rekapitulasi agregat status pengajuan &amp; konversi.</small>
+          <button type="button" onClick={() => { setSection('Laporan'); toggleMenu(false); window.scrollTo(0, 0) }}>Buka Laporan</button>
+        </div>
         <div className="admin-account"><span>Masuk sebagai</span><strong>{payload.username}</strong><button onClick={logout}><LogOut /> Keluar</button></div>
       </aside>
 
       <main className="admin-main">
         <header className="admin-appbar">
-          <div className="admin-breadcrumb"><span>Neo Agency</span><ChevronRight /><strong>{heading.title}</strong></div>
-          <div className="admin-appbar-actions"><span className="admin-save-state">Panel pengelolaan konten</span><a href="/" target="_blank" rel="noreferrer">Lihat website <ExternalLink /></a><button className="admin-mobile-logout" type="button" onClick={logout}><LogOut /> Keluar</button></div>
+          <div className="admin-breadcrumb"><span>Neo Agency</span><ChevronRight /><strong>{section || heading.title}</strong></div>
+          <div className="admin-appbar-actions"><span className="admin-save-state">{section ? 'Pusat layanan' : 'Pengelolaan konten'}</span><a href="/" target="_blank" rel="noreferrer">Lihat website <ExternalLink /></a><button className="admin-mobile-logout" type="button" onClick={logout}><LogOut /> Keluar</button></div>
         </header>
 
+        {section ? <Workspace section={section} onCounts={setOpsCounts} onOpenCatalog={() => selectTab('group', 'products')} /> : <>
         <section className="admin-page-intro">
-          <div><span className="admin-kicker">Content management</span><h1>{heading.title}</h1><p>{heading.description}</p></div>
+          <div><span className="admin-kicker">Pengelolaan konten</span><h1>{heading.title}</h1><p>{heading.description}</p></div>
         </section>
 
         {notice && <div className="admin-notice">{notice}</div>}
@@ -664,6 +692,7 @@ function AdminWorkspace({ payload, onPayload }: { payload: AdminPayload; onPaylo
             {view === 'media' && <AwardTable awards={visibleAwards} onEdit={(award) => { setAwardImage(null); setAwardForm({ ...award }) }} onDelete={removeAward} />}
             {view === 'journeys' && <JourneyTable journeys={visibleJourneys} onEdit={(journey) => { setJourneyImages(journey.photos.map(() => null)); setJourneyForm({ ...journey, photos: journey.photos.map((photo) => ({ ...photo })), body: [...journey.body] }) }} onDelete={removeJourney} />}
           </section>
+        </>}
         </>}
       </main>
 
@@ -697,8 +726,8 @@ function SidebarGroup({ label, children }: { label: string; children: ReactNode 
   return <div className="admin-nav-group"><span>{label}</span>{children}</div>
 }
 
-function SidebarButton({ active, icon, onClick, children }: { active: boolean; icon: ReactNode; onClick: () => void; children: ReactNode }) {
-  return <button type="button" className={active ? 'active' : ''} aria-current={active ? 'page' : undefined} aria-label={typeof children === 'string' ? children : undefined} onClick={onClick}>{icon}<span>{children}</span></button>
+function SidebarButton({ active, icon, badge, onClick, children }: { active: boolean; icon: ReactNode; badge?: number; onClick: () => void; children: ReactNode }) {
+  return <button type="button" className={active ? 'active' : ''} aria-current={active ? 'page' : undefined} aria-label={typeof children === 'string' ? children : undefined} onClick={onClick}>{icon}<span>{children}</span>{badge !== undefined && badge > 0 && <em className="admin-nav-badge">{badge}</em>}</button>
 }
 
 function Overview({ counts, sections, products, awards, journeys, onNavigate }: { counts: NonNullable<AdminPayload['dashboard']>; sections: PageSectionRecord[]; products: ProductRecord[]; awards: RecognitionRecord[]; journeys: JourneyRecord[]; onNavigate: (tab: AdminTab, view?: ContentView) => void }) {
@@ -979,13 +1008,13 @@ type MediaGuide = {
 
 const heroKeys = new Set(['home_hero', 'home_hero_2', 'home_hero_3'])
 const innerHeroKeys = new Set(['individual_hero', 'group_hero', 'career_hero'])
-const bannerKeys = new Set(['group_portals', 'career_closing', 'contact_intro', 'contact_office'])
+const bannerKeys = new Set(['group_portals', 'career_closing', 'contact_intro'])
 const overlayEnabledSections = new Set([
   ...heroKeys,
   ...innerHeroKeys,
   'career_closing',
   'contact_intro',
-  'contact_office',
+
 ])
 
 const imageFocusOptions = [

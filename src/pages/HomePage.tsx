@@ -11,7 +11,7 @@ import { usePageSectionsState, usePublicResource, type JourneyRecord } from '../
 const audienceIcons = [Building2, HeartHandshake, Users]
 
 const metrics = [
-  { value: '2016', countTo: 2016, startFrom: 2000, label: 'Berdiri dan bertumbuh dari Semarang' },
+  { value: '2016', countTo: 2016, startFrom: 2000, label: 'Awal perjalanan agensi' },
   { value: '5×', countTo: 5, suffix: '×', label: 'Top Agency Jawa Tengah & DIY' },
   { value: '100+', countTo: 100, suffix: '+', label: 'Agen dan leader aktif didukung' },
 ]
@@ -115,7 +115,7 @@ export function HomePage() {
   const managedHomeAboutImage = managedHomeAbout ? managedHomeAbout.image_url || undefined : '/assets/awards/koleksi-piala.jpeg'
   const homeAboutEyebrow = managedHomeAbout ? managedHomeAbout.eyebrow : 'Tentang Neo Agency'
   const homeAboutTitle = managedHomeAbout ? managedHomeAbout.title : 'Tempat bertumbuh bagi manusia, kepemimpinan, dan pelayanan'
-  const homeAboutBody = managedHomeAbout ? managedHomeAbout.body : 'Mitra kami, True Agency, merupakan Kantor Pemasaran Mandiri Asuransi SM7 di Semarang. Sejak 2016, agensi ini berkembang melalui pengembangan tenaga pemasar, lingkungan kerja profesional, dan pelayanan yang bertanggung jawab.'
+  const homeAboutBody = managedHomeAbout ? managedHomeAbout.body : 'Sejak 2016, kami bekerja sama dengan True Agency untuk mengembangkan tenaga pemasar dan memberikan pelayanan yang bertanggung jawab.'
   const homeAboutButton = managedHomeAbout ? managedHomeAbout.button_label : 'Lihat visi dan misi kami'
   const homeAboutHasCopy = Boolean(homeAboutEyebrow.trim() || homeAboutTitle.trim() || homeAboutBody.trim() || homeAboutButton.trim())
   useEffect(() => {

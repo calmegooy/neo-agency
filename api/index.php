@@ -143,42 +143,51 @@ function database(): PDO
     return $pdo;
 }
 
+function table_columns(PDO $pdo, string $table, bool $mysql): array
+{
+    return $mysql
+        ? array_column($pdo->query("SHOW COLUMNS FROM {$table}")->fetchAll(), 'Field')
+        : array_column($pdo->query("PRAGMA table_info({$table})")->fetchAll(), 'name');
+}
+
 function migrate(PDO $pdo): void
 {
     $mysql = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
     $id = $mysql ? 'INT UNSIGNED AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
-    $text = $mysql ? 'TEXT' : 'TEXT';
+    $text = 'TEXT';
+    $key = $mysql ? 'VARCHAR(191)' : 'TEXT';
     $short = $mysql ? 'VARCHAR(255)' : 'TEXT';
     $long = $mysql ? 'VARCHAR(1000)' : 'TEXT';
     $timestamp = $mysql ? 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP' : "TEXT DEFAULT CURRENT_TIMESTAMP";
+    $engine = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS admins (
-        id {$id}, username {$short} NOT NULL UNIQUE, password_hash {$short} NOT NULL, created_at {$timestamp}
-    )");
+        id {$id}, username {$key} NOT NULL UNIQUE, password_hash {$short} NOT NULL, created_at {$timestamp}
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS password_resets (
         token_hash VARCHAR(64) PRIMARY KEY, admin_id INT NOT NULL, expires_at INT NOT NULL, used_at INT NOT NULL DEFAULT 0
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS agents (
         id {$id}, name {$short} NOT NULL, role {$short} NOT NULL DEFAULT '', summary {$text} NOT NULL,
         photo_url {$short} NOT NULL DEFAULT '', contact {$short} NOT NULL DEFAULT '',
         sort_order INT NOT NULL DEFAULT 0, status {$short} NOT NULL DEFAULT 'draft',
         created_at {$timestamp}, updated_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS recognition (
         id {$id}, year {$short} NOT NULL, title {$short} NOT NULL, label {$short} NOT NULL DEFAULT 'Dokumentasi recognition',
         caption {$long} NOT NULL DEFAULT '', image_url {$long} NOT NULL DEFAULT '', direct_url {$long} NOT NULL DEFAULT '',
         sort_order INT NOT NULL DEFAULT 0, status {$short} NOT NULL DEFAULT 'published',
         created_at {$timestamp}, updated_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS journeys (
-        id {$id}, slug {$short} NOT NULL UNIQUE, category {$short} NOT NULL, title {$short} NOT NULL,
+        id {$id}, slug {$key} NOT NULL UNIQUE, category {$short} NOT NULL, title {$short} NOT NULL,
         description {$text} NOT NULL, year_label {$short} NOT NULL, published_at {$short} NOT NULL,
         body_text {$text} NOT NULL, photos_json {$text} NOT NULL, external_url {$long} NOT NULL DEFAULT '',
         sort_order INT NOT NULL DEFAULT 0, status {$short} NOT NULL DEFAULT 'draft',
         created_at {$timestamp}, updated_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS page_sections (
-        id {$id}, section_key {$short} NOT NULL UNIQUE, admin_label {$short} NOT NULL,
+        id {$id}, section_key {$key} NOT NULL UNIQUE, admin_label {$short} NOT NULL,
         page_key {$short} NOT NULL DEFAULT 'global', eyebrow {$short} NOT NULL DEFAULT '',
         title {$text} NOT NULL, body {$text} NOT NULL, image_url {$long} NOT NULL DEFAULT '',
         mobile_image_url {$long} NOT NULL DEFAULT '', image_alt {$short} NOT NULL DEFAULT '',
@@ -186,36 +195,35 @@ function migrate(PDO $pdo): void
         button_label {$short} NOT NULL DEFAULT '', button_url {$long} NOT NULL DEFAULT '',
         sort_order INT NOT NULL DEFAULT 0, status {$short} NOT NULL DEFAULT 'published',
         updated_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS products (
         id {$id}, audience {$short} NOT NULL, category {$short} NOT NULL, name {$short} NOT NULL,
-        slug {$short} NOT NULL UNIQUE, summary {$text} NOT NULL, official_url {$text} NOT NULL,
+        slug {$key} NOT NULL UNIQUE, summary {$text} NOT NULL, official_url {$text} NOT NULL,
         pdf_url {$text} NOT NULL, minimum_participants {$short} NOT NULL DEFAULT '', benefits_text {$long} NOT NULL DEFAULT '',
+        image_url {$long} NOT NULL DEFAULT '',
         sort_order INT NOT NULL DEFAULT 0, status {$short} NOT NULL DEFAULT 'draft',
         created_at {$timestamp}, updated_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS activity_logs (
         id {$id}, admin_username {$short} NOT NULL, action {$short} NOT NULL,
         resource {$short} NOT NULL, resource_id INT NULL, created_at {$timestamp}
-    )");
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS login_attempts (
-        identifier {$short} PRIMARY KEY, attempts INT NOT NULL DEFAULT 0,
+        identifier {$key} PRIMARY KEY, attempts INT NOT NULL DEFAULT 0,
         last_attempt INT NOT NULL DEFAULT 0, blocked_until INT NOT NULL DEFAULT 0
-    )");
+    ){$engine}");
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS site_settings (
-        setting_key {$short} PRIMARY KEY, setting_value {$short} NOT NULL
-    )");
+        setting_key {$key} PRIMARY KEY, setting_value {$short} NOT NULL
+    ){$engine}");
     $pdo->exec("CREATE TABLE IF NOT EXISTS contact_submissions (
         id {$id}, name {$short} NOT NULL, phone {$short} NOT NULL, email {$short} NOT NULL,
         interest {$short} NOT NULL, details_json {$text} NOT NULL, message {$text} NOT NULL,
         status {$short} NOT NULL DEFAULT 'new', admin_note {$text} NOT NULL, ip_hash {$short} NOT NULL DEFAULT '',
         created_at {$timestamp}, updated_at {$timestamp}
-    )");
+    ){$engine}");
     // Preserve existing contact records when upgrading an older database.
-    $contactColumns = $mysql
-        ? array_column($pdo->query('SHOW COLUMNS FROM contact_submissions')->fetchAll(), 'Field')
-        : array_column($pdo->query('PRAGMA table_info(contact_submissions)')->fetchAll(), 'name');
+    $contactColumns = table_columns($pdo, 'contact_submissions', $mysql);
     if (!in_array('admin_note', $contactColumns, true)) {
         $pdo->exec($mysql
             ? "ALTER TABLE contact_submissions ADD COLUMN admin_note TEXT NULL"
@@ -250,19 +258,23 @@ function migrate(PDO $pdo): void
             }
         }
     }
-    $pdo->exec("INSERT INTO site_settings (setting_key, setting_value)
-        SELECT 'website_enabled', '1' WHERE NOT EXISTS
-        (SELECT 1 FROM site_settings WHERE setting_key = 'website_enabled')");
+    $pdo->exec($mysql
+        ? "INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES ('website_enabled', '1')"
+        : "INSERT OR IGNORE INTO site_settings (setting_key, setting_value) VALUES ('website_enabled', '1')");
 
     // Database lama tetap dapat dipakai tanpa menghapus konten yang sudah ada.
+    $recognitionColumns = table_columns($pdo, 'recognition', $mysql);
     foreach (['caption', 'image_url', 'direct_url'] as $column) {
-        try {
-            $definition = $long . ' NOT NULL DEFAULT \'\'';
-            $pdo->exec("ALTER TABLE recognition ADD COLUMN {$column} {$definition}");
-        } catch (PDOException $error) {
-            // Kolom sudah tersedia.
+        if (!in_array($column, $recognitionColumns, true)) {
+            try {
+                $definition = $long . ' NOT NULL DEFAULT \'\'';
+                $pdo->exec("ALTER TABLE recognition ADD COLUMN {$column} {$definition}");
+            } catch (PDOException $error) {
+                // Kolom sudah tersedia.
+            }
         }
     }
+    $existingSectionColumns = table_columns($pdo, 'page_sections', $mysql);
     $sectionColumns = [
         'page_key' => $short . " NOT NULL DEFAULT 'global'",
         'eyebrow' => $short . " NOT NULL DEFAULT ''",
@@ -276,26 +288,35 @@ function migrate(PDO $pdo): void
         'sort_order' => "INT NOT NULL DEFAULT 0",
     ];
     foreach ($sectionColumns as $column => $definition) {
+        if (!in_array($column, $existingSectionColumns, true)) {
+            try {
+                $pdo->exec("ALTER TABLE page_sections ADD COLUMN {$column} {$definition}");
+            } catch (PDOException $error) {
+                // Kolom sudah tersedia.
+            }
+        }
+    }
+    $productColumns = table_columns($pdo, 'products', $mysql);
+    if (!in_array('benefits_text', $productColumns, true)) {
         try {
-            $pdo->exec("ALTER TABLE page_sections ADD COLUMN {$column} {$definition}");
+            $pdo->exec("ALTER TABLE products ADD COLUMN benefits_text {$long} NOT NULL DEFAULT ''");
         } catch (PDOException $error) {
             // Kolom sudah tersedia.
         }
     }
-    try {
-        $pdo->exec("ALTER TABLE products ADD COLUMN benefits_text {$long} NOT NULL DEFAULT ''");
-    } catch (PDOException $error) {
-        // Kolom sudah tersedia.
-    }
-    try {
-        $pdo->exec("ALTER TABLE products ADD COLUMN image_url {$long} NOT NULL DEFAULT ''");
-    } catch (PDOException $error) {
-        // Kolom sudah tersedia.
+    if (!in_array('image_url', $productColumns, true)) {
+        try {
+            $pdo->exec("ALTER TABLE products ADD COLUMN image_url {$long} NOT NULL DEFAULT ''");
+        } catch (PDOException $error) {
+            // Kolom sudah tersedia.
+        }
     }
 }
 
 function seed(PDO $pdo): void
 {
+    $mysql = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+    $engine = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
     $username = env_value('NEO_AGENCY_ADMIN_USERNAME');
     $password = env_value('NEO_AGENCY_ADMIN_PASSWORD');
     if ($username && $password && strlen($password) >= 12) {
@@ -308,7 +329,7 @@ function seed(PDO $pdo): void
         }
     }
 
-    $pdo->exec("CREATE TABLE IF NOT EXISTS content_migrations (name VARCHAR(100) PRIMARY KEY)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS content_migrations (name VARCHAR(100) PRIMARY KEY){$engine}");
     if ($pdo->query("SELECT 1 FROM content_migrations WHERE name = 'catalog'")->fetchColumn()) return;
     $catalog = json_decode(file_get_contents(__DIR__ . '/../src/data/catalog.json'), true, 512, JSON_THROW_ON_ERROR);
     $pdo->beginTransaction();
@@ -425,6 +446,41 @@ function require_auth(bool $mutating = false): void
     }
 }
 
+// Older installations retain the original channel records. Never expose or edit them.
+function contact_safe_section(array $item): bool
+{
+    return ($item['page_key'] !== 'contact' && !str_starts_with($item['section_key'], 'contact_'))
+        || in_array($item['section_key'], ['contact_hero', 'contact_intro', 'contact_form'], true);
+}
+
+function contact_safe_copy(string $text): string
+{
+    $text = strtr($text, [
+        'Informasi kantor' => 'Hubungi kami',
+        'Neo Agency · Semarang' => 'Neo Agency',
+        'Berdiri dan bertumbuh dari Semarang' => 'Awal perjalanan agensi',
+        'True Agency Semarang' => 'True Agency',
+    ]);
+    return trim(preg_replace([
+        '~Mitra kami, True Agency, merupakan Kantor Pemasaran Mandiri [^.]+ di Semarang\.\s*~i',
+        '~(?:https?://)?(?:www\.)?instagram\.com/\S*|\bInstagram\b:?|(?<!\w)@[\w.]+~i',
+    ], '', $text));
+}
+
+function contact_safe_record(array $item): array
+{
+    unset($item['contact']);
+    foreach (['eyebrow', 'title', 'body', 'button_label', 'image_alt', 'caption', 'label', 'summary', 'description', 'body_text'] as $field) {
+        if (isset($item[$field])) $item[$field] = contact_safe_copy($item[$field]);
+    }
+    foreach (['button_url', 'direct_url', 'external_url', 'official_url', 'pdf_url'] as $field) {
+        if (preg_match('~^(?:tel:|mailto:|https?://(?:www\.)?(?:wa\.me|(?:api\.)?whatsapp\.com|instagram\.com|maps\.|google\.com/maps))~i', $item[$field] ?? '')) {
+            $item[$field] = $field === 'button_url' ? '/kontak' : '';
+        }
+    }
+    return $item;
+}
+
 function rows(PDO $pdo, string $resource, bool $publicOnly = false): array
 {
     $allowed = ['agents', 'products', 'recognition', 'journeys', 'page_sections'];
@@ -440,9 +496,12 @@ function rows(PDO $pdo, string $resource, bool $publicOnly = false): array
                 ? ' ORDER BY published_at DESC, sort_order ASC, id ASC'
                 : ' ORDER BY sort_order ASC, id ASC'));
     $items = $pdo->query("SELECT * FROM {$resource}{$where}{$order}")->fetchAll();
-    if ($resource === 'page_sections' && $publicOnly) {
-        return array_map(static function (array $item): array {
-            if ($item['status'] !== 'published') {
+    $items = array_map('contact_safe_record', $items);
+    if ($resource === 'page_sections') {
+        $items = array_values(array_filter($items, 'contact_safe_section'));
+        return array_map(static function (array $item) use ($publicOnly): array {
+            if ($item['section_key'] === 'global_brand' && $item['title'] === 'Semarang') $item['title'] = 'Neo Agency';
+            if ($publicOnly && $item['status'] !== 'published') {
                 foreach (['eyebrow', 'title', 'body', 'image_url', 'mobile_image_url', 'image_alt', 'image_position', 'button_label', 'button_url'] as $field) {
                     $item[$field] = '';
                 }
@@ -500,7 +559,7 @@ function dashboard(PDO $pdo): array
         'draftProducts' => (int) $pdo->query("SELECT COUNT(*) FROM products WHERE status = 'draft'")->fetchColumn(),
         'recognitionCount' => (int) $pdo->query("SELECT COUNT(*) FROM recognition WHERE status = 'published'")->fetchColumn(),
         'journeyCount' => (int) $pdo->query("SELECT COUNT(*) FROM journeys WHERE status = 'published'")->fetchColumn(),
-        'editableSections' => (int) $pdo->query('SELECT COUNT(*) FROM page_sections')->fetchColumn(),
+        'editableSections' => count(array_filter($pdo->query('SELECT section_key, page_key FROM page_sections')->fetchAll(), 'contact_safe_section')),
         'newContacts' => (int) $pdo->query("SELECT COUNT(*) FROM contact_submissions WHERE status = 'new'")->fetchColumn(),
         'totalContacts' => (int) $pdo->query('SELECT COUNT(*) FROM contact_submissions')->fetchColumn(),
     ];
@@ -538,9 +597,14 @@ function log_action(PDO $pdo, string $action, string $resource, ?int $id): void
 
 $pdo = database();
 $action = (string) ($_GET['action'] ?? 'session');
-if (str_starts_with($action, 'workspace_') || str_starts_with($action, 'brief_')) {
+if (str_starts_with($action, 'benefit_') || str_starts_with($action, 'resource_') || str_starts_with($action, 'workspace_') || str_starts_with($action, 'brief_')) {
     require_once __DIR__ . '/workspace.php';
     try {
+        if (str_starts_with($action, 'benefit_')) {
+            require_once __DIR__ . '/questions.php';
+            benefit_questions($pdo, $action);
+        }
+        if (str_starts_with($action, 'resource_')) require __DIR__ . '/resources.php';
         workspace_dispatch($pdo, $action);
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) $pdo->rollBack();
@@ -1056,9 +1120,9 @@ if ($action === 'save') {
         if ($id <= 0) {
             fail('Bagian halaman tidak valid.');
         }
-        $existing = $pdo->prepare('SELECT COUNT(*) FROM page_sections WHERE id = ?');
+        $existing = $pdo->prepare('SELECT section_key, page_key FROM page_sections WHERE id = ?');
         $existing->execute([$id]);
-        if ((int) $existing->fetchColumn() === 0) {
+        if (!($section = $existing->fetch()) || !contact_safe_section($section)) {
             fail('Bagian halaman tidak ditemukan.', 404);
         }
         $title = trim((string) ($record['title'] ?? ''));
@@ -1165,7 +1229,7 @@ if ($action === 'upload') {
     if (!$dimensions || (int) $dimensions[0] < 900 || (int) $dimensions[1] < 600) {
         fail('Resolusi gambar terlalu kecil. Gunakan minimal 900 × 600 piksel agar hasil tetap tajam.');
     }
-    $uploadDir = __DIR__ . '/uploads';
+    $uploadDir = defined('NEO_UPLOAD_DIRECTORY') ? NEO_UPLOAD_DIRECTORY : __DIR__ . '/uploads';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0775, true);
     }

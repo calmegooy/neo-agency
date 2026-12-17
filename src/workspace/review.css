@@ -1,0 +1,20 @@
+.ws .ws-review {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #e7d8ac;
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 12px;
+  background: #fffaf0;
+}
+.ws .ws-review h3 svg { width: 20px; flex-shrink: 0; }
+.ws .ws-review .ws-entry { border-top: 1px solid #e7d8ac; padding-top: 14px; }
+.ws .ws-review button:hover { border-color: var(--gold-dark); }
+.ws .ws-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.ws .ws-compare > div { display: grid; align-content: start; gap: 6px; padding: 14px; border-radius: 8px; background: white; border: 1px solid var(--line); }
+.ws .ws-compare strong { font-size: 14px; color: var(--gold-dark); }
+.ws .ws-compare p { font-size: 14px; line-height: 1.5; }
+.ws .ws-access-box { display: grid; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #fff; border: 1px solid #e5d8b2; }
+.ws .ws-access-box strong { font-size: 13.5px; color: #19191c; }
+.ws .ws-access-box dl { gap: 10px; }
+.ws .ws-access-box dd { font-size: 13px; color: #3e3930; }

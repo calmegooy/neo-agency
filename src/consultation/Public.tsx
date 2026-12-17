@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { createSender, readiness, type Receipt, type Details, track, statuses, formatTime, type Progress } from './brief'
+import { createSender, readiness, readinessProgress, adviseScheme, stageIndex, trackStages, type Receipt, type Details, track, statuses, formatTime, type Progress } from './brief'
 import { benefits, products, type Benefit, type ProductId } from './products'
 
 import './public.css'
@@ -17,29 +17,55 @@ const fields = [
   ['timing', 'Target mulai perlindungan', 80, 'text', false],
 ] as const
 
-function Confirmation({ receipt }: { receipt: Receipt }) {
+function Confirmation({ receipt, summary, checklist }: { receipt: Receipt; summary: { company: string; name: string; productName: string }; checklist: string[] }) {
   const [notice, setNotice] = useState('')
-  async function copy() {
+  async function copy(text: string, label: string) {
     try {
-      await navigator.clipboard.writeText(receipt.token)
-      setNotice('Kode rahasia disalin.')
+      await navigator.clipboard.writeText(text)
+      setNotice(`${label} disalin.`)
     } catch {
-      setNotice('Pilih dan salin kode secara manual.')
+      setNotice(`Pilih dan salin ${label.toLowerCase()} secara manual.`)
     }
   }
+  const hrDigest = [
+    `Neo Agency · Tanda Terima Konsultasi Perusahaan`,
+    `No. Referensi: ${receipt.ref}`,
+    `Perusahaan: ${summary.company} (${summary.name})`,
+    `Program Dibahas: ${summary.productName}`,
+    `Checklist Persiapan Pertemuan Awal HR:`,
+    ...checklist.map((item, i) => `${i + 1}. ${item}`),
+  ].join('\n')
   return <div className="hb-narrow">
     <span className="eyebrow">Konfirmasi</span>
     <h1>Permintaan konsultasi diterima</h1>
     <section className="hb-sheet">
       <h2>Simpan kedua kode ini</h2>
       <p>Anda memerlukan keduanya untuk melihat status dan ringkasan. Simpan di tempat aman sebelum meninggalkan halaman ini. Jangan bagikan kode rahasia.</p>
-      <dl><dt>Nomor referensi</dt><dd><code>{receipt.ref}</code></dd>
-        <dt>Kode rahasia</dt><dd><code>{receipt.token}</code></dd></dl>
-      <button className="hb-link" onClick={copy}>Salin kode rahasia</button>
+      <dl>
+        <dt>Nomor referensi</dt><dd><code>{receipt.ref}</code></dd>
+        <dt>Kode rahasia</dt><dd><code>{receipt.token}</code></dd>
+        <dt>Perusahaan &amp; PIC</dt><dd>{summary.company} · {summary.name}</dd>
+        <dt>Program dibahas</dt><dd>{summary.productName}</dd>
+      </dl>
+      <div className="hb-copy-row">
+        <button type="button" className="hb-link" onClick={() => copy(receipt.ref, 'Nomor referensi')}>Salin nomor referensi</button>
+        <button type="button" className="hb-link" onClick={() => copy(receipt.token, 'Kode rahasia')}>Salin kode rahasia</button>
+        <button type="button" className="hb-link" onClick={() => copy(hrDigest, 'Ringkasan & checklist HR')}>Salin ringkasan &amp; checklist HR</button>
+      </div>
+      <div className="hb-checklist">
+        <strong>Checklist persiapan pertemuan awal (tanpa data sensitif)</strong>
+        <ul>{checklist.map((item, idx) => <li key={idx}>{item}</li>)}</ul>
+      </div>
       <p role="status">{notice}</p>
       <div className="hb-actions"><Link to="/lacak">Lacak konsultasi →</Link><Link to="/portal">Portal HR</Link></div>
     </section>
   </div>
+}
+
+const fieldPresets: Partial<Record<(typeof fields)[number][0], readonly string[]>> = {
+  size: ['5–19 karyawan', '20–49 karyawan', '50–150 karyawan', '150+ karyawan'],
+  dependents: ['Karyawan inti', 'Karyawan & keluarga inti'],
+  timing: ['Dalam 30 hari', '1–3 bulan (perpanjangan)', 'Kuartal berikutnya'],
 }
 
 export function ConsultationPage() {
@@ -47,7 +73,7 @@ export function ConsultationPage() {
   const [product, setProduct] = useState<ProductId>(params.get('product') === 'pruworks' ? 'pruworks' : 'prucorporate')
   const [selected, setSelected] = useState<Id[]>(['rawat-inap'])
   const [step, setStep] = useState(0)
-  const [data, setData] = useState<Details>({ company: '', name: '', email: '', phone: '', size: '', dependents: '', timing: '', message: '' })
+  const [data, setData] = useState<Details>({ company: '', name: '', email: '', phone: '', size: params.get('size') || '', dependents: '', timing: '', message: '' })
   const [consent, setConsent] = useState(false)
   const [send] = useState(createSender)
   const [receipt, setReceipt] = useState<Receipt>()
@@ -55,6 +81,8 @@ export function ConsultationPage() {
   const [error, setError] = useState('')
   const top = useRef<HTMLDivElement>(null)
   const missing = readiness(data, selected)
+  const meter = readinessProgress(data, selected)
+  const advice = adviseScheme(product, data.size, selected)
   const chosen = products.find(p => p.id === product)!
   const dependency = product === 'prucorporate' && (selected.includes('gigi') || selected.includes('kacamata'))
   const reminder = dependency && <p className="hb-note">Gigi dan kacamata hanya untuk skema as-charged dengan rawat inap dan rawat jalan. Diskusikan ketiganya saat konsultasi.</p>
@@ -90,9 +118,14 @@ export function ConsultationPage() {
   }
 
   return <div className="hr-brief"><div className="hb-wrap" tabIndex={-1} ref={top}>
-    {receipt ? <Confirmation receipt={receipt} /> : <>
+    {receipt ? <Confirmation receipt={receipt} summary={{ company: data.company.trim(), name: data.name.trim(), productName: chosen.name }} checklist={meter.checklist} /> : <>
       <div className="hb-head"><span className="eyebrow">Konsultasi perusahaan</span><Link to="/lacak">Lacak konsultasi →</Link></div>
       <h1>Asuransi kesehatan karyawan</h1>
+      <div className="hb-guide" aria-label="Alur tindak lanjut konsultasi">
+        <div><span>01</span><strong>Kirim tanpa akun</strong><small>Nomor referensi diterbitkan langsung sebagai tanda terima.</small></div>
+        <div><span>02</span><strong>Peninjauan konsultan</strong><small>Tim Neo Agency menelaah kebutuhan perusahaan dan manfaat terkait.</small></div>
+        <div><span>03</span><strong>Pantau progres</strong><small>Gunakan /lacak atau portal HR terverifikasi untuk ringkasan tindak lanjut.</small></div>
+      </div>
       <ol className="hb-steps">{stages.map((title, index) => <li key={title} aria-current={step === index ? 'step' : undefined}>
         <span>0{index + 1}</span>{title}</li>)}</ol>
       <form className="hb-sheet" method="post" onSubmit={submit}>
@@ -123,9 +156,22 @@ export function ConsultationPage() {
           <h2>Profil perusahaan dan kontak HR</h2>
           <p>Kolom bertanda * wajib diisi. Gunakan perkiraan untuk jumlah karyawan. Jangan cantumkan data pribadi atau riwayat medis karyawan.</p>
           <div className="hb-fields">
-            {fields.map(([key, label, max, type, required]) => <label key={key}>{label}{required && ' *'}
+            {fields.map(([key, label, max, type, required]) => <div className="hb-field-cell" key={key}><label>{label}{required && ' *'}
               <input name={key} required={required} maxLength={max} type={type} pattern={required ? '.*\\S.*' : undefined}
-                value={data[key]} onChange={e => setData({ ...data, [key]: e.target.value })} /></label>)}
+                value={data[key]} onChange={e => setData({ ...data, [key]: e.target.value })} /></label>
+              {fieldPresets[key] && <div className="hb-presets" role="group" aria-label={`Pilihan cepat ${label}`}>
+                {fieldPresets[key]!.map(preset => <button key={preset} type="button" aria-pressed={data[key] === preset} onClick={() => setData({ ...data, [key]: preset })}>{preset}</button>)}
+              </div>}
+            </div>)}
+          </div>
+          <div className={`hb-advisor hb-advisor--${advice.tone}`} role="status">
+            <div>
+              <strong>{advice.title}</strong>
+              <p>{advice.detail}</p>
+            </div>
+            {advice.suggestedProduct && <button type="button" className="hb-advisor-switch" onClick={() => setProduct(advice.suggestedProduct!)}>
+              Beralih ke {products.find(p => p.id === advice.suggestedProduct)?.name}
+            </button>}
           </div>
           <label>Catatan atau pertanyaan ({data.message.length}/1500)
             <textarea name="message" maxLength={1500} rows={4} value={data.message} onChange={e => setData({ ...data, message: e.target.value })} />
@@ -146,9 +192,12 @@ export function ConsultationPage() {
           </div>
           <label className="hb-consent"><input type="checkbox" required disabled={busy} checked={consent} onChange={e => setConsent(e.target.checked)} />
             Saya setuju Neo Agency memproses informasi ini dan menghubungi saya untuk konsultasi asuransi perusahaan. Ini bukan pengajuan polis.</label>
+          <p className="hb-note">Layanan ini ditujukan untuk konsultasi program asuransi kesehatan karyawan, bukan penerbitan polis, underwriting, maupun perhitungan premi final.</p>
         </>}
-        <div className="hb-ready"><b>Kesiapan brief HR</b>
-          {missing.length ? `Bisa dilengkapi nanti: ${missing.join(', ')}.` : 'Informasi awal lengkap.'}
+        <div className="hb-ready">
+          <div className="hb-ready-head"><b>Kesiapan brief HR</b><span>{meter.score}% lengkap</span></div>
+          <progress max={meter.total} value={meter.completed} aria-label="Kesiapan brief HR" />
+          <small>{missing.length ? `Bisa dilengkapi nanti: ${missing.join(', ')}.` : 'Informasi awal lengkap — siap untuk discovery call.'}</small>
         </div>
         {error && <p role="alert">{error}</p>}
         <div className="hb-actions">
@@ -190,6 +239,13 @@ export function TrackingPage() {
       {result ? <section className="hb-sheet">
         <p>Referensi {result.ref}</p>
         <h2>{statuses[result.status]}</h2>
+        <ol className="hb-stepper" aria-label="Tahapan progres konsultasi">
+          {trackStages.map((stage, i) => {
+            const currentIdx = stageIndex(result.status)
+            const state = i < currentIdx ? 'done' : i === currentIdx ? 'current' : 'upcoming'
+            return <li key={stage} data-state={state}><span>0{i + 1}</span><strong>{i === 4 && result.status === 'closed' ? 'Ditutup' : stage}</strong></li>
+          })}
+        </ol>
         {result.summary && <><h3>Ringkasan konsultasi</h3><p className="hb-note">{result.summary}</p></>}
         <h3>Riwayat</h3>
         <ol className="hb-history">{result.history.map(({ status, at }, i) => <li key={i}>

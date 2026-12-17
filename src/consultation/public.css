@@ -91,8 +91,52 @@
 .hb-sheet { border-radius: 0 0 12px 12px; }
 .hb-narrow .hb-sheet { border-radius: 12px; }
 .hb-narrow > a, .hb-narrow > .hb-actions a, .hb-narrow > div:not(.hb-sheet) > a { color: white; }
+.hb-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.hb-guide > div { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: #191610c2; border: 1px solid #ffffff2b; color: #f7f4ec; }
+.hb-guide span { font-size: 11px; font-weight: 700; color: #ffe393; letter-spacing: .08em; }
+.hb-guide strong { font-size: 14px; color: #fff; }
+.hb-guide small { font-size: 12px; color: #ded7c7; line-height: 1.45; }
+.hb-copy-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.hb-field-cell { display: grid; align-content: start; gap: 8px; }
+.hb-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.hb-presets button { padding: 5px 10px; border-radius: 99px; border: 1px solid #d5ccb8; background: #fffdf7; color: #3a3428; font-size: 12px; font-weight: 600; min-height: 30px; }
+.hb-presets button[aria-pressed=true] { background: #1c1b18; color: #fff; border-color: #1c1b18; }
+.hb-advisor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 16px; border-radius: 8px; border: 1px solid #dfd6be; background: #fbf8ef; }
+.hb-advisor--switch { background: #fff4da; border-color: #d7ad3c; }
+.hb-advisor--minimum { background: #fff2ec; border-color: #dfa792; }
+.hb-advisor--fit { background: #effaf5; border-color: #9dd4be; }
+.hb-advisor strong { display: block; font-size: 14px; color: #1d1a14; }
+.hb-advisor p { margin-top: 4px; font-size: 13px; color: #4d473c; }
+.hb-advisor-switch { padding: 8px 14px; border-radius: 99px; border: 1px solid #1d1a14; background: #1d1a14; color: #fff; font-size: 12.5px; font-weight: 700; min-height: 36px; }
+.hb-ready { display: grid; gap: 6px; padding-top: 22px; font-size: 13px; }
+.hb-ready-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hb-ready progress { width: 100%; height: 7px; accent-color: #b78d1c; }
+.hb-checklist { margin-top: 18px; padding: 14px 16px; border-radius: 8px; background: #f8f5eb; border: 1px solid var(--hb-line); }
+.hb-checklist strong { display: block; font-size: 13px; color: var(--hb-gold); margin-bottom: 6px; }
+.hb-checklist ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 13px; color: #4b453a; }
+.hb-stepper { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 16px 0 20px; }
+.hb-stepper li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: #f4f1e6; border: 1px solid #e4decb; text-align: center; }
+.hb-stepper li[data-state=done] { background: #ecfaf3; border-color: #9dd4be; color: #0f5f46; }
+.hb-stepper li[data-state=current] { background: #1d1a14; border-color: #1d1a14; color: #fff; }
+.hb-stepper li[data-state=current] span { color: #f4cf62; }
+.hb-stepper span { font-size: 11px; font-weight: 700; color: var(--hb-gold); }
+.hb-stepper strong { font-size: 12px; }
 @media(max-width:780px) {
   .hr-brief { padding-top: 92px; }
   .hr-brief h1 { margin: 10px 0 24px; }
   .hb-steps li { padding: 12px 8px; }
+  .hb-guide { grid-template-columns: 1fr; }
+  .hb-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media(max-width:480px) {
+  .hr-brief { padding-inline: 12px; }
+  .hb-sheet { padding: 16px; }
+  .hb-sheet code { font-size: 14px; word-break: break-all; }
+}
+.hb-products > div { border-radius: 10px; transition: border-color .15s ease, background-color .15s ease; }
+.hb-products > div:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.hb-products > div:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.hb-products > div:has(:checked) { box-shadow: inset 0 2px 0 #c99d20; }
+.hb-sheet { border: 1px solid #e7e0ce; }
+.hb-stepper li { transition: transform .12s ease; }
+.hb-row:hover { background: #fdfbf5; }

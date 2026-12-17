@@ -9,3 +9,4 @@ api/uploads/
 api/vendor/
 *.sqlite*
 *.log
+info-akun.md

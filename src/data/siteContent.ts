@@ -1,18 +1,11 @@
-const phone = import.meta.env.VITE_CONTACT_PHONE || ''
+const phone = '0882008630821'
+const international = `62${phone.slice(1)}`
 export const contact = {
   phoneDisplay: phone,
-  phoneHref: `tel:${phone}`,
-  email: import.meta.env.VITE_CONTACT_EMAIL || '',
-  instagram: '@truepartnersm7',
-  instagramHref: 'https://www.instagram.com/truepartnersm7/',
-  addressLines: [
-    'Kantor mitra, Graha Padma',
-    'Jl. Boulevard Graha Padma, Blok B5 No. 7',
-    'Komplek Graha Padma, Tambakharjo',
-    'Semarang Barat 50146, Jawa Tengah',
-  ],
-  mapHref: 'https://maps.app.goo.gl/GKo4SqqDA9zCNjh96',
-}
+  phoneHref: `tel:+${international}`,
+  whatsappHref: `https://wa.me/${international}`,
+  email: 'goyyooga@gmail.com',
+} as const
 
 export const foundations = [
   {

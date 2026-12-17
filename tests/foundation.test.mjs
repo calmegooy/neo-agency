@@ -24,6 +24,23 @@ test('catalogue, sections and stories have local images and independent contacts
 test('the API and client use separate Neo configuration from the original site',()=>{
   assert.ok(existsSync('api/index.php'));
   assert.match(read('api/index.php'),/NEO_AGENCY_DB_DSN/);
-  assert.match(read('src/data/siteContent.ts'),/VITE_CONTACT_EMAIL/);
   assert.doesNotMatch(read('src/lib/cms.ts'),/VITE_STATIC_DEMO/);
+});
+
+test('only personal contact links appear in the catalog, menu, footer and contact page', async () => {
+  const source = read('src/data/siteContent.ts');
+  assert.ok(!source.includes('VITE_CONTACT_'), 'environment must not override the personal contact');
+  const pages = ['src/components/Layout.tsx', 'src/pages/ContactPage.tsx'];
+  const copy = [...pages, 'src/data/catalog.json', 'src/pages/HomePage.tsx'].map(read).join('\n');
+  assert.ok(!/instagram|@true|graha padma|maps\.app|contact_(?:phone|email|address|office)|di Semarang/i.test(source + copy));
+  const { publicCopy } = await import('../src/lib/publicCopy.ts');
+  assert.equal(publicCopy('Prudential Office, Agency Graha Padma'), 'Kantor mitra');
+  const { contact } = await import('../src/data/siteContent.ts');
+  assert.deepEqual(contact, {
+    phoneDisplay: '0882008630821', phoneHref: 'tel:+62882008630821',
+    whatsappHref: 'https://wa.me/62882008630821', email: 'goyyooga@gmail.com',
+  });
+  for (const page of pages) {
+    for (const key of Object.keys(contact)) assert.ok(read(page).includes(`contact.${key}`), `${page}: ${key}`);
+  }
 });

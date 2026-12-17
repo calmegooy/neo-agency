@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
-import { ArrowRight, Check, Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Check, Mail, MessageCircle, Phone } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { contact } from '../data/siteContent'
@@ -19,11 +19,6 @@ export function ContactPage() {
   const { sections } = usePageSectionsState('contact')
   const intro = sections.contact_intro
   const formSection = sections.contact_form
-  const phoneSection = sections.contact_phone
-  const emailSection = sections.contact_email
-  const instagramSection = sections.contact_instagram
-  const addressSection = sections.contact_address
-  const officeSection = sections.contact_office
   const [searchParams] = useSearchParams()
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -36,18 +31,10 @@ export function ContactPage() {
     '--contact-intro-opacity': introOverlay,
     '--contact-intro-mobile-opacity': introOverlay,
   } as CSSProperties
-  const officeImage = officeSection?.image_url || ''
-  const officeOverlay = Math.max(0, Math.min(85, officeSection?.overlay_strength ?? 58)) / 100
-  const officeStyle = { '--contact-office-opacity': Math.min(.96, .32 + officeOverlay * .75) } as CSSProperties
-  const introEyebrow = intro ? intro.eyebrow : 'Informasi kantor'
+  const introEyebrow = intro ? intro.eyebrow : 'Hubungi kami'
   const introTitle = intro ? intro.title : 'Kami siap terhubung'
   const introBody = intro ? intro.body : 'Silakan pilih saluran komunikasi atau isi formulir ketertarikan untuk memulai percakapan.'
   const introHasCopy = Boolean(introEyebrow.trim() || introTitle.trim() || introBody.trim())
-  const officeEyebrow = officeSection ? officeSection.eyebrow : 'Lokasi'
-  const officeTitle = officeSection ? officeSection.title : 'Kantor Neo Agency di Graha Padma, Semarang'
-  const officeBody = officeSection ? officeSection.body : contact.addressLines.join(', ')
-  const officeButton = officeSection ? officeSection.button_label : 'Buka Google Maps'
-  const officeHasCopy = Boolean(officeEyebrow.trim() || officeTitle.trim() || officeBody.trim() || officeButton.trim())
 
   useEffect(() => {
     const interestFromPage = normalizeInterest(searchParams.get('interest'))
@@ -86,7 +73,6 @@ export function ContactPage() {
   }
 
   return (
-    <>
       <section className="contact-section contact-editorial section-space">
         <div className="page-width">
           <div className={`contact-editorial-heading${introHasCopy ? '' : ' is-media-only'}`} style={introStyle}>
@@ -105,31 +91,22 @@ export function ContactPage() {
             <Reveal className="contact-details">
               <p className="contact-column-label">Saluran komunikasi</p>
               <div className="contact-list">
-                <a href={phoneSection?.button_url || contact.phoneHref} aria-label={`Hubungi melalui telepon ${phoneSection?.title || contact.phoneDisplay}`}>
+                <a href={contact.whatsappHref} target="_blank" rel="noreferrer">
+                  <span className="contact-channel-icon"><MessageCircle /></span>
+                  <div><small>WhatsApp</small><strong>Mulai percakapan</strong></div>
+                  <span className="contact-channel-action">Kirim pesan <ArrowRight /></span>
+                </a>
+                <a href={contact.phoneHref}>
                   <span className="contact-channel-icon"><Phone /></span>
-                  <div><small>{phoneSection?.eyebrow || 'Telepon'}</small><strong>{phoneSection?.title || contact.phoneDisplay}</strong></div>
-                  <span className="contact-channel-action">{phoneSection?.button_label || 'Hubungi'} <ArrowRight /></span>
+                  <div><small>Telepon</small><strong>{contact.phoneDisplay}</strong></div>
+                  <span className="contact-channel-action">Hubungi <ArrowRight /></span>
                 </a>
-                <a href={emailSection?.button_url || `mailto:${contact.email}`} aria-label={`Kirim email ke ${emailSection?.title || contact.email}`}>
+                <a href={`mailto:${contact.email}`}>
                   <span className="contact-channel-icon"><Mail /></span>
-                  <div><small>{emailSection?.eyebrow || 'Email'}</small><strong>{emailSection?.title || contact.email}</strong></div>
-                  <span className="contact-channel-action">{emailSection?.button_label || 'Kirim email'} <ArrowRight /></span>
-                </a>
-                <a href={instagramSection?.button_url || contact.instagramHref} target="_blank" rel="noreferrer" aria-label={`Buka Instagram ${instagramSection?.title || contact.instagram}`}>
-                  <span className="contact-channel-icon"><Instagram /></span>
-                  <div><small>{instagramSection?.eyebrow || 'Instagram'}</small><strong>{instagramSection?.title || contact.instagram}</strong></div>
-                  <span className="contact-channel-action">{instagramSection?.button_label || 'Lihat profil'} <ArrowRight /></span>
+                  <div><small>Email</small><strong>{contact.email}</strong></div>
+                  <span className="contact-channel-action">Kirim email <ArrowRight /></span>
                 </a>
               </div>
-              <a className="office-card" href={addressSection?.button_url || contact.mapHref} target="_blank" rel="noreferrer">
-                <MapPin />
-                <div>
-                  <small>{addressSection?.eyebrow || 'Alamat kantor'}</small>
-                   <strong>{addressSection?.title || 'Neo Agency · Semarang'}</strong>
-                  <span>{addressSection?.body || contact.addressLines.join(', ')}</span>
-                </div>
-                <span className="office-card-action">{addressSection?.button_label || 'Petunjuk arah'} <ArrowRight /></span>
-              </a>
             </Reveal>
 
             <Reveal className="contact-form-wrap" delay={120}>
@@ -165,19 +142,5 @@ export function ContactPage() {
           </div>
         </div>
       </section>
-
-      <section className={`map-section${officeImage ? ' has-image' : ''}${officeHasCopy ? '' : ' is-media-only'}`} style={officeStyle}>
-        {officeImage && <picture className="map-section-media">
-          {officeSection?.mobile_image_url && <source media="(max-width: 600px)" srcSet={officeSection.mobile_image_url} />}
-          <img src={officeImage} alt={officeSection?.image_alt || 'Kantor Neo Agency di Graha Padma, Semarang'} style={{ objectPosition: officeSection?.image_position || 'center center' }} />
-        </picture>}
-        {officeImage && officeHasCopy && <div className="map-section-shade" aria-hidden="true" />}
-        {officeHasCopy && <div className="map-pattern" aria-hidden="true"><span /><span /><span /><i /></div>}
-        {officeHasCopy && <div className="page-width map-content">
-          {(officeEyebrow || officeTitle) && <Reveal>{officeEyebrow && <span className="eyebrow eyebrow-light">{officeEyebrow}</span>}{officeTitle && <h2>{officeTitle}</h2>}</Reveal>}
-          {(officeBody || officeButton) && <Reveal delay={100}>{officeBody && <p>{officeBody}</p>}{officeButton && <a className="button" href={officeSection?.button_url || contact.mapHref} target="_blank" rel="noreferrer">{officeButton} <ArrowRight size={17} /></a>}</Reveal>}
-        </div>}
-      </section>
-    </>
   )
 }

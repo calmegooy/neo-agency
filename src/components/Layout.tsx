@@ -1,6 +1,6 @@
 import { useEffect, useState, type PropsWithChildren } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Instagram, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Mail, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { contact } from '../data/siteContent'
 import { usePageSections } from '../lib/cms'
 
@@ -44,12 +44,11 @@ export function Layout({ children }: PropsWithChildren) {
   const [heroHeaderHidden, setHeroHeaderHidden] = useState(false)
   const { pathname } = useLocation()
   const globalSections = usePageSections('global')
-  const contactSections = usePageSections('contact')
   const navKeys = ['global_nav_home', 'global_nav_individual', 'global_nav_group', 'global_nav_career', 'global_nav_contact']
   const menuItems = [...navigation.map(([href, label], index) => [href, globalSections[navKeys[index]]?.title || label] as const), ['/portal', 'Portal'] as const]
   const allLinks = [...menuItems, ['/konsultasi', 'Konsultasi perusahaan'] as const, ['/lacak', 'Lacak konsultasi'] as const]
   const brandEyebrow = globalSections.global_brand?.eyebrow || 'Agensi Asuransi'
-  const brandSubtitle = globalSections.global_brand?.title || 'Semarang'
+  const brandSubtitle = globalSections.global_brand?.title || 'Neo Agency'
   const headerCtaLabel = globalSections.global_header_cta?.button_label || 'Mulai konsultasi'
   const configuredUrl = globalSections.global_header_cta?.button_url
   const headerCtaUrl = !configuredUrl || configuredUrl === '/kontak?interest=Informasi%20umum' ? '/konsultasi' : configuredUrl
@@ -58,16 +57,7 @@ export function Layout({ children }: PropsWithChildren) {
   const footerMotto = footerSection?.body || 'Building People · Serving Families · Growing Together'
   const footerCtaLabel = footerSection?.button_label || 'Mulai percakapan'
   const footerCtaUrl = footerSection?.button_url || '/kontak?interest=Informasi%20umum'
-  const phoneDisplay = contactSections.contact_phone?.title || contact.phoneDisplay
-  const phoneHref = contactSections.contact_phone?.button_url || contact.phoneHref
-  const email = contactSections.contact_email?.title || contact.email
-  const emailHref = contactSections.contact_email?.button_url || `mailto:${email}`
-  const instagram = contactSections.contact_instagram?.title || contact.instagram
-  const instagramHref = contactSections.contact_instagram?.button_url || contact.instagramHref
-  const addressLines = contactSections.contact_address?.body
-    ? contactSections.contact_address.body.split(/\n+/).filter(Boolean)
-    : contact.addressLines
-  const mapHref = contactSections.contact_address?.button_url || contact.mapHref
+  const emailHref = `mailto:${contact.email}`
   const hasPublicHero = pathname === '/konsultasi' || pathname === '/lacak' || navigation.some(([href]) => href === pathname)
   const usesEditorialFooter = hasPublicHero || pathname.startsWith('/perjalanan/')
 
@@ -145,8 +135,8 @@ export function Layout({ children }: PropsWithChildren) {
           ))}
         </div>
         <div className="mobile-menu-contact">
-          <a href={phoneHref}><Phone size={17} /> {phoneDisplay}</a>
-          <a href={emailHref}><Mail size={17} /> {email}</a>
+          <a href={contact.phoneHref}><Phone size={17} /> {contact.phoneDisplay}</a>
+          <a href={emailHref}><Mail size={17} /> {contact.email}</a>
         </div>
       </div>
       <main id="main-content" className={pathname === '/' ? 'main-home' : hasPublicHero ? 'main-subpage' : undefined}>{children}</main>
@@ -164,16 +154,9 @@ export function Layout({ children }: PropsWithChildren) {
           </nav>
           <div className="footer-contact">
             <span className="footer-label">Hubungi kami</span>
-            <a href={phoneHref}><Phone size={16} /><span>{phoneDisplay}</span></a>
-            <a href={emailHref}><Mail size={16} /><span>{email}</span></a>
-            <a href={instagramHref} target="_blank" rel="noreferrer"><Instagram size={16} /><span>{instagram}</span></a>
-          </div>
-          <div className="footer-address">
-            <span className="footer-label">Kantor</span>
-            <a href={mapHref} target="_blank" rel="noreferrer">
-              <MapPin size={16} />
-              <span>{addressLines.map((line) => <span key={line}>{line}</span>)}</span>
-            </a>
+            <a href={contact.phoneHref}><Phone size={16} /><span>{contact.phoneDisplay}</span></a>
+            <a href={emailHref}><Mail size={16} /><span>{contact.email}</span></a>
+            <a href={contact.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={16} /><span>WhatsApp</span></a>
           </div>
         </div>
         <div className="footer-bottom page-width">

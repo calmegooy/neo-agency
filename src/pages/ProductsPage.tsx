@@ -482,6 +482,15 @@ export function IndividualProductsPage() {
 export function GroupProductsPage() {
   const managedProducts = usePublicResource<ProductRecord>('products', [])
   const { sections, ready: sectionsReady } = usePageSectionsState('group')
+  const [matcherSize, setMatcherSize] = useState<'small' | 'mid' | 'large'>('small')
+  const [matcherStyle, setMatcherStyle] = useState<'package' | 'custom'>('package')
+  const recommendedSlug = matcherSize !== 'small' && matcherStyle === 'custom' ? 'pruworks' : 'prucorporate'
+  const recommendedLabel = recommendedSlug === 'pruworks' ? 'Asuransi Kumpulan (Group) Works Custom' : 'Asuransi Kumpulan (Group) Corporate'
+  const recommendedNote = matcherSize === 'small' && matcherStyle === 'custom'
+    ? 'Untuk tim 5–19 karyawan, skema paket PRUCorporate lebih praktis karena skema kustom penuh umumnya dimulai dari 20 peserta.'
+    : recommendedSlug === 'pruworks'
+      ? 'Sesuai untuk perusahaan beranggotakan 20+ peserta yang menginginkan penyesuaian struktur manfaat lintas jenjang.'
+      : 'Cocok untuk efisiensi implementasi dengan paket terstandar yang tetap mendukung pilihan rawat jalan dan perlindungan keluarga.'
   const hero = sections.group_hero
   const context = sections.group_context
   const productsSection = sections.group_products
@@ -551,6 +560,38 @@ export function GroupProductsPage() {
         <div className="page-width product-section-heading">
           <Reveal><span className="eyebrow">{productsSection?.eyebrow || '01 · Informasi produk'}</span><h2>{productsSection?.title || 'Kenali Asuransi Kumpulan (Group) Corporate dan Asuransi Kumpulan (Group) Works Custom'}</h2></Reveal>
           <Reveal delay={80}><p>{productsSection?.body || 'Asuransi Kumpulan (Group) Corporate menyediakan sistem paket, sedangkan Asuransi Kumpulan (Group) Works Custom memberi ruang penyesuaian manfaat yang lebih luas. Gunakan tautan pada setiap pilihan untuk membuka halaman resmi penyedia asuransi.'}</p></Reveal>
+        </div>
+        <div className="page-width group-matcher" aria-label="Panduan cepat skema perusahaan">
+          <div>
+            <span className="eyebrow">Panduan cepat skema</span>
+            <h3>Temukan jalur yang efisien sesuai skala tim Anda</h3>
+            <div className="group-matcher-controls">
+              <div className="group-matcher-group">
+                <span>Perkiraan jumlah peserta</span>
+                <div className="group-matcher-pills" role="group" aria-label="Perkiraan jumlah peserta">
+                  {([['small', '5–19 karyawan'], ['mid', '20–49 karyawan'], ['large', '50+ karyawan']] as const).map(([key, label]) => (
+                    <button key={key} type="button" aria-pressed={matcherSize === key} onClick={() => setMatcherSize(key)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="group-matcher-group">
+                <span>Kebutuhan struktur manfaat</span>
+                <div className="group-matcher-pills" role="group" aria-label="Kebutuhan struktur manfaat">
+                  {([['package', 'Paket standar praktis'], ['custom', 'Kustomisasi lintas jabatan']] as const).map(([key, label]) => (
+                    <button key={key} type="button" aria-pressed={matcherStyle === key} onClick={() => setMatcherStyle(key)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="group-matcher-result">
+            <small>Rekomendasi awal</small>
+            <strong>{recommendedLabel}</strong>
+            <p>{recommendedNote}</p>
+            <Link className="button button-gold" to={`/konsultasi?product=${recommendedSlug}&size=${encodeURIComponent(matcherSize === 'small' ? '5–19 karyawan' : matcherSize === 'mid' ? '20–49 karyawan' : '50–150 karyawan')}`}>
+              Ajukan konsultasi skema ini <ChevronRight size={16} />
+            </Link>
+          </div>
         </div>
         <div className="page-width corporate-product-grid">
           {displaySolutions.map((solution, index) => (
