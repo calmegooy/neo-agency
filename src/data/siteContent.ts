@@ -4,7 +4,7 @@ export const contact = {
   phoneDisplay: phone,
   phoneHref: `tel:+${international}`,
   whatsappHref: `https://wa.me/${international}`,
-  email: 'goyyooga@gmail.com',
+  email: 'neoagency.co.id@gmail.com',
 } as const
 
 export const foundations = [

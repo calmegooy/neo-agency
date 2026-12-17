@@ -38,7 +38,7 @@ test('only personal contact links appear in the catalog, menu, footer and contac
   const { contact } = await import('../src/data/siteContent.ts');
   assert.deepEqual(contact, {
     phoneDisplay: '0882008630821', phoneHref: 'tel:+62882008630821',
-    whatsappHref: 'https://wa.me/62882008630821', email: 'goyyooga@gmail.com',
+    whatsappHref: 'https://wa.me/62882008630821', email: 'neoagency.co.id@gmail.com',
   });
   for (const page of pages) {
     for (const key of Object.keys(contact)) assert.ok(read(page).includes(`contact.${key}`), `${page}: ${key}`);
